@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-067f8ab80d092ae3595f7402c2c9b667.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.32">
+
+  <meta name="author" content="Caio Salviano · caiosalviano@id.uff.br">
+  <title>Análise de Sobrevivência Câncer de Fígado</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../../site_libs/revealjs/dist/theme/quarto-2740581606dc327e82f18f789b69d8a0.css">
+  <link rel="stylesheet" href="custom.css">
+  <link href="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-image="media/capa.png" data-background-size="cover" class="quarto-title-block center">
+  <h1 class="title"><span style="color:#d9b054;">Análise de Sobrevivência<br>Câncer de Fígado</span></h1>
+  <p class="subtitle"><span style="font-size:26px; color:#cfe0d5;">Parte III: Modelo de Regressão de Cox</span></p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+<span style="color:#ffffff;">Caio Salviano · caiosalviano@id.uff.br</span> 
+</div>
+        <p class="quarto-title-affiliation">
+            <span style="color:#ffffff;">Universidade Federal Fluminense</span>
+          </p>
+    </div>
+</div>
+
+  <p class="date">27/11/2026</p>
+</section>
+<section>
+<section id="introdução" class="title-slide slide level1 center">
+<h1>Introdução</h1>
+
+</section>
+<section id="retomada-das-partes-i-e-ii" class="slide level2">
+<h2>Retomada das Partes I e II</h2>
+<div class="columns fill">
+<div class="column" style="width:49%;">
+<div class="c-g zoom">
+<h3 class="ttl">
+A base analítica
+</h3>
+<div class="g2">
+<div class="in-g">
+<div class="lbl">
+👥 Pacientes
+</div>
+<div class="big" style="color:#3f6b52;">
+4.210
+</div>
+<div class="sub">
+C22 · FOSP · 2014–2019
+</div>
+</div>
+<div class="in-g">
+<div class="lbl">
+💀 Óbitos por câncer
+</div>
+<div class="big" style="color:#3f6b52;">
+2.760
+</div>
+<div class="sub">
+65,6% · evento de interesse
+</div>
+</div>
+<div class="in-g">
+<div class="lbl">
+⏱️ Mediana global
+</div>
+<div class="big" style="color:#3f6b52;">
+14,0
+</div>
+<div class="sub">
+meses de sobrevida
+</div>
+</div>
+<div class="in-g">
+<div class="lbl">
+🚫 Censuras
+</div>
+<div class="big" style="color:#3f6b52;">
+1.450
+</div>
+<div class="sub">
+sem óbito por câncer
+</div>
+</div>
+</div>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:49%;">
+<div class="c-d zoom">
+<h3 class="ttl">
+Por que uma Parte III?
+</h3>
+<div class="in-d">
+<div class="lbl">
+Parte II
+</div>
+<div class="txt">
+Modelo paramétrico <b>Gama Generalizada</b>; estadiamento, cirurgia, quimioterapia (por estágio) e escolaridade permaneceram.
+</div>
+</div>
+<div class="in-d">
+<div class="lbl">
+Limite
+</div>
+<div class="txt">
+Os resultados <b>dependem da distribuição</b> escolhida para o tempo até o óbito.
+</div>
+</div>
+<div class="in-d">
+<div class="lbl">
+Pergunta da Parte III
+</div>
+<div class="txt">
+As mesmas conclusões se sustentam <b>sem supor uma distribuição</b>? E o efeito dos fatores é <b>constante ao longo do tempo</b>?
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="objetivo" class="slide level2">
+<h2>Objetivo</h2>
+<div class="columns fill">
+<div class="column" style="width:49%;">
+<div class="c-g zoom spread">
+<div class="item">
+<div class="num">
+I
+</div>
+<h3 class="ttl">
+Ajustar e selecionar
+</h3>
+</div>
+<div class="txt">
+Quais fatores permanecem no <b>modelo de Cox</b> quando analisados em conjunto?
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:15px">
+<p><span class="pill">Seleção em 6 passos</span><span class="pill">TRV + BIC</span><span class="pill">Interações</span></p>
+</div>
+<div class="sub">
+Mesmas candidatas e mesma regra de decisão da Parte II
+</div>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:49%;">
+<div class="c-d zoom spread">
+<div class="item">
+<div class="num num-d">
+II
+</div>
+<h3 class="ttl">
+Diagnosticar e interpretar
+</h3>
+</div>
+<div class="txt">
+O modelo se ajusta bem e os <b>riscos são proporcionais</b>? Quanto cada fator muda o risco de óbito?
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:15px;">
+<p><span class="pill pill-d">Cox-Snell</span><span class="pill pill-d">Schoenfeld</span><span class="pill pill-d">Razão de riscos (HR)</span></p>
+</div>
+<div class="sub">
+Comparação final com o modelo paramétrico da Parte II
+</div>
+</div>
+</div></div>
+</section></section>
+<section>
+<section id="metodologia" class="title-slide slide level1 center">
+<h1>Metodologia</h1>
+
+</section>
+<section id="o-modelo-de-cox" class="slide level2 etapa1">
+<h2>O Modelo de Cox</h2>
+<div class="columns fill">
+<div class="column" style="width:49%;">
+<div class="c-g">
+<h3 class="ttl">
+Como o modelo funciona
+</h3>
+<div class="in-g">
+<div class="txt">
+<b>Semiparamétrico:</b> o risco basal λ₀(t) fica <b>livre</b>; só os efeitos das covariáveis são modelados
+</div>
+</div>
+<div class="in-g">
+<div class="txt">
+<b>Risco proporcional:</b> λ(t | x) = λ₀(t) · exp(β′x); a razão entre dois pacientes <b>não depende do tempo</b>
+</div>
+</div>
+<div class="in-g">
+<div class="txt">
+<b>Estimação</b> por verossimilhança parcial: usa apenas a ordem dos óbitos
+</div>
+</div>
+<div class="sub">
+Ajustado com <span class="fn">coxph()</span> do pacote survival
+</div>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:49%;">
+<div class="c-d">
+<h3 class="ttl">
+Como interpretar
+</h3>
+<div class="in-d">
+<div class="txt">
+<b>HR = exp(β)</b>, razão de riscos, com IC95%
+</div>
+</div>
+<div class="in-d">
+<div class="txt">
+<b>HR &gt; 1:</b> maior risco de óbito · <b>HR &lt; 1:</b> menor risco
+</div>
+</div>
+<div class="in-d">
+<div class="txt">
+<b>Parte II × Parte III:</b> a RTM (tempo mediano) e o HR (risco) contam a mesma história com <b>sinais invertidos</b> nos modelos AFT
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="seleção-de-variáveis" class="slide level2 etapa1">
+<h2>Seleção de Variáveis</h2>
+<div class="c-k" style="margin-bottom:12px; padding:.7rem 1.4rem;">
+<div class="lbl" style="color:#d9b054;">
+Os 6 passos de seleção · TRV a 10% + BIC
+</div>
+</div>
+<div class="fluxo">
+<div class="passo">
+<div class="lbl">
+Passo 1
+</div>
+<div class="txt" style="font-size:.56em;">
+<b>Uma a uma</b> contra o modelo nulo
+</div>
+</div>
+<div class="seta">
+▶
+</div>
+<div class="passo">
+<div class="lbl">
+Passo 2
+</div>
+<div class="txt" style="font-size:.56em;">
+<b>Modelo múltiplo</b>, retirando uma por vez
+</div>
+</div>
+<div class="seta">
+▶
+</div>
+<div class="passo">
+<div class="lbl">
+Passo 3
+</div>
+<div class="txt" style="font-size:.56em;">
+<b>Reentrada</b> das descartadas
+</div>
+</div>
+<div class="seta">
+▶
+</div>
+<div class="passo">
+<div class="lbl">
+Passo 4
+</div>
+<div class="txt" style="font-size:.56em;">
+<b>Reavaliação</b> das excluídas no passo 1
+</div>
+</div>
+<div class="seta">
+▶
+</div>
+<div class="passo">
+<div class="lbl">
+Passo 5
+</div>
+<div class="txt" style="font-size:.56em;">
+<b>Retirada final</b>, uma por vez
+</div>
+</div>
+<div class="seta">
+▶
+</div>
+<div class="passo">
+<div class="lbl">
+Passo 6
+</div>
+<div class="txt" style="font-size:.56em;">
+<b>Interações</b> (até duas)
+</div>
+</div>
+</div>
+<div style="height:12px;">
+
+</div>
+<div class="columns fill-s">
+<div class="column" style="width:49%;">
+<div class="c-g">
+<h3 class="ttl">
+Antes do passo 1
+</h3>
+<div class="in-g">
+<div class="txt">
+<b>Filtro:</b> p &lt; 0,25 no Log-Rank ou no Peto-Peto
+</div>
+</div>
+<div class="in-g">
+<div class="txt">
+<b>Candidatas:</b> as mesmas 6 da Parte II · <b>mesma amostra</b> em todos os modelos
+</div>
+</div>
+<div class="in-g">
+<div class="txt">
+<b>Interações (passo 6):</b> ECGRUP × CIRURGIA e ECGRUP × QUIMIO
+</div>
+</div>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:49%;">
+<div class="c-d">
+<h3 class="ttl">
+Regra de decisão
+</h3>
+<div class="in-d">
+<div class="txt">
+Entra/fica se <b>p (TRV) &lt; 0,10 E ΔBIC &gt; 0</b>
+</div>
+</div>
+<div class="in-d">
+<div class="txt">
+<b>ΔBIC = BIC(sem o termo) − BIC(com o termo)</b>; positivo favorece manter o termo
+</div>
+</div>
+<div class="in-d">
+<div class="txt">
+No Cox, o BIC usa o <b>nº de óbitos</b> (2.760): cada parâmetro extra custa ≈ 7,9 e <b>evita reter efeitos triviais</b>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="avaliação-e-interpretação" class="slide level2 etapa2">
+<h2>Avaliação e Interpretação</h2>
+<div class="columns fill-s" style="min-height:380px;">
+<div class="column" style="width:32%;">
+<div class="c-g zoom">
+<h3 class="ttl">
+Ajuste global
+</h3>
+<div class="in-g">
+<div class="txt">
+<b>Cox-Snell</b> · os resíduos devem se comportar como Exp(1): risco acumulado sobre a reta de 45°
+</div>
+</div>
+<div>
+<span class="fn">predict(type = “expected”)</span>
+</div>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:32%;">
+<div class="c-d zoom">
+<h3 class="ttl">
+Riscos proporcionais
+</h3>
+<div class="in-d">
+<div class="txt">
+<b>Schoenfeld</b> · teste por termo e global (<span class="fn">cox.zph</span>) e gráfico no tempo
+</div>
+</div>
+<div class="in-d">
+<div class="txt">
+<b>Se violar:</b> efeito por período de seguimento
+</div>
+</div>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:32%;">
+<div class="c-g zoom">
+<h3 class="ttl">
+Interpretação
+</h3>
+<div class="in-g">
+<div class="txt">
+<b>HR</b> · razão de riscos, com IC95%
+</div>
+</div>
+<div class="in-g">
+<div class="txt">
+<b>Perfis previstos</b> · curvas de sobrevida por perfil de paciente
+</div>
+</div>
+<div class="sub">
+Comparação com o modelo paramétrico da Parte II
+</div>
+</div>
+</div></div>
+</section></section>
+<section>
+<section id="resultados" class="title-slide slide level1 center">
+<h1>Resultados</h1>
+
+</section>
+<section id="covariáveis-candidatas" class="slide level2 etapa1">
+<h2>Covariáveis Candidatas</h2>
+<div class="msg">
+<span class="msg-k">Critério</span><span>As <b>7 das 7 covariáveis qualitativas passam</b> no filtro de 0,25; a escolha das <b>6 candidatas é clínica</b> (as mesmas da Parte II).</span>
+</div>
+<div class="c-g">
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);">
+<span>Variável</span><span>Justificativa clínica</span><span>Log-Rank</span><span>Peto-Peto</span><span>Status</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);">
+<span><b>Sexo</b> <span class="sub">SEXO</span></span><span>Diferença modesta na Parte I</span><span>0,046</span><span>0,049</span><span class="tg tg-ok">candidata</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);">
+<span><b>Escolaridade</b> <span class="sub">ESCOLARI</span></span><span>Marcador de acesso a diagnóstico e cuidado</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ok">candidata</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);">
+<span><b>Estadiamento</b> <span class="sub">ECGRUP</span></span><span>Extensão da doença no diagnóstico (principal fator prognóstico)</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ok">candidata</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);">
+<span><b>Cirurgia</b> <span class="sub">CIRURGIA</span></span><span>Único tratamento potencialmente curativo</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ok">candidata</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);">
+<span><b>Quimioterapia</b> <span class="sub">QUIMIO</span></span><span>Tratamento sistêmico (curvas se cruzam na Parte I)</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ok">candidata</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);">
+<span><b>Idade</b> <span class="sub">IDADE10</span></span><span>Quantitativa; entra por justificativa clínica (por 10 anos)</span><span>—</span><span>—</span><span class="tg tg-ok">candidata</span>
+</div>
+<div class="lin lin-dim" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);">
+<span><b>Atendimento</b> <span class="sub">CATEATEND</span></span><span>Categoria Particular muito pequena (fora)</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ref">fora</span>
+</div>
+<div class="lin lin-dim" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);">
+<span><b>Radioterapia</b> <span class="sub">RADIO</span></span><span>Poucos tratados (fora por justificativa clínica)</span><span>0,004</span><span>&lt; 0,001</span><span class="tg tg-ref">fora</span>
+</div>
+<div class="sub">
+“Sem informação” e “Não se aplica” mantidos como categorias próprias (ver Base Analítica).
+</div>
+</div>
+</section>
+<section id="seleção-em-resumo" class="slide level2 etapa1">
+<h2>Seleção em Resumo</h2>
+<div class="msg">
+<span class="msg-k">Resultado</span><span>Das <b>6 candidatas, 4 permanecem</b> (saem: <b>SEXO, IDADE (+10 anos)</b>); entra a interação <b>ECGRUP × QUIMIO</b>.</span>
+</div>
+<div class="funil">
+<div class="etp">
+<div class="lbl">
+Candidatas<br>
+</div>
+<div class="n">
+6
+</div>
+<div class="s">
+<br>ECGRUP, CIRURGIA, QUIMIO, ESCOLARI, SEXO, IDADE (+10 anos)
+</div>
+</div>
+<div class="seta">
+▶
+</div>
+<div class="etp etp-d">
+<div class="lbl">
+Passo 1<br>
+</div>
+<div class="n">
+5
+</div>
+<div class="s">
+<br>SEXO<br>fica de fora
+</div>
+</div>
+<div class="seta">
+▶
+</div>
+<div class="etp etp-d">
+<div class="lbl">
+Passo 2<br>
+</div>
+<div class="n">
+4
+</div>
+<div class="s">
+<br>IDADE (+10 anos)<br>sai
+</div>
+</div>
+<div class="seta">
+▶
+</div>
+<div class="etp">
+<div class="lbl">
+Passos 3 e 4<br>
+</div>
+<div class="n">
+4
+</div>
+<div class="s">
+<br>nenhuma<br>reentrada
+</div>
+</div>
+<div class="seta">
+▶
+</div>
+<div class="etp etp-d">
+<div class="lbl">
+Passo 5<br>
+</div>
+<div class="n">
+4
+</div>
+<div class="s">
+<br>todas ficam
+</div>
+</div>
+<div class="seta">
+▶
+</div>
+<div class="etp etp-d">
+<div class="lbl">
+Passo 6<br>
+</div>
+<div class="n">
++1
+</div>
+<div class="s">
+<br>ECGRUP × QUIMIO<br>entra
+</div>
+</div>
+<div class="seta">
+▶
+</div>
+<div class="etp" style="background:#10241d; border-color:#d9b054;">
+<div class="lbl" style="color:#d9b054;">
+Modelo final<br>
+</div>
+<div class="n" style="color:#d9b054;">
+4+1
+</div>
+<div class="s" style="color:#cfe0d5;">
+<br>variáveis+interação<br><br>17 parâmetros
+</div>
+</div>
+</div>
+<div class="formula">
+Surv(tempo, cens) ~ <span>ECGRUP + CIRURGIA + QUIMIO + ESCOLARI + ECGRUP × QUIMIO</span><br>modelo: <span>Cox (riscos proporcionais)</span>
+</div>
+</section>
+<section id="passos-1-e-2" class="slide level2 etapa1">
+<h2>Passos 1 e 2</h2>
+<div class="msg">
+<span class="msg-k">Resultado</span><span>No passo 1 entram <b>5 de 6</b> candidatas (fora: <b>SEXO</b>).<br>No passo 2 ficam <b>4 de 5</b> (saem: <b>IDADE (+10 anos)</b>).</span>
+</div>
+<div class="columns fill-m">
+<div class="column" style="width:49%;">
+<div class="c-g">
+<h3 class="ttl">
+Passo 1 · uma variável por vez
+</h3>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>Variável</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>ECGRUP</span><b>&lt; 0,001</b><span>41.628,7</span><span class="pos">+1.082,5</span><span class="tg tg-ok">entra</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>CIRURGIA</span><b>&lt; 0,001</b><span>41.945,3</span><span class="pos">+765,9</span><span class="tg tg-ok">entra</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>QUIMIO</span><b>&lt; 0,001</b><span>42.705,1</span><span class="pos">+6,1</span><span class="tg tg-ok">entra</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>ESCOLARI</span><b>&lt; 0,001</b><span>42.656,6</span><span class="pos">+54,6</span><span class="tg tg-ok">entra</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>SEXO</span><b>0,047</b><span>42.715,2</span><span class="neg">−4,0</span><span class="tg tg-gold">não entra (BIC)</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>IDADE (+10 anos)</span><b>&lt; 0,001</b><span>42.681,9</span><span class="pos">+29,3</span><span class="tg tg-ok">entra</span>
+</div>
+<div class="sub">
+BIC do modelo nulo: 42.711,2. ΔBIC = BIC(nulo) − BIC(com o termo).
+</div>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:49%;">
+<div class="c-d">
+<h3 class="ttl">
+Passo 2 · modelo múltiplo
+</h3>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>Retirada</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>ECGRUP</span><b>&lt; 0,001</b><span>41.845,4</span><span class="pos">+888,6</span><span class="tg tg-ok">fica</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>CIRURGIA</span><b>&lt; 0,001</b><span>41.352,9</span><span class="pos">+396,1</span><span class="tg tg-ok">fica</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>QUIMIO</span><b>&lt; 0,001</b><span>41.241,3</span><span class="pos">+284,5</span><span class="tg tg-ok">fica</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>ESCOLARI</span><b>&lt; 0,001</b><span>40.976,0</span><span class="pos">+19,2</span><span class="tg tg-ok">fica</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>IDADE (+10 anos)</span><b>0,060</b><span>40.952,4</span><span class="neg">−4,4</span><span class="tg tg-gold">sai (BIC)</span>
+</div>
+<div class="sub">
+BIC do modelo completo: 40.956,8. Dourado: significativo no TRV, mas vetado pelo BIC.
+</div>
+</div>
+</div></div>
+</section>
+<section id="passos-3-e-4" class="slide level2 etapa1">
+<h2>Passos 3 e 4</h2>
+<div class="msg">
+<span class="msg-k">Resultado</span><span><b>Nenhuma reentrada.</b> Passo 3: <b>IDADE (+10 anos)</b> (p 0,060, ΔBIC −4,4); Passo 4: <b>SEXO</b> (p 0,928, ΔBIC −7,9).</span>
+</div>
+<div class="columns fill-m">
+<div class="column" style="width:49%;">
+<div class="c-g zoom">
+<h3 class="ttl">
+Passo 3 · reentrada das descartadas
+</h3>
+<div class="lbl">
+Descartadas no passo 2
+</div>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>Reentrada</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>IDADE (+10 anos)</span><b>0,060</b><span>40.956,8</span><span class="neg">−4,4</span><span class="tg tg-gold">não entra (BIC)</span>
+</div>
+<div class="sub">
+BIC do modelo-base: 40.952,4. ΔBIC = BIC(base) − BIC(com o termo).
+</div>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:49%;">
+<div class="c-d zoom">
+<h3 class="ttl">
+Passo 4 · reavaliação das excluídas
+</h3>
+<div class="lbl">
+Excluídas no passo 1
+</div>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>Reentrada</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>SEXO</span><b>0,928</b><span>40.960,3</span><span class="neg">−7,9</span><span class="tg tg-no">não entra</span>
+</div>
+<div class="sub">
+BIC do modelo-base: 40.952,4. ΔBIC = BIC(base) − BIC(com o termo).
+</div>
+</div>
+</div></div>
+</section>
+<section id="passos-5-e-6" class="slide level2 etapa1">
+<h2>Passos 5 e 6</h2>
+<div class="msg">
+<span class="msg-k">Resultado</span><span>O <b>BIC vetou 3 termo(s) significativo(s) no TRV</b>: <b>SEXO, IDADE (+10 anos), ECGRUP × CIRURGIA</b>.<br>Cada parâmetro extra custa ≈ 7,9 no BIC (ln 2.760 óbitos).</span>
+</div>
+<div class="columns fill-m">
+<div class="column" style="width:49%;">
+<div class="c-g">
+<h3 class="ttl">
+Passo 5 · retirada final
+</h3>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>Retirada</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>ECGRUP</span><b>&lt; 0,001</b><span>41.837,6</span><span class="pos">+885,2</span><span class="tg tg-ok">fica</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>CIRURGIA</span><b>&lt; 0,001</b><span>41.369,9</span><span class="pos">+417,5</span><span class="tg tg-ok">fica</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>QUIMIO</span><b>&lt; 0,001</b><span>41.238,5</span><span class="pos">+286,1</span><span class="tg tg-ok">fica</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>ESCOLARI</span><b>&lt; 0,001</b><span>40.977,2</span><span class="pos">+24,8</span><span class="tg tg-ok">fica</span>
+</div>
+<div class="sub">
+BIC do modelo completo: 40.952,4. Todas ficam: nenhuma sai na retirada final.
+</div>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:49%;">
+<div class="c-d">
+<h3 class="ttl">
+Passo 6 · interações
+</h3>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>Interação</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>ECGRUP × CIRURGIA</span><b>&lt; 0,001</b><span>40.969,4</span><span class="neg">−17,0</span><span class="tg tg-gold">não entra (BIC)</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<span>ECGRUP × QUIMIO</span><b>&lt; 0,001</b><span>40.909,3</span><span class="pos">+43,1</span><span class="tg tg-ok">entra</span>
+</div>
+<div class="sub">
+BIC do modelo sem interações: 40.952,4. Dourado: significativa no TRV, mas vetada pelo BIC.
+</div>
+</div>
+</div></div>
+</section>
+<section id="modelo-selecionado" class="slide level2 etapa1">
+<h2>Modelo Selecionado</h2>
+<div class="columns fill-s" style="min-height:400px;">
+<div class="column" style="width:32%;">
+<div class="c-g">
+<h3 class="ttl">
+Permaneceram
+</h3>
+<div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:8px; font-size:.7em;">
+<div>
+<b>ECGRUP</b><br><br><b>CIRURGIA</b><br><br><b>QUIMIO</b><br><br><b>ESCOLARI</b>
+</div>
+</div>
+<div class="sub">
+Todos com p &lt; 0,10 e ΔBIC &gt; 0.
+</div>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:32%;">
+<div class="c-d">
+<h3 class="ttl">
+Saíram
+</h3>
+<div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:8px; font-size:.7em;">
+<div>
+<b>SEXO</b><br><br><b>IDADE (+10 anos)</b>
+</div>
+<div>
+<b>Excluídas por critério clínico:</b><br>RADIO e CATEATEND
+</div>
+</div>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:32%;">
+<div class="c-g">
+<h3 class="ttl">
+Interação mantida
+</h3>
+<div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:8px; font-size:.7em;">
+<div>
+<b>ECGRUP × QUIMIO</b>
+</div>
+</div>
+<div class="sub">
+17 parâmetros · Cox.<br><br>O BIC vetou: SEXO, IDADE (+10 anos), ECGRUP × CIRURGIA.
+</div>
+</div>
+</div></div>
+<div class="formula">
+Surv(tempo, cens) ~ <span>ECGRUP + CIRURGIA + QUIMIO + ESCOLARI + ECGRUP × QUIMIO</span>
+</div>
+</section>
+<section id="aic-e-bic-dos-modelos" class="slide level2 etapa1">
+<h2>AIC e BIC dos Modelos</h2>
+<div class="msg">
+<span class="msg-k">Resultado</span><span>O modelo final tem o <b>menor BIC</b> (40.909): <b>−43</b> em relação ao modelo sem interação e <b>−55</b> em relação a usar todas as candidatas.</span>
+</div>
+<div class="c-d zoom" style="min-height:400px;">
+<h3 class="ttl">
+Comparação de modelos de Cox
+</h3>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
+<span>Modelo</span><span>Parâm.</span><span>logLik</span><span>AIC</span><span>BIC</span><span>ΔBIC</span>
+</div>
+<div class="lin lin-best" style="grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
+<span>Passo 6 (final)</span><span>17</span><span>-20.387,3</span><span>40.808,6</span><span>40.909,3</span><span>0</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
+<span>Passo 4 = Passo 5</span><span>12</span><span>-20.428,7</span><span>40.881,3</span><span>40.952,4</span><span>+43,1</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
+<span>Todas as candidatas</span><span>14</span><span>-20.426,9</span><span>40.881,8</span><span>40.964,7</span><span>+55,4</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
+<span>Nulo</span><span>0</span><span>-21.355,6</span><span>42.711,2</span><span>42.711,2</span><span>+1.801,9</span>
+</div>
+<div class="sub">
+Ordenado por BIC. O BIC usa o nº de óbitos como tamanho amostral; AIC e BIC não são comparáveis aos da Parte II (verossimilhança parcial).
+</div>
+</div>
+</section>
+<section id="diagnóstico-cox-snell" class="slide level2 etapa2">
+<h2>Diagnóstico · Cox-Snell</h2>
+<div class="msg">
+<span class="msg-k">Leitura</span><span>A KM dos resíduos acompanha a reta de 45° até ≈ 2 no risco acumulado, indicando <b>bom ajuste na maior parte dos dados</b>; o desvio na cauda direita reflete poucos pacientes em risco.</span>
+</div>
+<div class="plot">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="plots/coxsnell_cox.png" class="quarto-figure quarto-figure-center" style="width:88.0%"></p>
+</figure>
+</div>
+</div>
+</section>
+<section id="diagnóstico-riscos-proporcionais" class="slide level2 etapa2">
+<h2>Diagnóstico · Riscos Proporcionais</h2>
+<div class="msg">
+<span class="msg-k">Resultado</span><span><b>4 de 5 termos</b> rejeitam a proporcionalidade dos riscos a 5%; teste global: <b>p &lt; 0,001</b>.<br>Mantêm efeito constante: <b>Cirurgia</b> (p = 0,278).</span>
+</div>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="plot">
+<p><img data-src="plots/schoenfeld.png" style="width:100.0%"></p>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:43%;">
+<div class="c-d" style="height:auto;">
+<h3 class="ttl">
+Teste de Schoenfeld
+</h3>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);">
+<span>Termo</span><span>χ²</span><span>gl</span><span>p</span><span>Status</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);">
+<span>Estadiamento</span><span>123,09</span><span>5</span><b>&lt; 0,001</b><span class="tg tg-no">violada</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);">
+<span>Cirurgia</span><span>1,17</span><span>1</span><b>0,278</b><span class="tg tg-ok">não rejeitada</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);">
+<span>Quimioterapia</span><span>282,49</span><span>1</span><b>&lt; 0,001</b><span class="tg tg-no">violada</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);">
+<span>Escolaridade</span><span>11,17</span><span>5</span><b>0,048</b><span class="tg tg-gold">limítrofe</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);">
+<span>Estadiamento × Quimioterapia</span><span>259,22</span><span>5</span><b>&lt; 0,001</b><span class="tg tg-no">violada</span>
+</div>
+<div class="lin lin-best" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);">
+<span>Global</span><span>410,30</span><span>17</span><b>&lt; 0,001</b><span class="tg tg-no">violada</span>
+</div>
+<div class="sub">
+Limítrofe em <b>Escolaridade</b> (p = 0,048). Linha vermelha = efeito constante; curva se afastando dela = efeito que muda no tempo. Com n grande o teste é muito sensível: leia junto com o gráfico.
+</div>
+</div>
+</div></div>
+</section>
+<section id="estratégia-para-riscos-não-proporcionais" class="slide level2 etapa2">
+<h2>Estratégia para Riscos Não Proporcionais</h2>
+<div class="msg">
+<span class="msg-k">Estratégia</span><span>Os termos que violam (<b>Estadiamento, Quimioterapia, Escolaridade</b>) ganham um <b>HR por período</b> (0–6 m, 6–12 m, &gt; 12 m); o modelo por período é comparado ao de efeito constante por TRV e BIC.</span>
+</div>
+<div class="columns">
+<div class="column" style="width:56%;">
+<div class="plot">
+<p><img data-src="plots/hr_por_periodo.png" style="width:100.0%"></p>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:42%;">
+<div class="c-d" style="height:auto;">
+<h3 class="ttl">
+Maiores variações no tempo
+</h3>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
+<span>Efeito</span><span style="text-transform:none;">0–6 m</span><span style="text-transform:none;">6–12 m</span><span style="text-transform:none;">&gt; 12 m</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
+<span>Estadiamento: Não se aplica</span><b>11,83</b><b>4,03</b><b>1,58</b>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
+<span>Quimioterapia: Sim</span><b>0,22</b><b>0,73</b><b>1,33</b>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
+<span>Estadiamento: Sem informação</span><b>7,72</b><b>3,29</b><b>1,59</b>
+</div>
+<div class="sub">
+HR por período (IC95% no gráfico). Os 3 efeitos que mais variam, de 11.
+</div>
+<div style="font-size:15px; line-height:1.35; padding:6px 12px;">
+<div class="callout callout-none no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<b>TRV (por período × constante):</b> 501,62 (gl 22; p &lt; 0,001) · ΔBIC = +327,3 → o BIC <b>prefere</b> o efeito por período.<br><b>Limitação:</b> a interação ECGRUP × QUIMIO sai deste modelo: HR médios entre estágios.
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="razão-de-riscos" class="slide level2 etapa2">
+<h2>Razão de Riscos</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="plot">
+<p><img data-src="plots/forest_hr.png" height="540"></p>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:38%;">
+<div class="c-g" style="height:auto;">
+<h3 class="ttl">
+Maiores efeitos
+</h3>
+<div class="txt" style="display:flex; flex-direction:column; gap:7px; font-size:.52em;">
+<div>
+<b>Estadiamento: Estágio IV</b>:<br>HR 9,99 (8,15–12,24)
+</div>
+<br>
+<div>
+<b>Estadiamento: Estágio III</b>:<br>HR 4,73 (3,83–5,86)
+</div>
+<br>
+<div>
+<b>Cirurgia: Sim</b>:<br>HR 0,34 (0,31–0,39)
+</div>
+<br>
+<div>
+<b>Escolaridade: Ensino superior</b>:<br>HR 0,53 (0,42–0,66)
+</div>
+<br>
+<div>
+<b>Estadiamento: Estágio II</b>:<br>HR 1,70 (1,37–2,11)
+</div>
+</div>
+<div class="sub">
+HR &gt; 1: maior risco de óbito por câncer; HR &lt; 1: menor risco. Com a interação <b>ECGRUP × QUIMIO</b> no modelo, o HR de cada efeito principal vale na categoria de referência do outro (ver próximo slide).
+</div>
+</div>
+</div></div>
+</section>
+<section id="quimioterapia-depende-do-estágio" class="slide level2 etapa2">
+<h2>Quimioterapia Depende do Estágio</h2>
+<div class="msg">
+<span class="msg-k">Resultado</span><span>A quimioterapia se associa a <b>menor risco nos estágios III, IV, Sem informação, Não se aplica</b> (HR de 0,38 a 0,59) e <b>sem efeito detectável nos estágios I, II</b>.</span>
+</div>
+<div class="columns">
+<div class="column" style="width:58%;">
+<div class="c-g">
+<h3 class="ttl">
+Efeito da quimioterapia em cada estágio
+</h3>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);">
+<span>Estágio</span><span>HR da quimioterapia (IC95%)</span><span>Leitura</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);">
+<span><b>Estágio I</b></span><span><b>1,10</b> <span style="font-size:.92em; color:#4f6257;">(0,81–1,48)</span></span><span class="tg tg-ref">sem efeito detectável</span>
+</div>
+<div class="lin" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);">
+<span><b>Estágio II</b></span><span><b>0,98</b> <span style="font-size:.92em; color:#4f6257;">(0,79–1,23)</span></span><span class="tg tg-ref">sem efeito detectável</span>
+</div>
+<div class="lin lin-best" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);">
+<span><b>Estágio III</b></span><span><b>0,59</b> <span style="font-size:.92em; color:#4f6257;">(0,49–0,70)</span></span><span class="tg tg-ok">protetora</span>
+</div>
+<div class="lin lin-best" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);">
+<span><b>Estágio IV</b></span><span><b>0,39</b> <span style="font-size:.92em; color:#4f6257;">(0,34–0,45)</span></span><span class="tg tg-ok">protetora</span>
+</div>
+<div class="lin lin-best" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);">
+<span><b>Sem informação</b></span><span><b>0,41</b> <span style="font-size:.92em; color:#4f6257;">(0,34–0,50)</span></span><span class="tg tg-ok">protetora</span>
+</div>
+<div class="lin lin-best" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);">
+<span><b>Não se aplica</b></span><span><b>0,38</b> <span style="font-size:.92em; color:#4f6257;">(0,31–0,48)</span></span><span class="tg tg-ok">protetora</span>
+</div>
+<div class="sub">
+HR = exp(β<sub>QUIMIO</sub> + β<sub>ECGRUP×QUIMIO</sub>), com IC95% pela matriz de covariância do modelo.
+</div>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:38%;">
+<div class="c-d">
+<h3 class="ttl">
+Como ler
+</h3>
+<div class="in-d">
+<div class="txt">
+O efeito da quimioterapia <b>cresce com a gravidade</b> do estadiamento: sem benefício na doença inicial e <b>protetor nos estágios avançados</b>.
+</div>
+</div>
+<div class="callout callout-none no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+<b>Cautela.</b> Associação observacional: quem recebe quimioterapia pode ser mais saudável ou ter sobrevivido o bastante para recebê-la (viés de tempo imortal).
+</div>
+</div>
+</div>
+<div class="sub">
+O HR global de QUIMIO (1,10; IC inclui 1) vale só para o estágio de referência (I).
+</div>
+</div>
+</div></div>
+</section>
+<section id="perfis-previstos" class="slide level2 etapa2">
+<h2>Perfis Previstos</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
+<div class="plot">
+<p><img data-src="plots/curvas_perfis_cox.png" style="width:100.0%"></p>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:42%;">
+<div class="c-d">
+<h3 class="ttl">
+Medianas previstas
+</h3>
+<div class="in-d">
+<div class="lbl">
+Favorável
+</div>
+<div class="txt" style="font-size:.5em;">
+Estadiamento: Estágio I · Cirurgia: Sim · Quimioterapia: Não · Escolaridade: Ensino superior<br>mediana <b>não atingida</b> no seguimento.
+</div>
+</div>
+<div class="in-d">
+<div class="lbl">
+Desfavorável, sem quimioterapia
+</div>
+<div class="txt" style="font-size:.5em;">
+Estadiamento: Estágio IV · Cirurgia: Não · Quimioterapia: Não · Escolaridade: Analfabeto<br>mediana <b>≈ 2,2 meses</b> (IC95% 1,9–2,7).
+</div>
+</div>
+<div class="in-d">
+<div class="lbl">
+Desfavorável, com quimioterapia
+</div>
+<div class="txt" style="font-size:.5em;">
+Estadiamento: Estágio IV · Cirurgia: Não · Quimioterapia: Sim · Escolaridade: Analfabeto<br>mediana <b>≈ 5,8 meses</b> (IC95% 4,8–7,6).
+</div>
+</div>
+<div class="callout callout-none no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
+Perfis ilustrativos, definidos clinicamente. No Estágio IV, a quimioterapia tem HR 0,39 (0,34–0,45). Medianas fora do acompanhamento são extrapolação.
+</div>
+</div>
+</div>
+</div>
+</div></div>
+</section>
+<section id="cox-modelo-paramétrico" class="slide level2 etapa2">
+<h2>Cox × Modelo Paramétrico</h2>
+<div class="msg">
+<span class="msg-k">Resultado</span><span>Dos <b>17</b> termos em comum, <b>16</b> têm a mesma conclusão de significância (5%) e <b>16</b> têm direção coerente com a Gama Generalizada da Parte II.</span>
+</div>
+<div class="columns fill-m">
+<div class="column" style="width:49%;">
+<div class="c-g zoom">
+<h3 class="ttl">
+Concordância
+</h3>
+<div class="in-g">
+<div class="lbl">
+Mesma significância
+</div>
+<div class="big" style="color:#3f6b52;">
+16/17
+</div>
+</div>
+<div class="in-g">
+<div class="lbl">
+Direção coerente
+</div>
+<div class="big" style="color:#3f6b52;">
+16/17
+</div>
+</div>
+<div class="sub">
+Nos modelos AFT o sinal esperado do coeficiente é o oposto ao do Cox (tempo maior = risco menor).
+</div>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:49%;">
+<div class="c-d zoom">
+<h3 class="ttl">
+Divergências
+</h3>
+<div class="in-d">
+<div class="txt">
+<b>Quimioterapia: Sim:</b> p Cox 0,546 · p Par. 0,568<br><span class="sub">efeito ≈ nulo nos dois modelos</span>
+</div>
+</div>
+<div class="in-d">
+<div class="txt">
+<b>Escolaridade: Sem informação:</b> p Cox 0,018 · p Par. 0,105<br><span class="sub">limítrofe: o p cruza 0,05</span>
+</div>
+</div>
+<div class="sub">
+Sensibilidade (casos completos): mesma direção do HR em <b>11 de 12</b> termos; exceção: <b>Quimioterapia: Sim</b> (HR próximo de 1).
+</div>
+</div>
+</div></div>
+</section></section>
+<section>
+<section id="conclusão" class="title-slide slide level1 center">
+<h1>Conclusão</h1>
+
+</section>
+<section id="conclusão-1" class="slide level2">
+<h2>Conclusão</h2>
+<div class="c-k" style="margin-bottom:16px; border-left:4px solid #b8862a;">
+<div style="font-size:.64em; font-weight:600; color:#e8f0ea; line-height:1.5;">
+No modelo de Cox, <b style="color:#d9b054;">ECGRUP, CIRURGIA, QUIMIO, ESCOLARI</b> e a interação <b style="color:#d9b054;">ECGRUP × QUIMIO</b> permaneceram associados ao risco de óbito.<br>A <b style="color:#d9b054;">cirurgia</b> reduz o risco em ≈ 66% (HR 0,34); o <b style="color:#d9b054;">estágio IV</b> multiplica o risco por ≈ 10,0 em relação ao estágio I.<br>Os riscos <b style="color:#d9b054;">não são proporcionais</b> (4 termos); o modelo por período é preferido pelo BIC.
+</div>
+</div>
+<div class="columns fill-s" style="min-height:360px;">
+<div class="column" style="width:32%;">
+<div class="c-g">
+<h3 class="ttl">
+Seleção
+</h3>
+<div class="txt" style="font-size:.66em; flex:1; display:flex; align-items:center;">
+6 candidatas, 4 permanecem e 1 interação.<br><br>O BIC vetou: SEXO, IDADE (+10 anos), ECGRUP × CIRURGIA.
+</div>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:32%;">
+<div class="c-g">
+<h3 class="ttl">
+Maiores efeitos
+</h3>
+<div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:7px; font-size:.58em;">
+<div>
+<b>Estadiamento: Estágio IV:</b><br>HR 9,99 (8,15–12,24)
+</div>
+<div>
+<b>Estadiamento: Estágio III:</b><br>HR 4,73 (3,83–5,86)
+</div>
+<div>
+<b>Cirurgia: Sim:</b><br>HR 0,34 (0,31–0,39)
+</div>
+<div>
+<b>Quimioterapia no estágio IV:</b><br>HR 0,39 (0,34–0,45)
+</div>
+</div>
+</div>
+</div><div class="column" style="width:2%;">
+
+</div><div class="column" style="width:32%;">
+<div class="c-d">
+<h3 class="ttl">
+Limitações
+</h3>
+<div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:7px; font-size:.58em;">
+<div>
+— Estudo observacional: associação não é causa
+</div>
+<div>
+— Viés de tempo imortal: quem morre cedo tem menos chance de operar ou fazer quimioterapia
+</div>
+<div>
+— Riscos não proporcionais em estadiamento e quimioterapia: o HR único é um efeito médio
+</div>
+<div>
+— RHC não é base populacional; dados ausentes em ESCOLARI e ECGRUP
+</div>
+</div>
+</div>
+</div></div>
+</section></section>
+<section id="fim." class="title-slide slide level1 unnumbered final-slide center">
+<h1>Fim.</h1>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'slide',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'fade',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 7.0e-2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    
+
+    <script>
+
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+
+      // slide changes (different for each slide format).
+
+      (function () {
+
+        // dispatch for htmlwidgets
+
+        function fireSlideEnter() {
+
+          const event = window.document.createEvent("Event");
+
+          event.initEvent("slideenter", true, true);
+
+          window.document.dispatchEvent(event);
+
+        }
+
+    
+
+        function fireSlideChanged(previousSlide, currentSlide) {
+
+          fireSlideEnter();
+
+    
+
+          // dispatch for shiny
+
+          if (window.jQuery) {
+
+            if (previousSlide) {
+
+              window.jQuery(previousSlide).trigger("hidden");
+
+            }
+
+            if (currentSlide) {
+
+              window.jQuery(currentSlide).trigger("shown");
+
+            }
+
+          }
+
+        }
+
+    
+
+        // hookup for slidy
+
+        if (window.w3c_slidy) {
+
+          window.w3c_slidy.add_observer(function (slide_num) {
+
+            // slide_num starts at position 1
+
+            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+
+          });
+
+        }
+
+    
+
+      })();
+
+    </script>
+
+    
+
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copiada");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copiada");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

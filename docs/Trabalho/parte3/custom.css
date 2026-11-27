@@ -1,0 +1,604 @@
+/* =============================================================
+   1. PALETA
+   ============================================================= */
+:root {
+  --bg:         #0b1712;   /* fundo geral (verde-petróleo escuro) */
+  --navy:       #10241d;   /* texto principal / cards escuros */
+  --verde:      #3f6b52;   /* verde institucional */
+  --verde-esc:  #2c5943;   /* verde escuro (destaques) */
+  --ouro:       #b8862a;   /* dourado */
+  --ouro-cl:    #d9b054;   /* dourado claro */
+  --cinza:      #6b7d73;   /* cinza-verde (rótulos) */
+  --cinza-esc:  #46564c;   /* cinza-verde escuro */
+  --sub:        #4f6257;   /* texto secundário */
+  --vermelho:   #a33a2d;   /* terracota (negativo / alerta) */
+  --card-g:     #e3efe6;   /* fundo do card verde */
+  --card-d:     #faf1de;   /* fundo do card dourado */
+  --branco:     #ffffff;
+}
+
+
+/* =============================================================
+   2. BASE DO REVEAL
+   ============================================================= */
+.reveal {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-size: 30px;
+  background: var(--bg);
+  color: var(--navy) !important;
+}
+
+.reveal .slides section {
+  color: var(--navy);
+}
+
+.reveal p,
+.reveal li {
+  line-height: 1.45;
+}
+
+.reveal ul li::marker {
+  color: var(--ouro);
+}
+
+
+/* =============================================================
+   3. TÍTULOS E SLIDES ESPECIAIS
+   ============================================================= */
+.reveal h1 { font-size: 2.4em; font-weight: 800; color: var(--ouro); }
+.reveal h2 { font-size: 1.7em; font-weight: 700; color: var(--ouro); }
+.reveal h3 { font-size: 1.3em; font-weight: 600; color: var(--ouro); }
+
+/* Slide de título */
+.reveal .title-slide {
+  background: url("media/transicao.png");
+  background-size: cover;
+  background-position: center;
+  color: var(--branco);
+}
+
+.reveal .title-slide h1,
+.reveal .title-slide h2,
+.reveal .title-slide p {
+  color: var(--branco);
+}
+
+/* Slide "glass" (translúcido) */
+.reveal .slides section.glass {
+  background: rgba(8, 18, 14, 0.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Rodapé e fragmentos */
+.reveal .footer   { font-size: 0.5em; color: #5f7566; }
+.reveal .fragment { color: var(--verde-esc); font-weight: 600; }
+
+/* Slide Final */
+.reveal .final-slide {
+  background: url("media/final.png");
+
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  color: white;
+}
+.reveal section.title-slide.final-slide,
+.reveal section.title-slide.final-slide h1 {
+  background: none !important;
+  background-color: transparent !important;
+  font-size: 2.5em !important;
+  background-image: none !important;
+}
+
+
+/* =============================================================
+   4. CAIXAS DE DESTAQUE (Evento / Censura / Tempo)
+   ============================================================= */
+.box-blue,
+.box-yellow,
+.box-gray,
+.box-terracotta {
+  padding: 0.7em;
+  border-radius: 8px;
+}
+
+.box-blue {
+  border-left: 8px solid var(--verde);
+  background: #e9f1ea;
+  box-shadow: 0 4px 12px rgba(16, 36, 29, 0.10);
+}
+
+.box-yellow {
+  border-left: 8px solid var(--ouro);
+  background: var(--card-d);
+  box-shadow: 0 4px 12px rgba(16, 36, 29, 0.08);
+}
+
+.box-gray {
+  border-left: 8px solid var(--cinza);
+  background: #eef1ee;
+  box-shadow: 0 4px 12px rgba(16, 36, 29, 0.07);
+}
+
+.box-terracotta {
+  border-left: 8px solid var(--ouro);
+  background: rgba(184, 134, 42, 0.08);
+  box-shadow: 0 4px 10px rgba(16, 36, 29, 0.10);
+}
+
+/* Destaques inline (p-valores, medianas, achados) */
+.highlight-blue   { color: var(--verde);     font-weight: 700; }
+.highlight-yellow { color: var(--ouro);      font-weight: 700; }
+.highlight-teal   { color: var(--verde-esc); font-weight: 700; }
+
+
+/* =============================================================
+   5. TABELAS NATIVAS, CÓDIGO E GRÁFICOS (gtsummary / ggsurvplot)
+   ============================================================= */
+.reveal table {
+  font-size: 0.7em;
+  border-collapse: collapse;
+}
+
+.reveal table th {
+  background: var(--verde-esc);
+  color: var(--branco);
+  padding: 0.4em 0.6em;
+}
+
+.reveal table td {
+  padding: 0.35em 0.6em;
+  border-bottom: 1px solid rgba(16, 36, 29, 0.15);
+}
+
+.reveal table tr:nth-child(even) td {
+  background: rgba(233, 241, 234, 0.6);
+}
+
+.reveal pre code {
+  font-size: 0.78em;
+  background: var(--navy);
+  color: #eaf3ec;
+  border-radius: 10px;
+  padding: 1em;
+}
+
+.reveal .cell-output-display img {
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(16, 36, 29, 0.15);
+}
+
+
+/* =============================================================
+   6. CARDS PRINCIPAIS E INTERNOS
+   ============================================================= */
+.c-g, .c-d {
+  border-radius: 14px;
+  padding: 1.1rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.c-g { background: var(--card-g); border: 1.5px solid var(--verde); }
+.c-d { background: var(--card-d); border: 1.5px solid var(--ouro); }
+
+.c-k {
+  background: var(--navy);
+  border-radius: 14px;
+  padding: 1.1rem 1.4rem;
+  text-align: left;
+}
+
+/* Cards internos (brancos) */
+.in-g, .in-d {
+  background: var(--branco);
+  border-radius: 10px;
+  padding: 9px 14px;
+  text-align: left;
+}
+
+.in-g { border: 1px solid rgba(63, 107, 82, 0.3);  border-left: 5px solid var(--verde); }
+.in-d { border: 1px solid rgba(184, 134, 42, 0.4); border-left: 5px solid var(--ouro); }
+
+
+/* =============================================================
+   7. TIPOGRAFIA AUXILIAR
+   ============================================================= */
+.ttl { font-size: 1.0em;  font-weight: 700; color: var(--navy); margin: 0; }
+.big { font-size: 2.2em;  font-weight: 800; line-height: 1.05; }
+.txt { font-size: 0.64em; color: var(--navy); line-height: 1.35; }
+.sub { font-size: 0.54em; color: var(--sub);  line-height: 1.4; }
+
+.lbl {
+  font-size: 0.54em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cinza);
+}
+
+
+/* =============================================================
+   8. SELOS DE CÓDIGO, PÍLULAS E NUMERAÇÃO
+   ============================================================= */
+.fn {
+  display: inline-block;
+  font-family: 'Courier New', monospace;
+  font-size: 0.62em;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 5px;
+  white-space: nowrap;
+  background: #dcead9;
+  color: var(--verde);
+}
+.fn-d { background: var(--ouro); color: var(--branco); }
+
+.pill {
+  display: inline-block;
+  font-size: 0.58em;
+  padding: 3px 13px;
+  border-radius: 99px;
+  font-weight: 600;
+  background: rgba(63, 107, 82, 0.12);
+  color: var(--verde-esc);
+  border: 0.5px solid rgba(63, 107, 82, 0.35);
+}
+.pill-d {
+  background: rgba(184, 134, 42, 0.12);
+  color: #7a5a12;
+  border-color: rgba(184, 134, 42, 0.4);
+}
+
+.num {
+  flex: 0 0 1.8em;
+  width: 1.8em;
+  height: 1.8em;
+  border-radius: 50%;
+  background: var(--verde);
+  color: var(--branco);
+  font-size: 0.78em;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.num-d { background: var(--ouro); }
+
+.item { display: flex; align-items: center; gap: 14px; }
+
+
+/* =============================================================
+   9. FLUXO DA METODOLOGIA E FUNIL DE SELEÇÃO
+   ============================================================= */
+.fluxo { display: flex; align-items: stretch; gap: 8px; }
+
+.passo {
+  flex: 1;
+  background: var(--branco);
+  border: 1.5px solid var(--verde);
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.seta { align-self: center; color: var(--ouro-cl); font-size: 0.8em; }
+
+/* Funil de seleção (resultados) */
+.funil { display: flex; align-items: stretch; gap: 8px; margin: 4px 0 12px 0; }
+
+.etp {
+  flex: 1;
+  background: var(--branco);
+  border: 1.5px solid var(--verde);
+  border-radius: 12px;
+  padding: 10px 12px;
+  text-align: left;
+}
+.etp-d { border-color: var(--ouro); }
+.etp-x { border-color: var(--vermelho); }
+
+.etp .n { font-size: 1.9em; font-weight: 800; line-height: 1; color: var(--verde); }
+.etp-d .n { color: var(--ouro); }
+.etp-x .n { color: var(--vermelho); }
+.etp .s { font-size: 0.5em; color: var(--cinza-esc); line-height: 1.3; margin-top: 4px; }
+
+
+/* =============================================================
+   10. TABELAS EM GRADE (lin)
+   ============================================================= */
+.lin {
+  display: grid;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 10px;
+  border-top: 1px solid rgba(63, 107, 82, 0.15);
+  font-size: 0.56em;
+  color: var(--navy);
+  text-align: left;
+}
+
+.lin-h {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cinza-esc);
+  border-top: none;
+  border-radius: 8px;
+}
+.c-g .lin-h { background: rgba(63, 107, 82, 0.14); }
+.c-d .lin-h { background: rgba(184, 134, 42, 0.18); }
+
+.lin b { font-weight: 700; }
+
+.lin-best {
+  background: rgba(184, 134, 42, 0.22);
+  border-radius: 8px;
+  font-weight: 700;
+  border-top-color: transparent;
+}
+.lin-dim { opacity: 0.6; }
+
+
+/* =============================================================
+   11. MARCADORES E TAGS DE DECISÃO
+   ============================================================= */
+.ok, .pos { color: var(--verde-esc); font-weight: 700; }
+.no, .neg { color: var(--vermelho);  font-weight: 700; }
+
+.tg {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 0.92em;
+  white-space: nowrap;
+}
+.tg-ok   { background: #d3ead9; color: #1f5a3a; }
+.tg-no   { background: #f5d9d3; color: #9b2c20; }
+.tg-ref  { background: #e4e8e4; color: var(--cinza-esc); }
+.tg-gold { background: #f3e2b8; color: #6b4d0f; }
+
+/* Marcador de "preencher" */
+.todo {
+  border: 1.5px dashed var(--ouro);
+  background: #fffaf0;
+  color: #7a5a12;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.56em;
+  text-align: left;
+}
+
+
+/* =============================================================
+   12. MENSAGENS-CHAVE, AVISOS E FÓRMULA
+   ============================================================= */
+.msg {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  background: rgba(217, 176, 84, 0.10);
+  border: 1px solid rgba(217, 176, 84, 0.35);
+  border-left: 5px solid var(--ouro-cl);
+  border-radius: 10px;
+  padding: 9px 16px;
+  margin: 0 0 12px 0;
+  font-size: 0.6em;
+  line-height: 1.35;
+  color: #e8f0ea;
+}
+.msg b { color: var(--ouro-cl); }
+
+.msg-k {
+  flex: 0 0 auto;
+  font-size: 0.72em;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: var(--ouro-cl);
+  padding: 3px 10px;
+  border-radius: 6px;
+}
+
+.callout {
+  border-left: 5px solid var(--vermelho);
+  background: #fdeeea;
+  color: #6e2a20;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 0.52em;
+  line-height: 1.4;
+  text-align: left;
+}
+.callout b { color: #9b2c20; }
+
+.callout-ok { border-left-color: var(--verde); background: #e7f1ea; color: #1f4a33; }
+.callout-ok b { color: var(--verde-esc); }
+
+.formula {
+  font-family: 'Courier New', monospace;
+  font-size: 0.5em;
+  line-height: 1.6;
+  background: var(--navy);
+  color: var(--ouro-cl);
+  border-radius: 10px;
+  padding: 10px 16px;
+  text-align: left;
+  margin-top: 12px;
+}
+.formula span { color: #cfe0d5; }
+
+
+/* =============================================================
+   13. GRÁFICOS E AUXILIARES DE LAYOUT
+   ============================================================= */
+.plot { display: flex; justify-content: center; }
+
+.plot img {
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  background: var(--branco);
+  margin: 0 auto;
+  max-width: 100%;
+}
+
+.g2 { display: grid; grid-template-columns: 1fr 1fr;       gap: 16px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr;   gap: 16px; }
+
+
+/* =============================================================
+   14. SLIDE FINAL (sem tarja atrás do título)
+   ============================================================= */
+/* O fundo (final.png) é desenhado pelo .slide-background; a própria
+   <section> não pode repetir a imagem, senão aparece uma tarja atrás do título. */
+.reveal .slides section.final-slide {
+  background: none !important;
+  background-image: none !important;
+  background-color: transparent !important;
+}
+.reveal .slides section.final-slide h1,
+.reveal .slides section.final-slide h2 {
+  color: var(--branco);
+  background: none !important;
+  font-size: 2.5em;
+}
+
+
+/* =============================================================
+   15. OCUPAÇÃO VERTICAL DOS SLIDES
+   ============================================================= */
+/* As colunas ficam SEMPRE lado a lado: o contêiner é forçado em linha
+   e cada .column mantém o width="49%" / "2%" definido no .qmd.
+   (Sem isto, o display:flex do .column o tornava bloco e empilhava.) */
+.reveal .slides section .columns {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  justify-content: flex-start;
+  gap: 0 !important;
+  width: 100%;
+}
+
+.reveal .slides section .columns > .column {
+  flex: 0 0 auto !important;   /* respeita o width do .qmd (49% / 2% / 32%…) */
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* cartões esticam até o fim da coluna */
+.reveal .slides section .columns > .column > .c-g,
+.reveal .slides section .columns > .column > .c-d,
+.reveal .slides section .columns > .column > .c-k,
+.reveal .slides section .columns > .column > .plot {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* altura mínima do bloco de colunas (área útil ≈ 93 a 650 px) */
+.reveal .slides section .columns.fill   { min-height: 540px; }  /* logo após o título */
+.reveal .slides section .columns.fill-m { min-height: 450px; }  /* após a faixa .msg */
+.reveal .slides section .columns.fill-s { min-height: 340px; }  /* após outros blocos */
+
+/* itens internos dividem a altura que sobra no cartão */
+.c-g > .in-g, .c-g > .in-d,
+.c-d > .in-g, .c-d > .in-d { flex: 1 1 auto; }
+
+.c-g > .in-g:not(.item), .c-g > .in-d:not(.item),
+.c-d > .in-g:not(.item), .c-d > .in-d:not(.item) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.c-g > .g2 { flex: 1 1 auto; grid-auto-rows: 1fr; }
+.g2 > .in-g { display: flex; flex-direction: column; justify-content: center; }
+
+/* linhas de tabela esticam (o cabeçalho não) */
+.c-g > .lin:not(.lin-h),
+.c-d > .lin:not(.lin-h) { flex: 1 1 auto; }
+
+/* distribui o espaço livre entre os blocos de um cartão só de texto */
+.spread { justify-content: space-evenly; }
+
+/* cartões com pouco conteúdo: fontes maiores */
+.zoom .txt  { font-size: .72em; }
+.zoom .sub  { font-size: .6em; }
+.zoom .lbl  { font-size: .6em; }
+.zoom .pill { font-size: .68em; }
+.zoom .fn   { font-size: .7em; }
+.zoom .ttl  { font-size: 1.12em; }
+.zoom .big  { font-size: 2.7em; }
+.zoom .lin  { font-size: .64em; }
+
+/* funil de seleção e fórmula: mais altos */
+.funil { margin: 10px 0 18px 0; }
+.etp   { padding: 16px 14px; }
+.etp .n { font-size: 2.4em; }
+.etp .s { font-size: .6em; }
+.formula { font-size: .58em; padding: 14px 20px; }
+
+/* =============================================================
+   17. DISTINÇÃO VISUAL ENTRE ETAPAS (REALÇADA)
+   Prefixo "ETAPA I ·" / "ETAPA II ·" injetado no título h2,
+   com a cor da etapa. Sem pílula separada.
+   Aplicar no título do slide: ## Título {.etapa1} ou {.etapa2}
+   ============================================================= */
+.reveal .slides section.present.etapa1 h2,
+.reveal .slides section.present.etapa2 h2 {
+  position: relative;
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+}
+
+/* Prefixo "ETAPA I ·" / "ETAPA II ·" antes do título */
+.reveal .slides section.present.etapa1 h2::before,
+.reveal .slides section.present.etapa2 h2::before {
+  content: "ETAPA I · ";
+  color: #3f6b52;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.reveal .slides section.present.etapa2 h2::before {
+  content: "ETAPA II · ";
+  color: #d9b054;
+}
+
+/* Linha decorativa sob o título (grossa + brilho) */
+.reveal .slides section.present.etapa1 h2::after,
+.reveal .slides section.present.etapa2 h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 140px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.reveal .slides section.present.etapa1 h2::after {
+  background: linear-gradient(90deg, #3f6b52 0%, #2c5943 100%);
+  box-shadow: 0 2px 8px rgba(63, 107, 82, 0.55);
+}
+
+.reveal .slides section.present.etapa2 h2::after {
+  background: linear-gradient(90deg, #d9b054 0%, #b8862a 100%);
+  box-shadow: 0 2px 8px rgba(217, 176, 84, 0.55);
+}
+
+/* Slides de seção, conclusão e final não recebem prefixo nem linha */
+.reveal .slides section.present.level1 h2::before,
+.reveal .slides section.present.level1 h2::after,
+.reveal .slides section.present.final-slide h2::before,
+.reveal .slides section.present.final-slide h2::after {
+  display: none !important;
+}

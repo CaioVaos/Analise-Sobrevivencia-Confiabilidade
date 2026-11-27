@@ -25,7 +25,7 @@
     "href": "index.html",
     "title": "Análise de Sobrevivência e Confiabilidade",
     "section": "",
-    "text": "Fundação Oncocentro de São Paulo (FOSP) · Câncer de Fígado (C22)\n\n\n\nInstituição: Universidade Federal Fluminense (UFF)  ·  Autor: Caio Salviano  ·  Período: 2026.2\n\n\n\n\n📉\n\n\nParte I\n\nAnálise Não Paramétrica\n\n\nEstimador de Kaplan-Meier, comparação de curvas e testes de log-rank\n\nVisualizar →\n\n\n\n\n🧬\n\n\nParte II\n\nModelos Paramétricos\n\n\nAjuste de distribuições paramétricas, seleção de variáveis e RTM\n\nVisualizar →\n\n\n\n\n⏳\n\n\nParte III\n\nModelo de Cox\n\n\nEm breve\n\nVisualizar →"
+    "text": "Fundação Oncocentro de São Paulo (FOSP) · Câncer de Fígado (C22)\n\n\n\nInstituição: Universidade Federal Fluminense (UFF)  ·  Autor: Caio Salviano  ·  Período: 2026.2\n\n\n\n\n📉\n\n\nParte I\n\nAnálise Não Paramétrica\n\n\nEstimador de Kaplan-Meier, comparação de curvas e testes de log-rank\n\nVisualizar →\n\n\n\n\n🧬\n\n\nParte II\n\nModelos Paramétricos\n\n\nAjuste de distribuições paramétricas, seleção de variáveis e RTM\n\nVisualizar →\n\n\n\n\n🔬\n\n\nParte III\n\nModelo de Cox\n\n\nRegressão de Cox, riscos proporcionais e razão de riscos\n\nVisualizar →"
   },
   {
     "objectID": "Trabalho/parte1/index.html#contexto-do-estudo",
@@ -551,5 +551,152 @@
     "title": "Análise de SobrevivênciaCâncer de Fígado",
     "section": "Perfis Previstos",
     "text": "Perfis Previstos\n\n\n\n\n\n\n\n\n\n\nMedianas previstas\n\n\n\nDesfavorável\n\n\nEstágio IV · sem cirurgia · sem quimio · Analfabeto≈ 1,9 meses (IC95% 1,4–2,5).\n\n\n\n\nFavorável\n\n\nEstágio I · cirurgia · quimio · Ensino superiormediana não atingida no seguimento.\n\n\n\n\n\nLeitura qualitativa. Perfis extremos e ilustrativos (sem idade, que saiu do modelo); a mediana favorável é extrapolação além do acompanhamento (máx. 143 meses)."
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#retomada-das-partes-i-e-ii",
+    "href": "Trabalho/parte3/index.html#retomada-das-partes-i-e-ii",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Retomada das Partes I e II",
+    "text": "Retomada das Partes I e II\n\n\n\n\nA base analítica\n\n\n\n\n👥 Pacientes\n\n\n4.210\n\n\nC22 · FOSP · 2014–2019\n\n\n\n\n💀 Óbitos por câncer\n\n\n2.760\n\n\n65,6% · evento de interesse\n\n\n\n\n⏱️ Mediana global\n\n\n14,0\n\n\nmeses de sobrevida\n\n\n\n\n🚫 Censuras\n\n\n1.450\n\n\nsem óbito por câncer\n\n\n\n\n\n\n\n\n\nPor que uma Parte III?\n\n\n\nParte II\n\n\nModelo paramétrico Gama Generalizada; estadiamento, cirurgia, quimioterapia (por estágio) e escolaridade permaneceram.\n\n\n\n\nLimite\n\n\nOs resultados dependem da distribuição escolhida para o tempo até o óbito.\n\n\n\n\nPergunta da Parte III\n\n\nAs mesmas conclusões se sustentam sem supor uma distribuição? E o efeito dos fatores é constante ao longo do tempo?"
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#objetivo",
+    "href": "Trabalho/parte3/index.html#objetivo",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Objetivo",
+    "text": "Objetivo\n\n\n\n\n\nI\n\n\nAjustar e selecionar\n\n\n\nQuais fatores permanecem no modelo de Cox quando analisados em conjunto?\n\n\nSeleção em 6 passosTRV + BICInterações\n\n\nMesmas candidatas e mesma regra de decisão da Parte II\n\n\n\n\n\n\n\n\nII\n\n\nDiagnosticar e interpretar\n\n\n\nO modelo se ajusta bem e os riscos são proporcionais? Quanto cada fator muda o risco de óbito?\n\n\nCox-SnellSchoenfeldRazão de riscos (HR)\n\n\nComparação final com o modelo paramétrico da Parte II"
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#o-modelo-de-cox",
+    "href": "Trabalho/parte3/index.html#o-modelo-de-cox",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "O Modelo de Cox",
+    "text": "O Modelo de Cox\n\n\n\n\nComo o modelo funciona\n\n\n\nSemiparamétrico: o risco basal λ₀(t) fica livre; só os efeitos das covariáveis são modelados\n\n\n\n\nRisco proporcional: λ(t | x) = λ₀(t) · exp(β′x); a razão entre dois pacientes não depende do tempo\n\n\n\n\nEstimação por verossimilhança parcial: usa apenas a ordem dos óbitos\n\n\n\nAjustado com coxph() do pacote survival\n\n\n\n\n\n\n\nComo interpretar\n\n\n\nHR = exp(β), razão de riscos, com IC95%\n\n\n\n\nHR &gt; 1: maior risco de óbito · HR &lt; 1: menor risco\n\n\n\n\nParte II × Parte III: a RTM (tempo mediano) e o HR (risco) contam a mesma história com sinais invertidos nos modelos AFT"
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#seleção-de-variáveis",
+    "href": "Trabalho/parte3/index.html#seleção-de-variáveis",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Seleção de Variáveis",
+    "text": "Seleção de Variáveis\n\n\nOs 6 passos de seleção · TRV a 10% + BIC\n\n\n\n\n\nPasso 1\n\n\nUma a uma contra o modelo nulo\n\n\n\n▶\n\n\n\nPasso 2\n\n\nModelo múltiplo, retirando uma por vez\n\n\n\n▶\n\n\n\nPasso 3\n\n\nReentrada das descartadas\n\n\n\n▶\n\n\n\nPasso 4\n\n\nReavaliação das excluídas no passo 1\n\n\n\n▶\n\n\n\nPasso 5\n\n\nRetirada final, uma por vez\n\n\n\n▶\n\n\n\nPasso 6\n\n\nInterações (até duas)\n\n\n\n\n\n\n\n\n\n\nAntes do passo 1\n\n\n\nFiltro: p &lt; 0,25 no Log-Rank ou no Peto-Peto\n\n\n\n\nCandidatas: as mesmas 6 da Parte II · mesma amostra em todos os modelos\n\n\n\n\nInterações (passo 6): ECGRUP × CIRURGIA e ECGRUP × QUIMIO\n\n\n\n\n\n\n\n\nRegra de decisão\n\n\n\nEntra/fica se p (TRV) &lt; 0,10 E ΔBIC &gt; 0\n\n\n\n\nΔBIC = BIC(sem o termo) − BIC(com o termo); positivo favorece manter o termo\n\n\n\n\nNo Cox, o BIC usa o nº de óbitos (2.760): cada parâmetro extra custa ≈ 7,9 e evita reter efeitos triviais"
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#avaliação-e-interpretação",
+    "href": "Trabalho/parte3/index.html#avaliação-e-interpretação",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Avaliação e Interpretação",
+    "text": "Avaliação e Interpretação\n\n\n\n\nAjuste global\n\n\n\nCox-Snell · os resíduos devem se comportar como Exp(1): risco acumulado sobre a reta de 45°\n\n\n\npredict(type = “expected”)\n\n\n\n\n\n\n\nRiscos proporcionais\n\n\n\nSchoenfeld · teste por termo e global (cox.zph) e gráfico no tempo\n\n\n\n\nSe violar: efeito por período de seguimento\n\n\n\n\n\n\n\n\nInterpretação\n\n\n\nHR · razão de riscos, com IC95%\n\n\n\n\nPerfis previstos · curvas de sobrevida por perfil de paciente\n\n\n\nComparação com o modelo paramétrico da Parte II"
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#covariáveis-candidatas",
+    "href": "Trabalho/parte3/index.html#covariáveis-candidatas",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Covariáveis Candidatas",
+    "text": "Covariáveis Candidatas\n\nCritérioAs 7 das 7 covariáveis qualitativas passam no filtro de 0,25; a escolha das 6 candidatas é clínica (as mesmas da Parte II).\n\n\n\nVariávelJustificativa clínicaLog-RankPeto-PetoStatus\n\n\nSexo SEXODiferença modesta na Parte I0,0460,049candidata\n\n\nEscolaridade ESCOLARIMarcador de acesso a diagnóstico e cuidado&lt; 0,001&lt; 0,001candidata\n\n\nEstadiamento ECGRUPExtensão da doença no diagnóstico (principal fator prognóstico)&lt; 0,001&lt; 0,001candidata\n\n\nCirurgia CIRURGIAÚnico tratamento potencialmente curativo&lt; 0,001&lt; 0,001candidata\n\n\nQuimioterapia QUIMIOTratamento sistêmico (curvas se cruzam na Parte I)&lt; 0,001&lt; 0,001candidata\n\n\nIdade IDADE10Quantitativa; entra por justificativa clínica (por 10 anos)——candidata\n\n\nAtendimento CATEATENDCategoria Particular muito pequena (fora)&lt; 0,001&lt; 0,001fora\n\n\nRadioterapia RADIOPoucos tratados (fora por justificativa clínica)0,004&lt; 0,001fora\n\n\n“Sem informação” e “Não se aplica” mantidos como categorias próprias (ver Base Analítica)."
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#seleção-em-resumo",
+    "href": "Trabalho/parte3/index.html#seleção-em-resumo",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Seleção em Resumo",
+    "text": "Seleção em Resumo\n\nResultadoDas 6 candidatas, 4 permanecem (saem: SEXO, IDADE (+10 anos)); entra a interação ECGRUP × QUIMIO.\n\n\n\n\nCandidatas\n\n\n6\n\n\nECGRUP, CIRURGIA, QUIMIO, ESCOLARI, SEXO, IDADE (+10 anos)\n\n\n\n▶\n\n\n\nPasso 1\n\n\n5\n\n\nSEXOfica de fora\n\n\n\n▶\n\n\n\nPasso 2\n\n\n4\n\n\nIDADE (+10 anos)sai\n\n\n\n▶\n\n\n\nPassos 3 e 4\n\n\n4\n\n\nnenhumareentrada\n\n\n\n▶\n\n\n\nPasso 5\n\n\n4\n\n\ntodas ficam\n\n\n\n▶\n\n\n\nPasso 6\n\n\n+1\n\n\nECGRUP × QUIMIOentra\n\n\n\n▶\n\n\n\nModelo final\n\n\n4+1\n\n\nvariáveis+interação17 parâmetros\n\n\n\n\nSurv(tempo, cens) ~ ECGRUP + CIRURGIA + QUIMIO + ESCOLARI + ECGRUP × QUIMIOmodelo: Cox (riscos proporcionais)"
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#passos-1-e-2",
+    "href": "Trabalho/parte3/index.html#passos-1-e-2",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Passos 1 e 2",
+    "text": "Passos 1 e 2\n\nResultadoNo passo 1 entram 5 de 6 candidatas (fora: SEXO).No passo 2 ficam 4 de 5 (saem: IDADE (+10 anos)).\n\n\n\n\n\nPasso 1 · uma variável por vez\n\n\nVariávelp (TRV)BICΔBICDecisão\n\n\nECGRUP&lt; 0,00141.628,7+1.082,5entra\n\n\nCIRURGIA&lt; 0,00141.945,3+765,9entra\n\n\nQUIMIO&lt; 0,00142.705,1+6,1entra\n\n\nESCOLARI&lt; 0,00142.656,6+54,6entra\n\n\nSEXO0,04742.715,2−4,0não entra (BIC)\n\n\nIDADE (+10 anos)&lt; 0,00142.681,9+29,3entra\n\n\nBIC do modelo nulo: 42.711,2. ΔBIC = BIC(nulo) − BIC(com o termo).\n\n\n\n\n\n\n\nPasso 2 · modelo múltiplo\n\n\nRetiradap (TRV)BICΔBICDecisão\n\n\nECGRUP&lt; 0,00141.845,4+888,6fica\n\n\nCIRURGIA&lt; 0,00141.352,9+396,1fica\n\n\nQUIMIO&lt; 0,00141.241,3+284,5fica\n\n\nESCOLARI&lt; 0,00140.976,0+19,2fica\n\n\nIDADE (+10 anos)0,06040.952,4−4,4sai (BIC)\n\n\nBIC do modelo completo: 40.956,8. Dourado: significativo no TRV, mas vetado pelo BIC."
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#passos-3-a-6",
+    "href": "Trabalho/parte3/index.html#passos-3-a-6",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Passos 3 a 6",
+    "text": "Passos 3 a 6\n\nResultadoO BIC vetou 3 termo(s) significativo(s) no TRV: SEXO, IDADE (+10 anos), ECGRUP × CIRURGIA.Cada parâmetro extra custa ≈ 7,9 no BIC (ln 2.760 óbitos).\n\n\n\n\n\nPassos 3 e 4 · reentrada e reavaliação\n\n\nPasso 3 · descartadas no passo 2\n\n\nReentradap (TRV)BICΔBICDecisão\n\n\nIDADE (+10 anos)0,06040.956,8−4,4não entra (BIC)\n\n\nBIC do modelo-base: 40.952,4.\n\n\nPasso 4 · excluídas no passo 1\n\n\nReentradap (TRV)BICΔBICDecisão\n\n\nSEXO0,92840.960,3−7,9não entra\n\n\nBIC do modelo-base: 40.952,4.\n\n\n\n\n\n\n\nPassos 5 e 6 · retirada final e interações\n\n\nPasso 5 · retirada, uma por vez\n\n\nRetiradap (TRV)BICΔBICDecisão\n\n\nECGRUP&lt; 0,00141.837,6+885,2fica\n\n\nCIRURGIA&lt; 0,00141.369,9+417,5fica\n\n\nQUIMIO&lt; 0,00141.238,5+286,1fica\n\n\nESCOLARI&lt; 0,00140.977,2+24,8fica\n\n\nBIC do modelo completo: 40.952,4.\n\n\nPasso 6 · interações\n\n\nInteraçãop (TRV)BICΔBICDecisão\n\n\nECGRUP × CIRURGIA&lt; 0,00140.969,4−17,0não entra (BIC)\n\n\nECGRUP × QUIMIO&lt; 0,00140.909,3+43,1entra\n\n\nBIC do modelo sem interações: 40.952,4."
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#modelo-selecionado",
+    "href": "Trabalho/parte3/index.html#modelo-selecionado",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Modelo Selecionado",
+    "text": "Modelo Selecionado\n\n\n\n\nPermaneceram\n\n\n\nECGRUPCIRURGIAQUIMIOESCOLARI\n\n\n\nTodos com p &lt; 0,10 e ΔBIC &gt; 0.\n\n\n\n\n\n\n\nSaíram\n\n\n\nSEXOIDADE (+10 anos)\n\n\nExcluídas por critério clínico:RADIO e CATEATEND\n\n\n\n\n\n\n\n\nInteração mantida\n\n\n\nECGRUP × QUIMIO\n\n\n\n17 parâmetros · Cox.O BIC vetou: SEXO, IDADE (+10 anos), ECGRUP × CIRURGIA.\n\n\n\n\nSurv(tempo, cens) ~ ECGRUP + CIRURGIA + QUIMIO + ESCOLARI + ECGRUP × QUIMIO"
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#aic-e-bic-dos-modelos",
+    "href": "Trabalho/parte3/index.html#aic-e-bic-dos-modelos",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "AIC e BIC dos Modelos",
+    "text": "AIC e BIC dos Modelos\n\nResultadoO modelo final tem o menor BIC (40.909): −43 em relação ao modelo sem interação e −55 em relação a usar todas as candidatas.\n\n\n\nComparação de modelos de Cox\n\n\nModeloParâm.logLikAICBICΔBIC\n\n\nPasso 6 (final)17-20.387,340.808,640.909,30\n\n\nPasso 4 = Passo 512-20.428,740.881,340.952,4+43,1\n\n\nTodas as candidatas14-20.426,940.881,840.964,7+55,4\n\n\nNulo0-21.355,642.711,242.711,2+1.801,9\n\n\nOrdenado por BIC. O BIC usa o nº de óbitos como tamanho amostral; AIC e BIC não são comparáveis aos da Parte II (verossimilhança parcial)."
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#diagnóstico-cox-snell",
+    "href": "Trabalho/parte3/index.html#diagnóstico-cox-snell",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Diagnóstico · Cox-Snell",
+    "text": "Diagnóstico · Cox-Snell\n\nLeituraA KM dos resíduos acompanha a reta de 45° até ≈ 2 no risco acumulado, indicando bom ajuste na maior parte dos dados; o desvio na cauda direita reflete poucos pacientes em risco."
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#diagnóstico-riscos-proporcionais",
+    "href": "Trabalho/parte3/index.html#diagnóstico-riscos-proporcionais",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Diagnóstico · Riscos Proporcionais",
+    "text": "Diagnóstico · Riscos Proporcionais\n\nResultado4 de 5 termos rejeitam a proporcionalidade dos riscos a 5%; teste global: p &lt; 0,001.Mantêm efeito constante: Cirurgia (p = 0,278).\n\n\n\n\n\n\n\n\n\n\n\nTeste de Schoenfeld\n\n\nTermoχ²glpStatus\n\n\nEstadiamento123,095&lt; 0,001violada\n\n\nCirurgia1,1710,278não rejeitada\n\n\nQuimioterapia282,491&lt; 0,001violada\n\n\nEscolaridade11,1750,048limítrofe\n\n\nEstadiamento × Quimioterapia259,225&lt; 0,001violada\n\n\nGlobal410,3017&lt; 0,001violada\n\n\nLimítrofe em Escolaridade (p = 0,048). Linha vermelha = efeito constante; curva se afastando dela = efeito que muda no tempo. Com n grande o teste é muito sensível: leia junto com o gráfico."
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#estratégia-para-riscos-não-proporcionais",
+    "href": "Trabalho/parte3/index.html#estratégia-para-riscos-não-proporcionais",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Estratégia para Riscos Não Proporcionais",
+    "text": "Estratégia para Riscos Não Proporcionais\n\nEstratégiaOs termos que violam (Estadiamento, Quimioterapia, Escolaridade) ganham um HR por período (0–6 m, 6–12 m, &gt; 12 m); o modelo por período é comparado ao de efeito constante por TRV e BIC.\n\n\n\n\n\n\n\n\n\n\n\nMaiores variações no tempo\n\n\nEfeito0–6 m6–12 m&gt; 12 m\n\n\nEstadiamento: Não se aplica11,834,031,58\n\n\nQuimioterapia: Sim0,220,731,33\n\n\nEstadiamento: Sem informação7,723,291,59\n\n\nHR por período (IC95% no gráfico). Os 3 efeitos que mais variam, de 11.\n\n\n\n\n\nTRV (por período × constante): 501,62 (gl 22; p &lt; 0,001) · ΔBIC = +327,3 → o BIC prefere o efeito por período.Limitação: a interação ECGRUP × QUIMIO sai deste modelo: HR médios entre estágios."
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#razão-de-riscos",
+    "href": "Trabalho/parte3/index.html#razão-de-riscos",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Razão de Riscos",
+    "text": "Razão de Riscos\n\n\n\n\n\n\n\n\n\n\nMaiores efeitos\n\n\n\nEstadiamento: Estágio IV:HR 9,99 (8,15–12,24)\n\n\n\nEstadiamento: Estágio III:HR 4,73 (3,83–5,86)\n\n\n\nCirurgia: Sim:HR 0,34 (0,31–0,39)\n\n\n\nEscolaridade: Ensino superior:HR 0,53 (0,42–0,66)\n\n\n\nEstadiamento: Estágio II:HR 1,70 (1,37–2,11)\n\n\n\nHR &gt; 1: maior risco de óbito por câncer; HR &lt; 1: menor risco. Com a interação ECGRUP × QUIMIO no modelo, o HR de cada efeito principal vale na categoria de referência do outro (ver próximo slide)."
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#quimioterapia-depende-do-estágio",
+    "href": "Trabalho/parte3/index.html#quimioterapia-depende-do-estágio",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Quimioterapia Depende do Estágio",
+    "text": "Quimioterapia Depende do Estágio\n\nResultadoA quimioterapia se associa a menor risco nos estágios III, IV, Sem informação, Não se aplica (HR de 0,38 a 0,59) e sem efeito detectável nos estágios I, II.\n\n\n\n\n\nEfeito da quimioterapia em cada estágio\n\n\nEstágioHR da quimioterapia (IC95%)Leitura\n\n\nEstágio I1,10 (0,81–1,48)sem efeito detectável\n\n\nEstágio II0,98 (0,79–1,23)sem efeito detectável\n\n\nEstágio III0,59 (0,49–0,70)protetora\n\n\nEstágio IV0,39 (0,34–0,45)protetora\n\n\nSem informação0,41 (0,34–0,50)protetora\n\n\nNão se aplica0,38 (0,31–0,48)protetora\n\n\nHR = exp(βQUIMIO + βECGRUP×QUIMIO), com IC95% pela matriz de covariância do modelo.\n\n\n\n\n\n\n\nComo ler\n\n\n\nO efeito da quimioterapia cresce com a gravidade do estadiamento: sem benefício na doença inicial e protetor nos estágios avançados.\n\n\n\n\n\nCautela. Associação observacional: quem recebe quimioterapia pode ser mais saudável ou ter sobrevivido o bastante para recebê-la (viés de tempo imortal).\n\n\n\n\nO HR global de QUIMIO (1,10; IC inclui 1) vale só para o estágio de referência (I)."
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#perfis-previstos",
+    "href": "Trabalho/parte3/index.html#perfis-previstos",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Perfis Previstos",
+    "text": "Perfis Previstos\n\n\n\n\n\n\n\n\n\n\nMedianas previstas\n\n\n\nFavorável\n\n\nEstadiamento: Estágio I · Cirurgia: Sim · Quimioterapia: Não · Escolaridade: Ensino superiormediana não atingida no seguimento.\n\n\n\n\nDesfavorável, sem quimioterapia\n\n\nEstadiamento: Estágio IV · Cirurgia: Não · Quimioterapia: Não · Escolaridade: Analfabetomediana ≈ 2,2 meses (IC95% 1,9–2,7).\n\n\n\n\nDesfavorável, com quimioterapia\n\n\nEstadiamento: Estágio IV · Cirurgia: Não · Quimioterapia: Sim · Escolaridade: Analfabetomediana ≈ 5,8 meses (IC95% 4,8–7,6).\n\n\n\n\n\nPerfis ilustrativos, definidos clinicamente. No Estágio IV, a quimioterapia tem HR 0,39 (0,34–0,45). Medianas fora do acompanhamento são extrapolação."
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#cox-modelo-paramétrico",
+    "href": "Trabalho/parte3/index.html#cox-modelo-paramétrico",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Cox × Modelo Paramétrico",
+    "text": "Cox × Modelo Paramétrico\n\nResultadoDos 17 termos em comum, 16 têm a mesma conclusão de significância (5%) e 16 têm direção coerente com a Gama Generalizada da Parte II.\n\n\n\n\n\nConcordância\n\n\n\nMesma significância\n\n\n16/17\n\n\n\n\nDireção coerente\n\n\n16/17\n\n\n\nNos modelos AFT o sinal esperado do coeficiente é o oposto ao do Cox (tempo maior = risco menor).\n\n\n\n\n\n\n\nDivergências\n\n\n\nQuimioterapia: Sim: p Cox 0,546 · p Par. 0,568efeito ≈ nulo nos dois modelos\n\n\n\n\nEscolaridade: Sem informação: p Cox 0,018 · p Par. 0,105limítrofe: o p cruza 0,05\n\n\n\nSensibilidade (casos completos): mesma direção do HR em 11 de 12 termos; exceção: Quimioterapia: Sim (HR próximo de 1)."
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#conclusão-1",
+    "href": "Trabalho/parte3/index.html#conclusão-1",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Conclusão",
+    "text": "Conclusão\n\n\nNo modelo de Cox, ECGRUP, CIRURGIA, QUIMIO, ESCOLARI e a interação ECGRUP × QUIMIO permaneceram associados ao risco de óbito.A cirurgia reduz o risco em ≈ 66% (HR 0,34); o estágio IV multiplica o risco por ≈ 10,0 em relação ao estágio I.Os riscos não são proporcionais (4 termos); o modelo por período é preferido pelo BIC.\n\n\n\n\n\n\nSeleção\n\n\n6 candidatas, 4 permanecem e 1 interação.O BIC vetou: SEXO, IDADE (+10 anos), ECGRUP × CIRURGIA.\n\n\n\n\n\n\n\nMaiores efeitos\n\n\n\nEstadiamento: Estágio IV:HR 9,99 (8,15–12,24)\n\n\nEstadiamento: Estágio III:HR 4,73 (3,83–5,86)\n\n\nCirurgia: Sim:HR 0,34 (0,31–0,39)\n\n\nQuimioterapia no estágio IV:HR 0,39 (0,34–0,45)\n\n\n\n\n\n\n\n\nLimitações\n\n\n\n— Estudo observacional: associação não é causa\n\n\n— Viés de tempo imortal: quem morre cedo tem menos chance de operar ou fazer quimioterapia\n\n\n— Riscos não proporcionais em estadiamento e quimioterapia: o HR único é um efeito médio\n\n\n— RHC não é base populacional; dados ausentes em ESCOLARI e ECGRUP"
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#passos-3-e-4",
+    "href": "Trabalho/parte3/index.html#passos-3-e-4",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Passos 3 e 4",
+    "text": "Passos 3 e 4\n\nResultadoNenhuma reentrada. Passo 3: IDADE (+10 anos) (p 0,060, ΔBIC −4,4); Passo 4: SEXO (p 0,928, ΔBIC −7,9).\n\n\n\n\n\nPasso 3 · reentrada das descartadas\n\n\nDescartadas no passo 2\n\n\nReentradap (TRV)BICΔBICDecisão\n\n\nIDADE (+10 anos)0,06040.956,8−4,4não entra (BIC)\n\n\nBIC do modelo-base: 40.952,4. ΔBIC = BIC(base) − BIC(com o termo).\n\n\n\n\n\n\n\nPasso 4 · reavaliação das excluídas\n\n\nExcluídas no passo 1\n\n\nReentradap (TRV)BICΔBICDecisão\n\n\nSEXO0,92840.960,3−7,9não entra\n\n\nBIC do modelo-base: 40.952,4. ΔBIC = BIC(base) − BIC(com o termo)."
+  },
+  {
+    "objectID": "Trabalho/parte3/index.html#passos-5-e-6",
+    "href": "Trabalho/parte3/index.html#passos-5-e-6",
+    "title": "Análise de SobrevivênciaCâncer de Fígado",
+    "section": "Passos 5 e 6",
+    "text": "Passos 5 e 6\n\nResultadoO BIC vetou 3 termo(s) significativo(s) no TRV: SEXO, IDADE (+10 anos), ECGRUP × CIRURGIA.Cada parâmetro extra custa ≈ 7,9 no BIC (ln 2.760 óbitos).\n\n\n\n\n\nPasso 5 · retirada final\n\n\nRetiradap (TRV)BICΔBICDecisão\n\n\nECGRUP&lt; 0,00141.837,6+885,2fica\n\n\nCIRURGIA&lt; 0,00141.369,9+417,5fica\n\n\nQUIMIO&lt; 0,00141.238,5+286,1fica\n\n\nESCOLARI&lt; 0,00140.977,2+24,8fica\n\n\nBIC do modelo completo: 40.952,4. Todas ficam: nenhuma sai na retirada final.\n\n\n\n\n\n\n\nPasso 6 · interações\n\n\nInteraçãop (TRV)BICΔBICDecisão\n\n\nECGRUP × CIRURGIA&lt; 0,00140.969,4−17,0não entra (BIC)\n\n\nECGRUP × QUIMIO&lt; 0,00140.909,3+43,1entra\n\n\nBIC do modelo sem interações: 40.952,4. Dourado: significativa no TRV, mas vetada pelo BIC."
   }
 ]

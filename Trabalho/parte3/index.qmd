@@ -1,0 +1,886 @@
+---
+title: "<span style='color:#d9b054;'>Análise de Sobrevivência<br>Câncer de Fígado</span>"
+subtitle: "<span style='font-size:26px; color:#cfe0d5;'>Parte III: Modelo de Regressão de Cox</span>"
+author: "<span style='color:#ffffff;'>Caio Salviano · caiosalviano@id.uff.br</span>"
+institute: "<span style='color:#ffffff;'>Universidade Federal Fluminense</span>"
+date: today
+date-format: "DD/MM/YYYY"
+lang: pt
+format:
+  revealjs:
+    css: custom.css
+    slide-number: true
+    number-sections: false
+    incremental: false
+    transition: slide
+    background-transition: fade
+    width: 1280
+    height: 720
+    margin: 0.07
+    auto-stretch: false
+    title-slide-attributes:
+      data-background-image: "media/capa.png"
+      data-background-size: cover
+---
+
+```{r}
+#| include: false
+# =============================================================================
+# Lê as saídas de analise_cox.R em Trabalho/parte3/data e /plots:
+#   data/tabelas_parte3.RDS  e  data/modelo_cox.RDS
+# Todos os números dos slides vêm dessas saídas. Só o texto `leitura_cs` abaixo
+# depende da sua leitura do gráfico de Cox-Snell.
+# =============================================================================
+library(survival)
+raw     <- readRDS("data/tabelas_parte3.RDS")
+mod_cox <- readRDS("data/modelo_cox.RDS")
+base    <- raw$base
+
+# ---- EDITAR após olhar o gráfico de Cox-Snell ---------------------------------
+leitura_cs <- "A KM dos resíduos acompanha a reta de 45° até ≈ 2 no risco acumulado, indicando <b>bom ajuste na maior parte dos dados</b>; o desvio na cauda direita reflete poucos pacientes em risco."
+# -----------------------------------------------------------------------------
+
+# ---- Formatação ---------------------------------------------------------------
+fn  <- function(x, d = 1) formatC(x, format = "f", digits = d, big.mark = ".", decimal.mark = ",")
+f2  <- function(x) fn(x, 2)
+fp  <- function(p) ifelse(is.na(p), "—", ifelse(p < 0.001, "&lt; 0,001",
+                          formatC(p, format = "f", digits = 3, decimal.mark = ",")))
+sgn <- function(x, d = 1) paste0(ifelse(x >= 0, "+", "−"), fn(abs(x), d))
+vn  <- function(v) gsub("IDADE10", "IDADE (+10 anos)", gsub("*", " × ", v, fixed = TRUE), fixed = TRUE)
+lista <- function(v) if (length(v) == 0) "—" else paste(vn(v), collapse = ", ")
+esc <- function(x) gsub("<", "&lt;", x, fixed = TRUE)
+
+# Rótulos (mesmos do script)
+rotulos_var <- c(ECGRUP = "Estadiamento", CIRURGIA = "Cirurgia", QUIMIO = "Quimioterapia",
+                 ESCOLARI = "Escolaridade", SEXO = "Sexo", IDADE10 = "Idade (+10 anos)")
+rotulo_simples <- function(t) {
+  if (t %in% names(rotulos_var)) return(unname(rotulos_var[t]))
+  for (v in setdiff(names(rotulos_var), "IDADE10"))
+    if (startsWith(t, v)) return(paste0(rotulos_var[[v]], ": ", substring(t, nchar(v) + 1)))
+  t
+}
+rotulo_termo <- function(t) {
+  if (t == "GLOBAL") return("Global")
+  paste(vapply(strsplit(t, ":", fixed = TRUE)[[1]], rotulo_simples, character(1)), collapse = " × ")
+}
+lab <- function(v) vapply(v, rotulo_termo, character(1), USE.NAMES = FALSE)
+
+lin <- function(g, cel, classe = "lin") {
+  g <- gsub("([0-9.]+fr)", "minmax(0,\\1)", g)
+  paste0('<div class="', classe, '" style="grid-template-columns:', g, ';">',
+         paste(cel, collapse = ""), '</div>')
+}
+tg  <- function(txt, cls) paste0('<span class="tg ', cls, '">', txt, '</span>')
+cls_dec <- function(d) ifelse(d %in% c("entra", "fica"), "tg-ok",
+                       ifelse(grepl("(", d, fixed = TRUE), "tg-gold", "tg-no"))
+
+tab_passo <- function(t, cab1 = "Variável", nota = NULL) {
+  if (is.null(t)) return('<div class="sub">Nenhuma variável a avaliar neste passo.</div>')
+  g <- "1.25fr .8fr 1fr .8fr 1.35fr"
+  cab <- lin(g, paste0("<span>", c(cab1, "p (TRV)", "BIC", "ΔBIC", "Decisão"), "</span>"), "lin lin-h")
+  linhas <- vapply(seq_len(nrow(t)), function(i) {
+    lin(g, c(paste0("<span>", vn(t$Variavel[i]), "</span>"),
+             paste0("<b>", fp(t$P_valor[i]), "</b>"),
+             paste0("<span>", fn(t$BIC[i], 1), "</span>"),
+             paste0('<span class="', ifelse(t$dBIC[i] > 0, "pos", "neg"), '">', sgn(t$dBIC[i]), "</span>"),
+             tg(t$Decisao[i], cls_dec(t$Decisao[i]))))
+  }, character(1))
+  paste0(cab, paste(linhas, collapse = ""),
+         if (!is.null(nota)) paste0('<div class="sub">', nota, '</div>'))
+}
+
+# ---- Trajetória da seleção ------------------------------------------------------
+cand <- raw$passo1$Variavel
+r1 <- raw$passo1$Variavel[raw$passo1$Decisao == "entra"]
+r2 <- raw$passo2$Variavel[raw$passo2$Decisao == "fica"]
+r3 <- c(r2, if (!is.null(raw$passo3)) raw$passo3$Variavel[raw$passo3$Decisao == "entra"])
+r4 <- c(r3, if (!is.null(raw$passo4)) raw$passo4$Variavel[raw$passo4$Decisao == "entra"])
+r5 <- raw$passo5$Variavel[raw$passo5$Decisao == "fica"]
+int_ret <- if (!is.null(raw$passo6)) raw$passo6$Variavel[raw$passo6$Decisao == "entra"] else character(0)
+vars_final <- c(r5, int_ret)
+n_par   <- tail(raw$ic$Parametros, 1)
+n_ev    <- base$obitos
+pen     <- fn(log(n_ev), 1)
+formula_txt <- gsub("*", " × ", paste(vars_final, collapse = " + "), fixed = TRUE)
+
+todos_passos <- list(raw$passo1, raw$passo2, raw$passo3, raw$passo4, raw$passo5, raw$passo6)
+vetados <- unique(unlist(lapply(todos_passos, function(t)
+  if (is.null(t)) NULL else t$Variavel[grepl("(BIC)", t$Decisao, fixed = TRUE)])))
+
+msg_resumo <- sprintf(
+  "Das <b>%d candidatas, %d permanecem</b>%s%s.",
+  length(cand), length(r5),
+  if (length(setdiff(cand, r5)) > 0) paste0(" (saem: <b>", lista(setdiff(cand, r5)), "</b>)") else "",
+  if (length(int_ret) > 0) paste0("; entra a interação <b>", lista(int_ret), "</b>") else "; nenhuma interação entra")
+msg_veto <- if (length(vetados) > 0) {
+  paste0("O <b>BIC vetou ", length(vetados), " termo(s) significativo(s) no TRV</b>: <b>",
+         lista(vetados), "</b>.<br>Cada parâmetro extra custa ≈ ", pen, " no BIC (ln ", fn(n_ev, 0), " óbitos).")
+} else {
+  "<b>TRV (10%) e BIC concordaram em todos os passos</b>: a regra combinada não precisou vetar nenhum termo."
+}
+
+caixa <- function(rot, n, txt, cls = "etp") {
+  paste0('<div class="', cls, '"><div class="lbl">', rot, '<br></div><div class="n">', n,
+         '</div><div class="s"><br>', txt, '</div></div>')
+}
+seta <- '<div class="seta">▶</div>'
+funil_html <- paste0(
+  '<div class="funil">',
+  caixa("Candidatas", length(cand), paste(vn(cand), collapse = ", ")), seta,
+  caixa("Passo 1", length(r1),
+        if (length(setdiff(cand, r1)) == 0) "todas entram"
+        else paste0(lista(setdiff(cand, r1)), "<br>fica de fora"), "etp etp-d"), seta,
+  caixa("Passo 2", length(r2),
+        if (length(setdiff(r1, r2)) == 0) "todas ficam"
+        else paste0(lista(setdiff(r1, r2)), "<br>sai"), "etp etp-d"), seta,
+  caixa("Passos 3 e 4", length(r4),
+        if (length(setdiff(r4, r2)) == 0) "nenhuma<br>reentrada"
+        else paste0("reentram:<br>", lista(setdiff(r4, r2)))), seta,
+  caixa("Passo 5", length(r5),
+        if (length(setdiff(r4, r5)) == 0) "todas ficam"
+        else paste0(lista(setdiff(r4, r5)), "<br>sai"), "etp etp-d"), seta,
+  caixa("Passo 6", paste0("+", length(int_ret)),
+        if (length(int_ret) > 0) paste0(lista(int_ret), "<br>entra") else "nenhuma interação<br>entra", "etp etp-d"), seta,
+  '<div class="etp" style="background:#10241d; border-color:#d9b054;"><div class="lbl" style="color:#d9b054;">Modelo final<br></div><div class="n" style="color:#d9b054;">',
+  length(r5), "+", length(int_ret),
+  '</div><div class="s" style="color:#cfe0d5;"><br>variáveis+interação<br><br>', n_par, ' parâmetros</div></div>',
+  '</div>')
+
+fp_txt0 <- function(p) ifelse(p < 0.001, "&lt; 0,001", formatC(p, format = "f", digits = 3, decimal.mark = ","))
+# ---- Passos 3 e 4 -----------------------------------------------------------------
+msg_reent <- {
+  d3 <- raw$passo3; d4 <- raw$passo4
+  ent <- c(if (!is.null(d3)) d3$Variavel[d3$Decisao == "entra"], if (!is.null(d4)) d4$Variavel[d4$Decisao == "entra"])
+  if (length(ent) == 0) {
+    trecho <- function(d) if (is.null(d)) NULL else paste0("<b>", lista(d$Variavel), "</b> (p ", fp_txt0(d$P_valor), ", ΔBIC ", sgn(d$dBIC), ")")
+    paste0("<b>Nenhuma reentrada.</b> ", paste(c(if (!is.null(d3)) paste0("Passo 3: ", trecho(d3)),
+                                                  if (!is.null(d4)) paste0("Passo 4: ", trecho(d4))), collapse = "; "), ".")
+  } else paste0("Reentram: <b>", lista(ent), "</b>.")
+}
+
+# ---- Riscos proporcionais -----------------------------------------------------------
+zr     <- raw$zph
+zr_t   <- zr[zr$Termo != "GLOBAL", ]
+n_viol <- sum(zr_t$P_valor < 0.05)
+p_glob <- zr$P_valor[zr$Termo == "GLOBAL"]
+vm     <- zr_t$Termo[zr_t$P_valor < 0.05 & !grepl(":", zr_t$Termo, fixed = TRUE)]   # termos principais que violam
+nao_viol <- zr_t$Termo[zr_t$P_valor >= 0.05]
+limite   <- zr_t$Termo[zr_t$P_valor >= 0.01 & zr_t$P_valor < 0.05]
+fortes   <- zr_t[zr_t$P_valor < 0.01, ]
+fortes   <- fortes[order(-fortes$chisq), ]
+fp_txt <- function(p) ifelse(p < 0.001, "&lt; 0,001", paste0("= ", formatC(p, format = "f", digits = 3, decimal.mark = ",")))
+
+msg_ph <- paste0(
+  if (n_viol == 0) "<b>Nenhum termo</b> rejeita a proporcionalidade dos riscos a 5%"
+  else paste0("<b>", n_viol, " de ", nrow(zr_t), " termos</b> rejeitam a proporcionalidade dos riscos a 5%"),
+  "; teste global: <b>p ", fp_txt(p_glob), "</b>.",
+  if (length(nao_viol) > 0) paste0("<br>Mantêm efeito constante: <b>", paste(lab(nao_viol), collapse = ", "),
+                                   "</b> (p ", paste(fp_txt(zr_t$P_valor[zr_t$Termo %in% nao_viol]), collapse = "; "), ").") else "")
+
+leitura_sch <- paste0(
+  if (length(limite) > 0) paste0("Limítrofe em <b>", paste(lab(limite), collapse = ", "),
+                                 "</b> (p ", paste(fp_txt(zr_t$P_valor[zr_t$Termo %in% limite]), collapse = "; "), "). ") else "",
+  "Linha vermelha = efeito constante; curva se afastando dela = efeito que muda no tempo. Com n grande o teste é muito sensível: leia junto com o gráfico.")
+
+tab_zph_html <- function() {
+  g <- "2.1fr .8fr .45fr .8fr 1.25fr"
+  cab <- lin(g, paste0("<span>", c("Termo", "χ²", "gl", "p", "Status"), "</span>"), "lin lin-h")
+  linhas <- vapply(seq_len(nrow(zr)), function(i) {
+    p <- zr$P_valor[i]
+    est <- if (p >= 0.05) tg("não rejeitada", "tg-ok") else if (p >= 0.01) tg("limítrofe", "tg-gold") else tg("violada", "tg-no")
+    lin(g, c(paste0("<span>", rotulo_termo(zr$Termo[i]), "</span>"),
+             paste0("<span>", f2(zr$chisq[i]), "</span>"),
+             paste0("<span>", zr$gl[i], "</span>"),
+             paste0("<b>", fp(p), "</b>"), est),
+        if (zr$Termo[i] == "GLOBAL") "lin lin-best" else "lin")
+  }, character(1))
+  paste0(cab, paste(linhas, collapse = ""))
+}
+
+# ---- Razões de riscos -----------------------------------------------------------------
+hr <- raw$hr
+hr_clin <- hr[!grepl(":", hr$Termo, fixed = TRUE) & !grepl("Sem informação|Não se aplica", hr$Rotulo), ]
+topo <- head(hr_clin[order(-abs(log(hr_clin$HR))), ], 5)
+topo_html <- paste0(vapply(seq_len(nrow(topo)), function(i)
+  paste0("<div><b>", topo$Rotulo[i], "</b>:<br>HR ", f2(topo$HR[i]), " (", f2(topo$IC_inf[i]), "–",
+         f2(topo$IC_sup[i]), ")", if (!topo$Significativo[i]) " · IC inclui 1" else "", "</div>"),
+  character(1)), collapse = "<br>")
+tem_inter <- length(int_ret) > 0
+nota_hr <- paste0("HR &gt; 1: maior risco de óbito por câncer; HR &lt; 1: menor risco. ",
+                  if (tem_inter) paste0("Com a interação <b>", lista(int_ret),
+                                        "</b> no modelo, o HR de cada efeito principal vale na categoria de referência do outro (ver próximo slide)."))
+hr_de <- function(termo) { i <- match(termo, hr$Termo); if (is.na(i)) NA_real_ else hr$HR[i] }
+
+# ---- Efeito condicional da quimioterapia por estágio (combinação linear dos coeficientes) ----
+cond_quimio <- tryCatch({
+  if (!any(c("ECGRUP*QUIMIO", "QUIMIO*ECGRUP") %in% int_ret)) stop("sem interação")
+  b <- coef(mod_cox); V <- vcov(mod_cox)
+  niv <- mod_cox$xlevels$ECGRUP
+  do.call(rbind, lapply(niv, function(L) {
+    nm  <- c("QUIMIOSim", if (L != niv[1]) paste0("ECGRUP", L, ":QUIMIOSim"))
+    stopifnot(all(nm %in% names(b)))
+    est <- sum(b[nm]); ep <- sqrt(sum(V[nm, nm]))
+    data.frame(Estagio = L, HR = exp(est), IC_inf = exp(est - 1.96 * ep),
+               IC_sup = exp(est + 1.96 * ep), p = 2 * pnorm(-abs(est / ep)))
+  }))
+}, error = function(e) NULL)
+
+# ---- Perfis -----------------------------------------------------------------------------
+med <- raw$medianas_perfis
+desc_perfil <- function(p) {
+  paste(vapply(names(p), function(v) {
+    x <- p[[v]]
+    if (v == "IDADE10") paste0("Idade: ", fn(x * 10, 0), " anos")
+    else paste0(rotulos_var[[v]], ": ", as.character(x))
+  }, character(1)), collapse = " · ")
+}
+txt_med <- function(i) {
+  if (is.na(med$Mediana[i])) "mediana <b>não atingida</b> no seguimento"
+  else paste0("mediana <b>≈ ", fn(med$Mediana[i], 1), " meses</b>",
+              if (is.na(med$IC_inf[i]) || is.na(med$IC_sup[i])) " (IC95% não estimável)"
+              else paste0(" (IC95% ", fn(med$IC_inf[i], 1), "–", fn(med$IC_sup[i], 1), ")"))
+}
+
+# ---- Comparação com o modelo paramétrico (Parte II) ----------------------------------------
+cp   <- raw$comparacao_parametrico
+sens <- raw$sensibilidade
+txt_sens <- if (is.null(sens)) "" else {
+  exc <- sens[!sens$Mesma_direcao, ]
+  paste0("Sensibilidade (casos completos): mesma direção do HR em <b>", sum(sens$Mesma_direcao, na.rm = TRUE),
+         " de ", nrow(sens), "</b> termos",
+         if (nrow(exc) > 0) paste0("; exceção: <b>", paste(lab(exc$Termo), collapse = ", "),
+                                   "</b>", if (all(exc$HR_principal > 0.8 & exc$HR_principal < 1.25)) " (HR próximo de 1)" else "") else "",
+         ".")
+}
+```
+
+# Introdução
+
+## Retomada das Partes I e II
+
+:::: {.columns .fill}
+::: {.column width="49%"}
+<div class="c-g zoom">
+<h3 class="ttl">A base analítica</h3>
+<div class="g2">
+<div class="in-g"><div class="lbl">👥 Pacientes</div><div class="big" style="color:#3f6b52;">`r fn(base$n, 0)`</div><div class="sub">C22 · FOSP · 2014–2019</div></div>
+<div class="in-g"><div class="lbl">💀 Óbitos por câncer</div><div class="big" style="color:#3f6b52;">`r fn(base$obitos, 0)`</div><div class="sub">`r fn(base$pct_obitos, 1)`% · evento de interesse</div></div>
+<div class="in-g"><div class="lbl">⏱️ Mediana global</div><div class="big" style="color:#3f6b52;">`r fn(base$mediana_km, 1)`</div><div class="sub">meses de sobrevida</div></div>
+<div class="in-g"><div class="lbl">🚫 Censuras</div><div class="big" style="color:#3f6b52;">`r fn(base$censuras, 0)`</div><div class="sub">sem óbito por câncer</div></div>
+</div>
+</div>
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="49%"}
+<div class="c-d zoom">
+<h3 class="ttl">Por que uma Parte III?</h3>
+<div class="in-d"><div class="lbl">Parte II</div><div class="txt">Modelo paramétrico <b>Gama Generalizada</b>; estadiamento, cirurgia, quimioterapia (por estágio) e escolaridade permaneceram.</div></div>
+<div class="in-d"><div class="lbl">Limite</div><div class="txt">Os resultados <b>dependem da distribuição</b> escolhida para o tempo até o óbito.</div></div>
+<div class="in-d"><div class="lbl">Pergunta da Parte III</div><div class="txt">As mesmas conclusões se sustentam <b>sem supor uma distribuição</b>? E o efeito dos fatores é <b>constante ao longo do tempo</b>?</div></div>
+</div>
+:::
+::::
+
+## Objetivo
+
+:::: {.columns .fill}
+::: {.column width="49%"}
+<div class="c-g zoom spread">
+<div class="item"><div class="num">I</div><h3 class="ttl">Ajustar e selecionar</h3></div>
+<div class="txt">Quais fatores permanecem no <b>modelo de Cox</b> quando analisados em conjunto?</div>
+<div style="display:flex; flex-wrap:wrap; gap:15px">
+<span class="pill">Seleção em 6 passos</span><span class="pill">TRV + BIC</span><span class="pill">Interações</span>
+</div>
+<div class="sub">Mesmas candidatas e mesma regra de decisão da Parte II</div>
+</div>
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="49%"}
+<div class="c-d zoom spread">
+<div class="item"><div class="num num-d">II</div><h3 class="ttl">Diagnosticar e interpretar</h3></div>
+<div class="txt">O modelo se ajusta bem e os <b>riscos são proporcionais</b>? Quanto cada fator muda o risco de óbito?</div>
+<div style="display:flex; flex-wrap:wrap; gap:15px;">
+<span class="pill pill-d">Cox-Snell</span><span class="pill pill-d">Schoenfeld</span><span class="pill pill-d">Razão de riscos (HR)</span>
+</div>
+<div class="sub">Comparação final com o modelo paramétrico da Parte II</div>
+</div>
+:::
+::::
+
+# Metodologia
+
+## O Modelo de Cox {.etapa1}
+
+:::: {.columns .fill}
+::: {.column width="49%"}
+<div class="c-g">
+<h3 class="ttl">Como o modelo funciona</h3>
+<div class="in-g"><div class="txt"><b>Semiparamétrico:</b> o risco basal λ₀(t) fica <b>livre</b>; só os efeitos das covariáveis são modelados</div></div>
+<div class="in-g"><div class="txt"><b>Risco proporcional:</b> λ(t | x) = λ₀(t) · exp(β′x); a razão entre dois pacientes <b>não depende do tempo</b></div></div>
+<div class="in-g"><div class="txt"><b>Estimação</b> por verossimilhança parcial: usa apenas a ordem dos óbitos</div></div>
+<div class="sub">Ajustado com <span class="fn">coxph()</span> do pacote survival</div>
+</div>
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="49%"}
+<div class="c-d">
+<h3 class="ttl">Como interpretar</h3>
+<div class="in-d"><div class="txt"><b>HR = exp(β)</b>, razão de riscos, com IC95%</div></div>
+<div class="in-d"><div class="txt"><b>HR &gt; 1:</b> maior risco de óbito · <b>HR &lt; 1:</b> menor risco</div></div>
+<div class="in-d"><div class="txt"><b>Parte II × Parte III:</b> a RTM (tempo mediano) e o HR (risco) contam a mesma história com <b>sinais invertidos</b> nos modelos AFT</div></div>
+</div>
+:::
+::::
+
+## Seleção de Variáveis {.etapa1}
+
+<div class="c-k" style="margin-bottom:12px; padding:.7rem 1.4rem;">
+<div class="lbl" style="color:#d9b054;">Os 6 passos de seleção · TRV a 10% + BIC</div>
+</div>
+<div class="fluxo">
+<div class="passo"><div class="lbl">Passo 1</div><div class="txt" style="font-size:.56em;"><b>Uma a uma</b> contra o modelo nulo</div></div>
+<div class="seta">▶</div>
+<div class="passo"><div class="lbl">Passo 2</div><div class="txt" style="font-size:.56em;"><b>Modelo múltiplo</b>, retirando uma por vez</div></div>
+<div class="seta">▶</div>
+<div class="passo"><div class="lbl">Passo 3</div><div class="txt" style="font-size:.56em;"><b>Reentrada</b> das descartadas</div></div>
+<div class="seta">▶</div>
+<div class="passo"><div class="lbl">Passo 4</div><div class="txt" style="font-size:.56em;"><b>Reavaliação</b> das excluídas no passo 1</div></div>
+<div class="seta">▶</div>
+<div class="passo"><div class="lbl">Passo 5</div><div class="txt" style="font-size:.56em;"><b>Retirada final</b>, uma por vez</div></div>
+<div class="seta">▶</div>
+<div class="passo"><div class="lbl">Passo 6</div><div class="txt" style="font-size:.56em;"><b>Interações</b> (até duas)</div></div>
+</div>
+<div style="height:12px;"></div>
+
+:::: {.columns .fill-s}
+::: {.column width="49%"}
+<div class="c-g">
+<h3 class="ttl">Antes do passo 1</h3>
+<div class="in-g"><div class="txt"><b>Filtro:</b> p &lt; 0,25 no Log-Rank ou no Peto-Peto</div></div>
+<div class="in-g"><div class="txt"><b>Candidatas:</b> as mesmas 6 da Parte II · <b>mesma amostra</b> em todos os modelos</div></div>
+<div class="in-g"><div class="txt"><b>Interações (passo 6):</b> ECGRUP × CIRURGIA e ECGRUP × QUIMIO</div></div>
+</div>
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="49%"}
+<div class="c-d">
+<h3 class="ttl">Regra de decisão</h3>
+<div class="in-d"><div class="txt">Entra/fica se <b>p (TRV) &lt; 0,10 E ΔBIC &gt; 0</b></div></div>
+<div class="in-d"><div class="txt"><b>ΔBIC = BIC(sem o termo) − BIC(com o termo)</b>; positivo favorece manter o termo</div></div>
+<div class="in-d"><div class="txt">No Cox, o BIC usa o <b>nº de óbitos</b> (`r fn(n_ev, 0)`): cada parâmetro extra custa ≈ `r pen` e <b>evita reter efeitos triviais</b></div></div>
+</div>
+:::
+::::
+
+## Avaliação e Interpretação {.etapa2}
+
+:::: {.columns .fill-s style="min-height:380px;"}
+::: {.column width="32%"}
+<div class="c-g zoom">
+<h3 class="ttl">Ajuste global</h3>
+<div class="in-g"><div class="txt"><b>Cox-Snell</b> · os resíduos devem se comportar como Exp(1): risco acumulado sobre a reta de 45°</div></div>
+<div><span class="fn">predict(type = "expected")</span></div>
+</div>
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="32%"}
+<div class="c-d zoom">
+<h3 class="ttl">Riscos proporcionais</h3>
+<div class="in-d"><div class="txt"><b>Schoenfeld</b> · teste por termo e global (<span class="fn">cox.zph</span>) e gráfico no tempo</div></div>
+<div class="in-d"><div class="txt"><b>Se violar:</b> efeito por período de seguimento</div></div>
+</div>
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="32%"}
+<div class="c-g zoom">
+<h3 class="ttl">Interpretação</h3>
+<div class="in-g"><div class="txt"><b>HR</b> · razão de riscos, com IC95%</div></div>
+<div class="in-g"><div class="txt"><b>Perfis previstos</b> · curvas de sobrevida por perfil de paciente</div></div>
+<div class="sub">Comparação com o modelo paramétrico da Parte II</div>
+</div>
+:::
+::::
+
+# Resultados
+
+## Covariáveis Candidatas {.etapa1}
+
+```{r}
+#| echo: false
+#| output: asis
+justificativas <- c(
+  ECGRUP    = "Extensão da doença no diagnóstico (principal fator prognóstico)",
+  CIRURGIA  = "Único tratamento potencialmente curativo",
+  QUIMIO    = "Tratamento sistêmico (curvas se cruzam na Parte I)",
+  ESCOLARI  = "Marcador de acesso a diagnóstico e cuidado",
+  SEXO      = "Diferença modesta na Parte I",
+  RADIO     = "Poucos tratados (fora por justificativa clínica)",
+  CATEATEND = "Categoria Particular muito pequena (fora)")
+nomes_var <- c(ECGRUP = "Estadiamento", CIRURGIA = "Cirurgia", QUIMIO = "Quimioterapia",
+               ESCOLARI = "Escolaridade", SEXO = "Sexo", IDADE10 = "Idade",
+               RADIO = "Radioterapia", CATEATEND = "Atendimento")
+fl <- raw$filtro
+fl <- data.frame(Variavel = c(fl$Variavel, "IDADE10"),
+                 Justificativa = c(unname(justificativas[fl$Variavel]),
+                                   "Quantitativa; entra por justificativa clínica (por 10 anos)"),
+                 Logrank = c(fp(fl$Logrank_pvalor), "—"),
+                 Peto    = c(fp(fl$Peto_pvalor), "—"),
+                 Candidata = c(fl$Variavel %in% cand, TRUE))
+fl <- fl[order(!fl$Candidata), ]
+g <- "1.5fr 2.8fr .8fr .8fr .9fr"
+cab <- lin(g, paste0("<span>", c("Variável", "Justificativa clínica", "Log-Rank", "Peto-Peto", "Status"), "</span>"), "lin lin-h")
+linhas <- vapply(seq_len(nrow(fl)), function(i) {
+  lin(g, c(paste0("<span><b>", nomes_var[[fl$Variavel[i]]], "</b> <span class=\"sub\">", fl$Variavel[i], "</span></span>"),
+           paste0("<span>", fl$Justificativa[i], "</span>"),
+           paste0("<span>", fl$Logrank[i], "</span>"),
+           paste0("<span>", fl$Peto[i], "</span>"),
+           tg(if (fl$Candidata[i]) "candidata" else "fora", if (fl$Candidata[i]) "tg-ok" else "tg-ref")),
+      if (fl$Candidata[i]) "lin" else "lin lin-dim")
+}, character(1))
+n_pass <- sum(raw$filtro$Passa_filtro)
+cat(sprintf('<div class="msg"><span class="msg-k">Critério</span><span>As <b>%d das %d covariáveis qualitativas passam</b> no filtro de 0,25; a escolha das <b>%d candidatas é clínica</b> (as mesmas da Parte II).</span></div>',
+            n_pass, nrow(raw$filtro), length(cand)))
+cat('<div class="c-g">', cab, paste(linhas, collapse = ""),
+    '<div class="sub">"Sem informação" e "Não se aplica" mantidos como categorias próprias (ver Base Analítica).</div></div>', sep = "")
+```
+
+## Seleção em Resumo {.etapa1}
+
+<div class="msg"><span class="msg-k">Resultado</span><span>`r msg_resumo`</span></div>
+
+```{r}
+#| echo: false
+#| output: asis
+cat(funil_html)
+```
+
+<div class="formula">Surv(tempo, cens) ~ <span>`r formula_txt`</span><br>modelo: <span>Cox (riscos proporcionais)</span></div>
+
+## Passos 1 e 2 {.etapa1}
+
+<div class="msg"><span class="msg-k">Resultado</span><span>No passo 1 entram <b>`r length(r1)` de `r length(cand)`</b> candidatas (fora: <b>`r lista(setdiff(cand, r1))`</b>).<br>No passo 2 ficam <b>`r length(r2)` de `r length(r1)`</b> (saem: <b>`r lista(setdiff(r1, r2))`</b>).</span></div>
+
+:::: {.columns .fill-m}
+::: {.column width="49%"}
+<div class="c-g">
+<h3 class="ttl">Passo 1 · uma variável por vez</h3>
+```{r}
+#| echo: false
+#| output: asis
+t1 <- raw$passo1
+cat(tab_passo(t1, "Variável",
+  paste0("BIC do modelo nulo: ", fn(t1$BIC[1] + t1$dBIC[1], 1), ". ΔBIC = BIC(nulo) − BIC(com o termo).")))
+```
+</div>
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="49%"}
+<div class="c-d">
+<h3 class="ttl">Passo 2 · modelo múltiplo</h3>
+```{r}
+#| echo: false
+#| output: asis
+t2 <- raw$passo2
+cat(tab_passo(t2, "Retirada",
+  paste0("BIC do modelo completo: ", fn(t2$BIC[1] - t2$dBIC[1], 1), ". Dourado: significativo no TRV, mas vetado pelo BIC.")))
+```
+</div>
+:::
+::::
+
+## Passos 3 e 4 {.etapa1}
+
+<div class="msg"><span class="msg-k">Resultado</span><span>`r msg_reent`</span></div>
+
+:::: {.columns .fill-m}
+::: {.column width="49%"}
+<div class="c-g zoom">
+<h3 class="ttl">Passo 3 · reentrada das descartadas</h3>
+<div class="lbl">Descartadas no passo 2</div>
+```{r}
+#| echo: false
+#| output: asis
+t3 <- raw$passo3
+cat(tab_passo(t3, "Reentrada",
+  if (is.null(t3)) NULL else paste0("BIC do modelo-base: ", fn(t3$BIC[1] + t3$dBIC[1], 1), ". ΔBIC = BIC(base) − BIC(com o termo).")))
+```
+</div>
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="49%"}
+<div class="c-d zoom">
+<h3 class="ttl">Passo 4 · reavaliação das excluídas</h3>
+<div class="lbl">Excluídas no passo 1</div>
+```{r}
+#| echo: false
+#| output: asis
+t4 <- raw$passo4
+cat(tab_passo(t4, "Reentrada",
+  if (is.null(t4)) NULL else paste0("BIC do modelo-base: ", fn(t4$BIC[1] + t4$dBIC[1], 1), ". ΔBIC = BIC(base) − BIC(com o termo).")))
+```
+</div>
+:::
+::::
+
+## Passos 5 e 6 {.etapa1}
+
+<div class="msg"><span class="msg-k">Resultado</span><span>`r msg_veto`</span></div>
+
+:::: {.columns .fill-m}
+::: {.column width="49%"}
+<div class="c-g">
+<h3 class="ttl">Passo 5 · retirada final</h3>
+```{r}
+#| echo: false
+#| output: asis
+t5 <- raw$passo5
+cat(tab_passo(t5, "Retirada",
+  paste0("BIC do modelo completo: ", fn(t5$BIC[1] - t5$dBIC[1], 1), if (all(t5$Decisao == "fica")) ". Todas ficam: nenhuma sai na retirada final." else ". Quem sai: termos com TRV ≥ 0,10 ou ΔBIC < 0.")))
+```
+</div>
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="49%"}
+<div class="c-d">
+<h3 class="ttl">Passo 6 · interações</h3>
+```{r}
+#| echo: false
+#| output: asis
+t6 <- raw$passo6
+cat(tab_passo(t6, "Interação",
+  if (is.null(t6)) NULL else paste0("BIC do modelo sem interações: ", fn(t6$BIC[1] + t6$dBIC[1], 1), ". Dourado: significativa no TRV, mas vetada pelo BIC.")))
+```
+</div>
+:::
+::::
+
+## Modelo Selecionado {.etapa1}
+
+:::: {.columns .fill-s style="min-height:400px;"}
+::: {.column width="32%"}
+<div class="c-g">
+<h3 class="ttl">Permaneceram</h3>
+<div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:8px; font-size:.7em;">
+<div>`r paste(paste0("<b>", vn(r5), "</b>"), collapse = "<br><br>")`</div>
+</div>
+<div class="sub">Todos com p &lt; 0,10 e ΔBIC &gt; 0.</div>
+</div>
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="32%"}
+<div class="c-d">
+<h3 class="ttl">Saíram</h3>
+<div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:8px; font-size:.7em;">
+<div>`r if (length(setdiff(cand, r5)) == 0) "Nenhuma candidata saiu." else paste(paste0("<b>", vn(setdiff(cand, r5)), "</b>"), collapse = "<br><br>")`</div>
+<div><b>Excluídas por critério clínico:</b><br>RADIO e CATEATEND</div>
+</div>
+</div>
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="32%"}
+<div class="c-g">
+<h3 class="ttl">Interação mantida</h3>
+<div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:8px; font-size:.7em;">
+<div>`r if (length(int_ret) == 0) "Nenhuma interação entrou." else paste(paste0("<b>", vn(int_ret), "</b>"), collapse = "<br><br>")`</div>
+</div>
+<div class="sub">`r n_par` parâmetros · Cox.<br><br>`r if (length(vetados) > 0) paste0("O BIC vetou: ", lista(vetados), ".") else "TRV e BIC concordaram em todos os passos."`</div>
+</div>
+:::
+::::
+
+<div class="formula">Surv(tempo, cens) ~ <span>`r formula_txt`</span></div>
+
+## AIC e BIC dos Modelos {.etapa1}
+
+```{r}
+#| echo: false
+#| output: asis
+ic0 <- raw$ic
+ic  <- ic0
+dup <- duplicated(round(ic$BIC, 4))
+for (i in which(dup)) {
+  j <- match(round(ic$BIC[i], 4), round(ic$BIC, 4))
+  ic$Modelo[j] <- paste0(ic$Modelo[j], " = ", ic$Modelo[i])
+}
+ic <- ic[!dup, ]
+ic <- ic[order(ic$BIC), ]
+g <- "2fr .8fr 1fr 1fr 1fr 1fr"
+cab <- lin(g, paste0("<span>", c("Modelo", "Parâm.", "logLik", "AIC", "BIC", "ΔBIC"), "</span>"), "lin lin-h")
+linhas <- vapply(seq_len(nrow(ic)), function(i) {
+  lin(g, c(paste0("<span>", ic$Modelo[i], "</span>"),
+           paste0("<span>", ic$Parametros[i], "</span>"),
+           paste0("<span>", fn(ic$logLik[i], 1), "</span>"),
+           paste0("<span>", fn(ic$AIC[i], 1), "</span>"),
+           paste0("<span>", fn(ic$BIC[i], 1), "</span>"),
+           paste0("<span>", if (i == 1) "0" else sgn(ic$BIC[i] - ic$BIC[1], 1), "</span>")),
+      if (i == 1) "lin lin-best" else "lin")
+}, character(1))
+bic_fin <- tail(ic0$BIC, 1); nome_fin <- tail(ic0$Modelo, 1)
+bic_p5  <- ic0$BIC[ic0$Modelo == "Passo 5"]
+bic_all <- ic0$BIC[ic0$Modelo == "Todas as candidatas"]
+msg <- if (bic_fin <= min(ic0$BIC) + 1e-6) {
+  paste0("O modelo final tem o <b>menor BIC</b> (", fn(bic_fin, 0), "): <b>", sgn(bic_fin - bic_p5, 0),
+         "</b> em relação ao modelo sem interação e <b>", sgn(bic_fin - bic_all, 0), "</b> em relação a usar todas as candidatas.")
+} else {
+  paste0("O menor BIC é o do modelo <b>", ic$Modelo[1], "</b>; o modelo final (<b>", nome_fin, "</b>) fica a <b>",
+         fn(bic_fin - min(ic0$BIC), 1), "</b> pontos dele.")
+}
+cat('<div class="msg"><span class="msg-k">Resultado</span><span>', msg, '</span></div>', sep = "")
+cat('<div class="c-d zoom" style="min-height:400px;"><h3 class="ttl">Comparação de modelos de Cox</h3>', cab,
+    paste(linhas, collapse = ""),
+    '<div class="sub">Ordenado por BIC. O BIC usa o nº de óbitos como tamanho amostral; AIC e BIC não são comparáveis aos da Parte II (verossimilhança parcial).</div></div>', sep = "")
+```
+
+## Diagnóstico · Cox-Snell {.etapa2}
+
+<div class="msg"><span class="msg-k">Leitura</span><span>`r leitura_cs`</span></div>
+
+::: {.plot}
+![](plots/coxsnell_cox.png){width=88% fig-align="center"}
+:::
+
+## Diagnóstico · Riscos Proporcionais {.etapa2}
+
+<div class="msg"><span class="msg-k">Resultado</span><span>`r msg_ph`</span></div>
+
+:::: {.columns}
+::: {.column width="55%"}
+::: {.plot}
+![](plots/schoenfeld.png){width=100%}
+:::
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="43%"}
+<div class="c-d" style="height:auto;">
+<h3 class="ttl">Teste de Schoenfeld</h3>
+```{r}
+#| echo: false
+#| output: asis
+cat(tab_zph_html())
+```
+<div class="sub">`r leitura_sch`</div>
+</div>
+:::
+::::
+
+## Estratégia para Riscos Não Proporcionais {.etapa2}
+
+```{r}
+#| echo: false
+#| output: asis
+hp <- raw$hr_periodo
+tp <- raw$trv_periodo
+if (is.null(hp)) {
+  cat('<div class="msg"><span class="msg-k">Resultado</span><span>',
+      if (length(vm) == 0) "Nenhum termo principal violou a proporcionalidade dos riscos: <b>não foi necessária correção</b> e o HR único por termo resume bem o efeito."
+      else "A violação ocorre apenas em termos de interação ou fora das variáveis do modelo; <b>não foi ajustado o modelo por período</b>. Interprete os HR como efeito médio.",
+      '</span></div>', sep = "")
+} else {
+  perdidas <- int_ret[vapply(int_ret, function(t) any(strsplit(t, "*", fixed = TRUE)[[1]] %in% vm), logical(1))]
+  cat('<div class="msg"><span class="msg-k">Estratégia</span><span>Os termos que violam (<b>', paste(lab(vm), collapse = ", "),
+      '</b>) ganham um <b>HR por período</b> (', paste(levels(hp$Periodo), collapse = ", "),
+      '); o modelo por período é comparado ao de efeito constante por TRV e BIC.</span></div>', sep = "")
+  cat(':::: {.columns}\n::: {.column width="56%"}\n::: {.plot}\n![](plots/hr_por_periodo.png){width=100%}\n:::\n:::\n::: {.column width="2%"}\n:::\n::: {.column width="42%"}\n')
+  rat <- tapply(hp$HR, hp$Efeito, function(x) max(x) / min(x))
+  top_ef <- names(sort(rat, decreasing = TRUE))[seq_len(min(3, length(rat)))]
+  g <- "2.2fr 1fr 1fr 1fr"
+  cab <- lin(g, c("<span>Efeito</span>", paste0('<span style="text-transform:none;">', levels(hp$Periodo), "</span>")), "lin lin-h")
+  linhas <- vapply(top_ef, function(e) {
+    h <- hp[hp$Efeito == e, ]; h <- h[order(h$Periodo), ]
+    lin(g, c(paste0("<span>", e, "</span>"), paste0("<b>", f2(h$HR), "</b>")))
+  }, character(1))
+  cat('<div class="c-d" style="height:auto;"><h3 class="ttl">Maiores variações no tempo</h3>', cab, paste(linhas, collapse = ""),
+      '<div class="sub">HR por período (IC95% no gráfico). Os ', length(top_ef), ' efeitos que mais variam, de ', length(rat), '.</div>',
+      '<div class="callout" style="font-size:15px; line-height:1.35; padding:6px 12px;"><b>TRV (por período × constante):</b> ', f2(tp$TRV), ' (gl ', tp$gl, '; p ', fp(tp$P_valor),
+      ') · ΔBIC = ', sgn(tp$dBIC, 1), if (tp$dBIC > 0) ' → o BIC <b>prefere</b> o efeito por período.' else ' → o BIC <b>não exige</b> o efeito por período.',
+      if (length(perdidas) > 0) paste0('<br><b>Limitação:</b> a interação ', lista(perdidas),
+                                        ' sai deste modelo: HR médios entre estágios.') else '',
+      '</div></div>\n:::\n::::\n', sep = "")
+}
+```
+
+## Razão de Riscos {.etapa2}
+
+:::: {.columns}
+::: {.column width="60%"}
+::: {.plot}
+![](plots/forest_hr.png){height=540}
+:::
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="38%"}
+<div class="c-g" style="height:auto;">
+<h3 class="ttl">Maiores efeitos</h3>
+<div class="txt" style="display:flex; flex-direction:column; gap:7px; font-size:.52em;">
+`r topo_html`
+</div>
+<div class="sub">`r nota_hr`</div>
+</div>
+:::
+::::
+
+```{r}
+#| echo: false
+#| output: asis
+if (!is.null(cond_quimio)) {
+  cat('\n\n## Quimioterapia Depende do Estágio {.etapa2}\n\n')
+  prot <- cond_quimio[cond_quimio$IC_sup < 1, ]
+  sem  <- cond_quimio[cond_quimio$IC_sup >= 1, ]
+  hr_q <- hr_de("QUIMIOSim")
+  cat('<div class="msg"><span class="msg-k">Resultado</span><span>',
+      if (nrow(prot) > 0) paste0('A quimioterapia se associa a <b>menor risco nos estágios ', paste(gsub("Estágio ", "", prot$Estagio), collapse = ", "),
+                                 '</b> (HR de ', f2(min(prot$HR)), ' a ', f2(max(prot$HR)), ')')
+      else 'Não há estágio em que a quimioterapia se associe a menor risco',
+      if (nrow(sem) > 0) paste0(' e <b>sem efeito detectável nos estágios ', paste(gsub("Estágio ", "", sem$Estagio), collapse = ", "), '</b>') else '',
+      '.</span></div>', sep = "")
+  g <- "1.3fr 1.6fr 1.3fr"
+  cab <- lin(g, paste0("<span>", c("Estágio", "HR da quimioterapia (IC95%)", "Leitura"), "</span>"), "lin lin-h")
+  linhas <- vapply(seq_len(nrow(cond_quimio)), function(i) {
+    r <- cond_quimio[i, ]
+    leit <- if (r$IC_sup < 1) tg("protetora", "tg-ok") else if (r$IC_inf > 1) tg("desfavorável", "tg-no") else tg("sem efeito detectável", "tg-ref")
+    lin(g, c(paste0("<span><b>", r$Estagio, "</b></span>"),
+             paste0("<span><b>", f2(r$HR), "</b> <span style=\"font-size:.92em; color:#4f6257;\">(", f2(r$IC_inf), "–", f2(r$IC_sup), ")</span></span>"), leit),
+        if (r$IC_sup < 1) "lin lin-best" else "lin")
+  }, character(1))
+  cat(':::: {.columns}\n::: {.column width="58%"}\n')
+  cat('<div class="c-g"><h3 class="ttl">Efeito da quimioterapia em cada estágio</h3>', cab, paste(linhas, collapse = ""),
+      '<div class="sub">HR = exp(β<sub>QUIMIO</sub> + β<sub>ECGRUP×QUIMIO</sub>), com IC95% pela matriz de covariância do modelo.</div></div>\n')
+  cat(':::\n::: {.column width="2%"}\n:::\n::: {.column width="38%"}\n')
+  cat('<div class="c-d"><h3 class="ttl">Como ler</h3>',
+      '<div class="in-d"><div class="txt">O efeito da quimioterapia <b>cresce com a gravidade</b> do estadiamento: sem benefício na doença inicial e <b>protetor nos estágios avançados</b>.</div></div>',
+      '<div class="callout"><b>Cautela.</b> Associação observacional: quem recebe quimioterapia pode ser mais saudável ou ter sobrevivido o bastante para recebê-la (viés de tempo imortal).</div>',
+      '<div class="sub">O HR global de QUIMIO (', f2(hr_q), '; IC inclui 1) vale só para o estágio de referência (I).</div></div>\n', sep = "")
+  cat(':::\n::::\n')
+}
+```
+
+## Perfis Previstos {.etapa2}
+
+:::: {.columns}
+::: {.column width="56%"}
+::: {.plot}
+![](plots/curvas_perfis_cox.png){width=100%}
+:::
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="42%"}
+```{r}
+#| echo: false
+#| output: asis
+nomes_p <- med$Perfil
+itens <- vapply(seq_len(nrow(med)), function(i)
+  paste0('<div class="in-d"><div class="lbl">', nomes_p[i], '</div><div class="txt" style="font-size:.5em;">',
+         desc_perfil(raw$perfis[[i]]), '<br>', txt_med(i), '.</div></div>'), character(1))
+q4 <- if (!is.null(cond_quimio)) cond_quimio[cond_quimio$Estagio == "Estágio IV", ] else NULL
+cat('<div class="c-d"><h3 class="ttl">Medianas previstas</h3>', paste(itens, collapse = ""),
+    '<div class="callout">Perfis ilustrativos, definidos clinicamente. ',
+    if (!is.null(q4) && nrow(q4) == 1) paste0('No Estágio IV, a quimioterapia tem HR ', f2(q4$HR), ' (', f2(q4$IC_inf), '–', f2(q4$IC_sup), ').') else '',
+    ' Medianas fora do acompanhamento são extrapolação.</div></div>', sep = "")
+```
+:::
+::::
+
+```{r}
+#| echo: false
+#| output: asis
+if (!is.null(cp) && nrow(cp) > 0) {
+  n_c   <- nrow(cp)
+  n_sig <- sum(cp$Mesma_signif)
+  n_dir <- sum(cp$Direcao_coerente)
+  div   <- cp[!cp$Mesma_signif | !cp$Direcao_coerente, ]
+  cat('\n\n## Cox × Modelo Paramétrico {.etapa2}\n\n')
+  cat('<div class="msg"><span class="msg-k">Resultado</span><span>Dos <b>', n_c,
+      '</b> termos em comum, <b>', n_sig, '</b> têm a mesma conclusão de significância (5%) e <b>', n_dir,
+      '</b> têm direção coerente com a Gama Generalizada da Parte II.</span></div>\n\n', sep = "")
+  cat(':::: {.columns .fill-m}\n::: {.column width="49%"}\n')
+  cat('<div class="c-g zoom"><h3 class="ttl">Concordância</h3>',
+      '<div class="in-g"><div class="lbl">Mesma significância</div><div class="big" style="color:#3f6b52;">', n_sig, '/', n_c, '</div></div>',
+      '<div class="in-g"><div class="lbl">Direção coerente</div><div class="big" style="color:#3f6b52;">', n_dir, '/', n_c, '</div></div>',
+      '<div class="sub">Nos modelos AFT o sinal esperado do coeficiente é o oposto ao do Cox (tempo maior = risco menor).</div></div>\n', sep = "")
+  cat(':::\n::: {.column width="2%"}\n:::\n::: {.column width="49%"}\n')
+  if (nrow(div) == 0) {
+    cat('<div class="c-d zoom"><h3 class="ttl">Divergências</h3><div class="in-d"><div class="txt"><b>Nenhuma:</b> os dois modelos contam a mesma história para todos os termos comparados.</div></div>',
+        if (nzchar(txt_sens)) paste0('<div class="sub">', txt_sens, '</div>') else "", '</div>\n', sep = "")
+  } else {
+    d6 <- head(div, 6)
+    nota <- ifelse(d6$p_Cox >= 0.05 & d6$p_Par >= 0.05, "efeito ≈ nulo nos dois modelos",
+            ifelse(!d6$Mesma_signif, "limítrofe: o p cruza 0,05", "direção invertida"))
+    itens <- paste0('<div class="in-d"><div class="txt"><b>', lab(d6$Termo), ':</b> p Cox ', fp(d6$p_Cox),
+                    ' · p Par. ', fp(d6$p_Par), '<br><span class="sub">', nota, '</span></div></div>', collapse = "")
+    cat('<div class="c-d zoom"><h3 class="ttl">Divergências</h3>', itens,
+        if (nrow(div) > 6) paste0('<div class="sub">Mostrando 6 de ', nrow(div), '.</div>') else "",
+        if (nzchar(txt_sens)) paste0('<div class="sub">', txt_sens, '</div>') else "", '</div>\n', sep = "")
+  }
+  cat(':::\n::::\n')
+}
+```
+
+# Conclusão
+
+## Conclusão
+
+```{r}
+#| echo: false
+#| output: asis
+h_cir <- hr_de("CIRURGIASim"); h_iv <- hr_de("ECGRUPEstágio IV")
+q4 <- if (!is.null(cond_quimio)) cond_quimio[cond_quimio$Estagio == "Estágio IV", ] else NULL
+cat('<div class="c-k" style="margin-bottom:16px; border-left:4px solid #b8862a;">',
+    '<div style="font-size:.64em; font-weight:600; color:#e8f0ea; line-height:1.5;">',
+    'No modelo de Cox, <b style="color:#d9b054;">', lista(r5), '</b>',
+    if (length(int_ret) > 0) paste0(' e a interação <b style="color:#d9b054;">', lista(int_ret), '</b>') else '',
+    ' permaneceram associados ao risco de óbito.<br>',
+    if (!is.na(h_cir)) paste0('A <b style="color:#d9b054;">cirurgia</b> reduz o risco em ≈ ', fn((1 - h_cir) * 100, 0), '% (HR ', f2(h_cir), ')') else '',
+    if (!is.na(h_iv)) paste0('; o <b style="color:#d9b054;">estágio IV</b> multiplica o risco por ≈ ', fn(h_iv, 1), ' em relação ao estágio I') else '',
+    '.<br>',
+    if (n_viol == 0) 'Os riscos são proporcionais.' else paste0('Os riscos <b style="color:#d9b054;">não são proporcionais</b> (', n_viol, ' termos)', if (!is.null(tp) && tp$dBIC > 0) '; o modelo por período é preferido pelo BIC' else '', '.'),
+    '</div></div>', sep = "")
+```
+
+:::: {.columns .fill-s style="min-height:360px;"}
+::: {.column width="32%"}
+<div class="c-g">
+<h3 class="ttl">Seleção</h3>
+<div class="txt" style="font-size:.66em; flex:1; display:flex; align-items:center;">`r length(cand)` candidatas, `r length(r5)` permanecem`r if (length(int_ret) > 0) paste0(" e ", length(int_ret), " interação") else ""`.<br><br>`r if (length(vetados) > 0) paste0("O BIC vetou: ", lista(vetados), ".") else "TRV e BIC concordaram em todos os passos."`</div>
+</div>
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="32%"}
+<div class="c-g">
+<h3 class="ttl">Maiores efeitos</h3>
+<div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:7px; font-size:.58em;">
+`r paste0("<div><b>", topo$Rotulo[1:min(3, nrow(topo))], ":</b><br>HR ", f2(topo$HR[1:min(3, nrow(topo))]), " (", f2(topo$IC_inf[1:min(3, nrow(topo))]), "–", f2(topo$IC_sup[1:min(3, nrow(topo))]), ")</div>", collapse = "")`
+`r if (!is.null(cond_quimio) && any(cond_quimio$Estagio == "Estágio IV")) { q <- cond_quimio[cond_quimio$Estagio == "Estágio IV", ]; paste0("<div><b>Quimioterapia no estágio IV:</b><br>HR ", f2(q$HR), " (", f2(q$IC_inf), "–", f2(q$IC_sup), ")</div>") } else ""`
+</div>
+</div>
+:::
+::: {.column width="2%"}
+:::
+::: {.column width="32%"}
+<div class="c-d">
+<h3 class="ttl">Limitações</h3>
+<div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:7px; font-size:.58em;">
+<div>— Estudo observacional: associação não é causa</div>
+<div>— Viés de tempo imortal: quem morre cedo tem menos chance de operar ou fazer quimioterapia</div>
+<div>— Riscos não proporcionais em estadiamento e quimioterapia: o HR único é um efeito médio</div>
+<div>— RHC não é base populacional; dados ausentes em ESCOLARI e ECGRUP</div>
+</div>
+</div>
+:::
+::::
+
+# Fim. {.unnumbered .final-slide}

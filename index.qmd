@@ -202,12 +202,12 @@ Fundação Oncocentro de São Paulo (FOSP) · Câncer de Fígado (C22)
 </div>
 </div>
 
-<div class="tl-item tl-pending">
-<div class="tl-icon">⏳</div>
+<div class="tl-item">
+<div class="tl-icon">🔬</div>
 <div class="tl-body">
 <span class="tl-tag">Parte III</span>
 <div class="tl-title">Modelo de Cox</div>
-<div class="tl-desc">Em breve</div>
+<div class="tl-desc">Regressão de Cox, riscos proporcionais e razão de riscos</div>
 <a href="Trabalho/parte3/" class="btn">Visualizar →</a>
 </div>
 </div>
