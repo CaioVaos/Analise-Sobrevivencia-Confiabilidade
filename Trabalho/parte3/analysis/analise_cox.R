@@ -174,7 +174,7 @@ expande_termos <- function(vars) {
 # Rótulos legíveis para as tabelas e gráficos
 rotulos_var <- c(ECGRUP = "Estadiamento", CIRURGIA = "Cirurgia",
                  QUIMIO = "Quimioterapia", ESCOLARI = "Escolaridade",
-                 SEXO = "Sexo", IDADE10 = "Idade (+10 anos)")
+                 SEXO = "Sexo", IDADE10 = "Idade")
 rotulo_simples <- function(t) {
   if (t %in% names(rotulos_var)) return(unname(rotulos_var[t]))
   for (v in setdiff(names(rotulos_var), "IDADE10")) {

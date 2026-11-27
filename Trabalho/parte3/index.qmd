@@ -36,8 +36,8 @@ raw     <- readRDS("data/tabelas_parte3.RDS")
 mod_cox <- readRDS("data/modelo_cox.RDS")
 base    <- raw$base
 
-# ---- EDITAR após olhar o gráfico de Cox-Snell ---------------------------------
-leitura_cs <- "A KM dos resíduos acompanha a reta de 45° até ≈ 2 no risco acumulado, indicando <b>bom ajuste na maior parte dos dados</b>; o desvio na cauda direita reflete poucos pacientes em risco."
+# ---- Leitura do gráfico de Cox-Snell (revise se o modelo mudar) -----------------
+leitura_cs <- "A KM dos resíduos acompanha a reta de 45° até ≈ 2 no risco acumulado (<b>bom ajuste global</b>); o desvio na cauda reflete poucos pacientes em risco. Cox-Snell é <b>pouco sensível a violações de PH</b>: ver o próximo slide."
 # -----------------------------------------------------------------------------
 
 # ---- Formatação ---------------------------------------------------------------
@@ -46,13 +46,20 @@ f2  <- function(x) fn(x, 2)
 fp  <- function(p) ifelse(is.na(p), "—", ifelse(p < 0.001, "&lt; 0,001",
                           formatC(p, format = "f", digits = 3, decimal.mark = ",")))
 sgn <- function(x, d = 1) paste0(ifelse(x >= 0, "+", "−"), fn(abs(x), d))
-vn  <- function(v) gsub("IDADE10", "IDADE (+10 anos)", gsub("*", " × ", v, fixed = TRUE), fixed = TRUE)
+nomes_cod <- c(ECGRUP = "Estadiamento", CIRURGIA = "Cirurgia", QUIMIO = "Quimioterapia",
+               ESCOLARI = "Escolaridade", SEXO = "Sexo", IDADE10 = "Idade",
+               RADIO = "Radioterapia", CATEATEND = "Atendimento")
+vn  <- function(v) {                       # código da variável -> rótulo legível
+  v <- gsub("*", " × ", v, fixed = TRUE)
+  for (k in names(nomes_cod)) v <- gsub(k, nomes_cod[[k]], v, fixed = TRUE)
+  v
+}
 lista <- function(v) if (length(v) == 0) "—" else paste(vn(v), collapse = ", ")
 esc <- function(x) gsub("<", "&lt;", x, fixed = TRUE)
 
 # Rótulos (mesmos do script)
 rotulos_var <- c(ECGRUP = "Estadiamento", CIRURGIA = "Cirurgia", QUIMIO = "Quimioterapia",
-                 ESCOLARI = "Escolaridade", SEXO = "Sexo", IDADE10 = "Idade (+10 anos)")
+                 ESCOLARI = "Escolaridade", SEXO = "Sexo", IDADE10 = "Idade")
 rotulo_simples <- function(t) {
   if (t %in% names(rotulos_var)) return(unname(rotulos_var[t]))
   for (v in setdiff(names(rotulos_var), "IDADE10"))
@@ -361,7 +368,7 @@ txt_sens <- if (is.null(sens)) "" else {
 <h3 class="ttl">Antes do passo 1</h3>
 <div class="in-g"><div class="txt"><b>Filtro:</b> p &lt; 0,25 no Log-Rank ou no Peto-Peto</div></div>
 <div class="in-g"><div class="txt"><b>Candidatas:</b> as mesmas 6 da Parte II · <b>mesma amostra</b> em todos os modelos</div></div>
-<div class="in-g"><div class="txt"><b>Interações (passo 6):</b> ECGRUP × CIRURGIA e ECGRUP × QUIMIO</div></div>
+<div class="in-g"><div class="txt"><b>Interações (passo 6):</b> Estadiamento × Cirurgia e Estadiamento × Quimioterapia</div></div>
 </div>
 :::
 ::: {.column width="2%"}
@@ -582,7 +589,7 @@ cat(tab_passo(t6, "Interação",
 <h3 class="ttl">Saíram</h3>
 <div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:8px; font-size:.7em;">
 <div>`r if (length(setdiff(cand, r5)) == 0) "Nenhuma candidata saiu." else paste(paste0("<b>", vn(setdiff(cand, r5)), "</b>"), collapse = "<br><br>")`</div>
-<div><b>Excluídas por critério clínico:</b><br>RADIO e CATEATEND</div>
+<div><b>Excluídas por critério clínico:</b><br>Radioterapia e Atendimento</div>
 </div>
 </div>
 :::
@@ -843,8 +850,8 @@ cat('<div class="c-k" style="margin-bottom:16px; border-left:4px solid #b8862a;"
     'No modelo de Cox, <b style="color:#d9b054;">', lista(r5), '</b>',
     if (length(int_ret) > 0) paste0(' e a interação <b style="color:#d9b054;">', lista(int_ret), '</b>') else '',
     ' permaneceram associados ao risco de óbito.<br>',
-    if (!is.na(h_cir)) paste0('A <b style="color:#d9b054;">cirurgia</b> reduz o risco em ≈ ', fn((1 - h_cir) * 100, 0), '% (HR ', f2(h_cir), ')') else '',
-    if (!is.na(h_iv)) paste0('; o <b style="color:#d9b054;">estágio IV</b> multiplica o risco por ≈ ', fn(h_iv, 1), ' em relação ao estágio I') else '',
+    if (!is.na(h_cir)) paste0('A <b style="color:#d9b054;">cirurgia</b> se associa a um risco ≈ ', fn((1 - h_cir) * 100, 0), '% menor (HR ', f2(h_cir), ')') else '',
+    if (!is.na(h_iv)) paste0('; o <b style="color:#d9b054;">estágio IV</b>, a um risco ≈ ', fn(h_iv, 1), ' vezes maior que o do estágio I') else '',
     '.<br>',
     if (n_viol == 0) 'Os riscos são proporcionais.' else paste0('Os riscos <b style="color:#d9b054;">não são proporcionais</b> (', n_viol, ' termos)', if (!is.null(tp) && tp$dBIC > 0) '; o modelo por período é preferido pelo BIC' else '', '.'),
     '</div></div>', sep = "")

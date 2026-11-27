@@ -438,7 +438,7 @@ Antes do passo 1
 </div>
 <div class="in-g">
 <div class="txt">
-<b>Interações (passo 6):</b> ECGRUP × CIRURGIA e ECGRUP × QUIMIO
+<b>Interações (passo 6):</b> Estadiamento × Cirurgia e Estadiamento × Quimioterapia
 </div>
 </div>
 </div>
@@ -571,7 +571,7 @@ Comparação com o modelo paramétrico da Parte II
 <section id="seleção-em-resumo" class="slide level2 etapa1">
 <h2>Seleção em Resumo</h2>
 <div class="msg">
-<span class="msg-k">Resultado</span><span>Das <b>6 candidatas, 4 permanecem</b> (saem: <b>SEXO, IDADE (+10 anos)</b>); entra a interação <b>ECGRUP × QUIMIO</b>.</span>
+<span class="msg-k">Resultado</span><span>Das <b>6 candidatas, 4 permanecem</b> (saem: <b>Sexo, Idade</b>); entra a interação <b>Estadiamento × Quimioterapia</b>.</span>
 </div>
 <div class="funil">
 <div class="etp">
@@ -582,7 +582,7 @@ Candidatas<br>
 6
 </div>
 <div class="s">
-<br>ECGRUP, CIRURGIA, QUIMIO, ESCOLARI, SEXO, IDADE (+10 anos)
+<br>Estadiamento, Cirurgia, Quimioterapia, Escolaridade, Sexo, Idade
 </div>
 </div>
 <div class="seta">
@@ -596,7 +596,7 @@ Passo 1<br>
 5
 </div>
 <div class="s">
-<br>SEXO<br>fica de fora
+<br>Sexo<br>fica de fora
 </div>
 </div>
 <div class="seta">
@@ -610,7 +610,7 @@ Passo 2<br>
 4
 </div>
 <div class="s">
-<br>IDADE (+10 anos)<br>sai
+<br>Idade<br>sai
 </div>
 </div>
 <div class="seta">
@@ -652,7 +652,7 @@ Passo 6<br>
 +1
 </div>
 <div class="s">
-<br>ECGRUP × QUIMIO<br>entra
+<br>Estadiamento × Quimioterapia<br>entra
 </div>
 </div>
 <div class="seta">
@@ -677,7 +677,7 @@ Surv(tempo, cens) ~ <span>ECGRUP + CIRURGIA + QUIMIO + ESCOLARI + ECGRUP × QUIM
 <section id="passos-1-e-2" class="slide level2 etapa1">
 <h2>Passos 1 e 2</h2>
 <div class="msg">
-<span class="msg-k">Resultado</span><span>No passo 1 entram <b>5 de 6</b> candidatas (fora: <b>SEXO</b>).<br>No passo 2 ficam <b>4 de 5</b> (saem: <b>IDADE (+10 anos)</b>).</span>
+<span class="msg-k">Resultado</span><span>No passo 1 entram <b>5 de 6</b> candidatas (fora: <b>Sexo</b>).<br>No passo 2 ficam <b>4 de 5</b> (saem: <b>Idade</b>).</span>
 </div>
 <div class="columns fill-m">
 <div class="column" style="width:49%;">
@@ -689,22 +689,22 @@ Passo 1 · uma variável por vez
 <span>Variável</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>ECGRUP</span><b>&lt; 0,001</b><span>41.628,7</span><span class="pos">+1.082,5</span><span class="tg tg-ok">entra</span>
+<span>Estadiamento</span><b>&lt; 0,001</b><span>41.628,7</span><span class="pos">+1.082,5</span><span class="tg tg-ok">entra</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>CIRURGIA</span><b>&lt; 0,001</b><span>41.945,3</span><span class="pos">+765,9</span><span class="tg tg-ok">entra</span>
+<span>Cirurgia</span><b>&lt; 0,001</b><span>41.945,3</span><span class="pos">+765,9</span><span class="tg tg-ok">entra</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>QUIMIO</span><b>&lt; 0,001</b><span>42.705,1</span><span class="pos">+6,1</span><span class="tg tg-ok">entra</span>
+<span>Quimioterapia</span><b>&lt; 0,001</b><span>42.705,1</span><span class="pos">+6,1</span><span class="tg tg-ok">entra</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>ESCOLARI</span><b>&lt; 0,001</b><span>42.656,6</span><span class="pos">+54,6</span><span class="tg tg-ok">entra</span>
+<span>Escolaridade</span><b>&lt; 0,001</b><span>42.656,6</span><span class="pos">+54,6</span><span class="tg tg-ok">entra</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>SEXO</span><b>0,047</b><span>42.715,2</span><span class="neg">−4,0</span><span class="tg tg-gold">não entra (BIC)</span>
+<span>Sexo</span><b>0,047</b><span>42.715,2</span><span class="neg">−4,0</span><span class="tg tg-gold">não entra (BIC)</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>IDADE (+10 anos)</span><b>&lt; 0,001</b><span>42.681,9</span><span class="pos">+29,3</span><span class="tg tg-ok">entra</span>
+<span>Idade</span><b>&lt; 0,001</b><span>42.681,9</span><span class="pos">+29,3</span><span class="tg tg-ok">entra</span>
 </div>
 <div class="sub">
 BIC do modelo nulo: 42.711,2. ΔBIC = BIC(nulo) − BIC(com o termo).
@@ -721,19 +721,19 @@ Passo 2 · modelo múltiplo
 <span>Retirada</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>ECGRUP</span><b>&lt; 0,001</b><span>41.845,4</span><span class="pos">+888,6</span><span class="tg tg-ok">fica</span>
+<span>Estadiamento</span><b>&lt; 0,001</b><span>41.845,4</span><span class="pos">+888,6</span><span class="tg tg-ok">fica</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>CIRURGIA</span><b>&lt; 0,001</b><span>41.352,9</span><span class="pos">+396,1</span><span class="tg tg-ok">fica</span>
+<span>Cirurgia</span><b>&lt; 0,001</b><span>41.352,9</span><span class="pos">+396,1</span><span class="tg tg-ok">fica</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>QUIMIO</span><b>&lt; 0,001</b><span>41.241,3</span><span class="pos">+284,5</span><span class="tg tg-ok">fica</span>
+<span>Quimioterapia</span><b>&lt; 0,001</b><span>41.241,3</span><span class="pos">+284,5</span><span class="tg tg-ok">fica</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>ESCOLARI</span><b>&lt; 0,001</b><span>40.976,0</span><span class="pos">+19,2</span><span class="tg tg-ok">fica</span>
+<span>Escolaridade</span><b>&lt; 0,001</b><span>40.976,0</span><span class="pos">+19,2</span><span class="tg tg-ok">fica</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>IDADE (+10 anos)</span><b>0,060</b><span>40.952,4</span><span class="neg">−4,4</span><span class="tg tg-gold">sai (BIC)</span>
+<span>Idade</span><b>0,060</b><span>40.952,4</span><span class="neg">−4,4</span><span class="tg tg-gold">sai (BIC)</span>
 </div>
 <div class="sub">
 BIC do modelo completo: 40.956,8. Dourado: significativo no TRV, mas vetado pelo BIC.
@@ -744,7 +744,7 @@ BIC do modelo completo: 40.956,8. Dourado: significativo no TRV, mas vetado pelo
 <section id="passos-3-e-4" class="slide level2 etapa1">
 <h2>Passos 3 e 4</h2>
 <div class="msg">
-<span class="msg-k">Resultado</span><span><b>Nenhuma reentrada.</b> Passo 3: <b>IDADE (+10 anos)</b> (p 0,060, ΔBIC −4,4); Passo 4: <b>SEXO</b> (p 0,928, ΔBIC −7,9).</span>
+<span class="msg-k">Resultado</span><span><b>Nenhuma reentrada.</b> Passo 3: <b>Idade</b> (p 0,060, ΔBIC −4,4); Passo 4: <b>Sexo</b> (p 0,928, ΔBIC −7,9).</span>
 </div>
 <div class="columns fill-m">
 <div class="column" style="width:49%;">
@@ -759,7 +759,7 @@ Descartadas no passo 2
 <span>Reentrada</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>IDADE (+10 anos)</span><b>0,060</b><span>40.956,8</span><span class="neg">−4,4</span><span class="tg tg-gold">não entra (BIC)</span>
+<span>Idade</span><b>0,060</b><span>40.956,8</span><span class="neg">−4,4</span><span class="tg tg-gold">não entra (BIC)</span>
 </div>
 <div class="sub">
 BIC do modelo-base: 40.952,4. ΔBIC = BIC(base) − BIC(com o termo).
@@ -779,7 +779,7 @@ Excluídas no passo 1
 <span>Reentrada</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>SEXO</span><b>0,928</b><span>40.960,3</span><span class="neg">−7,9</span><span class="tg tg-no">não entra</span>
+<span>Sexo</span><b>0,928</b><span>40.960,3</span><span class="neg">−7,9</span><span class="tg tg-no">não entra</span>
 </div>
 <div class="sub">
 BIC do modelo-base: 40.952,4. ΔBIC = BIC(base) − BIC(com o termo).
@@ -790,7 +790,7 @@ BIC do modelo-base: 40.952,4. ΔBIC = BIC(base) − BIC(com o termo).
 <section id="passos-5-e-6" class="slide level2 etapa1">
 <h2>Passos 5 e 6</h2>
 <div class="msg">
-<span class="msg-k">Resultado</span><span>O <b>BIC vetou 3 termo(s) significativo(s) no TRV</b>: <b>SEXO, IDADE (+10 anos), ECGRUP × CIRURGIA</b>.<br>Cada parâmetro extra custa ≈ 7,9 no BIC (ln 2.760 óbitos).</span>
+<span class="msg-k">Resultado</span><span>O <b>BIC vetou 3 termo(s) significativo(s) no TRV</b>: <b>Sexo, Idade, Estadiamento × Cirurgia</b>.<br>Cada parâmetro extra custa ≈ 7,9 no BIC (ln 2.760 óbitos).</span>
 </div>
 <div class="columns fill-m">
 <div class="column" style="width:49%;">
@@ -802,16 +802,16 @@ Passo 5 · retirada final
 <span>Retirada</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>ECGRUP</span><b>&lt; 0,001</b><span>41.837,6</span><span class="pos">+885,2</span><span class="tg tg-ok">fica</span>
+<span>Estadiamento</span><b>&lt; 0,001</b><span>41.837,6</span><span class="pos">+885,2</span><span class="tg tg-ok">fica</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>CIRURGIA</span><b>&lt; 0,001</b><span>41.369,9</span><span class="pos">+417,5</span><span class="tg tg-ok">fica</span>
+<span>Cirurgia</span><b>&lt; 0,001</b><span>41.369,9</span><span class="pos">+417,5</span><span class="tg tg-ok">fica</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>QUIMIO</span><b>&lt; 0,001</b><span>41.238,5</span><span class="pos">+286,1</span><span class="tg tg-ok">fica</span>
+<span>Quimioterapia</span><b>&lt; 0,001</b><span>41.238,5</span><span class="pos">+286,1</span><span class="tg tg-ok">fica</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>ESCOLARI</span><b>&lt; 0,001</b><span>40.977,2</span><span class="pos">+24,8</span><span class="tg tg-ok">fica</span>
+<span>Escolaridade</span><b>&lt; 0,001</b><span>40.977,2</span><span class="pos">+24,8</span><span class="tg tg-ok">fica</span>
 </div>
 <div class="sub">
 BIC do modelo completo: 40.952,4. Todas ficam: nenhuma sai na retirada final.
@@ -828,10 +828,10 @@ Passo 6 · interações
 <span>Interação</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>ECGRUP × CIRURGIA</span><b>&lt; 0,001</b><span>40.969,4</span><span class="neg">−17,0</span><span class="tg tg-gold">não entra (BIC)</span>
+<span>Estadiamento × Cirurgia</span><b>&lt; 0,001</b><span>40.969,4</span><span class="neg">−17,0</span><span class="tg tg-gold">não entra (BIC)</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
-<span>ECGRUP × QUIMIO</span><b>&lt; 0,001</b><span>40.909,3</span><span class="pos">+43,1</span><span class="tg tg-ok">entra</span>
+<span>Estadiamento × Quimioterapia</span><b>&lt; 0,001</b><span>40.909,3</span><span class="pos">+43,1</span><span class="tg tg-ok">entra</span>
 </div>
 <div class="sub">
 BIC do modelo sem interações: 40.952,4. Dourado: significativa no TRV, mas vetada pelo BIC.
@@ -849,7 +849,7 @@ Permaneceram
 </h3>
 <div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:8px; font-size:.7em;">
 <div>
-<b>ECGRUP</b><br><br><b>CIRURGIA</b><br><br><b>QUIMIO</b><br><br><b>ESCOLARI</b>
+<b>Estadiamento</b><br><br><b>Cirurgia</b><br><br><b>Quimioterapia</b><br><br><b>Escolaridade</b>
 </div>
 </div>
 <div class="sub">
@@ -865,10 +865,10 @@ Saíram
 </h3>
 <div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:8px; font-size:.7em;">
 <div>
-<b>SEXO</b><br><br><b>IDADE (+10 anos)</b>
+<b>Sexo</b><br><br><b>Idade</b>
 </div>
 <div>
-<b>Excluídas por critério clínico:</b><br>RADIO e CATEATEND
+<b>Excluídas por critério clínico:</b><br>Radioterapia e Atendimento
 </div>
 </div>
 </div>
@@ -881,11 +881,11 @@ Interação mantida
 </h3>
 <div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:8px; font-size:.7em;">
 <div>
-<b>ECGRUP × QUIMIO</b>
+<b>Estadiamento × Quimioterapia</b>
 </div>
 </div>
 <div class="sub">
-17 parâmetros · Cox.<br><br>O BIC vetou: SEXO, IDADE (+10 anos), ECGRUP × CIRURGIA.
+17 parâmetros · Cox.<br><br>O BIC vetou: Sexo, Idade, Estadiamento × Cirurgia.
 </div>
 </div>
 </div></div>
@@ -925,7 +925,7 @@ Ordenado por BIC. O BIC usa o nº de óbitos como tamanho amostral; AIC e BIC n�
 <section id="diagnóstico-cox-snell" class="slide level2 etapa2">
 <h2>Diagnóstico · Cox-Snell</h2>
 <div class="msg">
-<span class="msg-k">Leitura</span><span>A KM dos resíduos acompanha a reta de 45° até ≈ 2 no risco acumulado, indicando <b>bom ajuste na maior parte dos dados</b>; o desvio na cauda direita reflete poucos pacientes em risco.</span>
+<span class="msg-k">Leitura</span><span>A KM dos resíduos acompanha a reta de 45° até ≈ 2 no risco acumulado (<b>bom ajuste global</b>); o desvio na cauda reflete poucos pacientes em risco. Cox-Snell é <b>pouco sensível a violações de PH</b>: ver o próximo slide.</span>
 </div>
 <div class="plot">
 <div class="quarto-figure quarto-figure-center">
@@ -1015,7 +1015,7 @@ HR por período (IC95% no gráfico). Os 3 efeitos que mais variam, de 11.
 <div class="callout callout-none no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<b>TRV (por período × constante):</b> 501,62 (gl 22; p &lt; 0,001) · ΔBIC = +327,3 → o BIC <b>prefere</b> o efeito por período.<br><b>Limitação:</b> a interação ECGRUP × QUIMIO sai deste modelo: HR médios entre estágios.
+<b>TRV (por período × constante):</b> 501,62 (gl 22; p &lt; 0,001) · ΔBIC = +327,3 → o BIC <b>prefere</b> o efeito por período.<br><b>Limitação:</b> a interação Estadiamento × Quimioterapia sai deste modelo: HR médios entre estágios.
 </div>
 </div>
 </div>
@@ -1059,7 +1059,7 @@ Maiores efeitos
 </div>
 </div>
 <div class="sub">
-HR &gt; 1: maior risco de óbito por câncer; HR &lt; 1: menor risco. Com a interação <b>ECGRUP × QUIMIO</b> no modelo, o HR de cada efeito principal vale na categoria de referência do outro (ver próximo slide).
+HR &gt; 1: maior risco de óbito por câncer; HR &lt; 1: menor risco. Com a interação <b>Estadiamento × Quimioterapia</b> no modelo, o HR de cada efeito principal vale na categoria de referência do outro (ver próximo slide).
 </div>
 </div>
 </div></div>
@@ -1236,7 +1236,7 @@ Sensibilidade (casos completos): mesma direção do HR em <b>11 de 12</b> termos
 <h2>Conclusão</h2>
 <div class="c-k" style="margin-bottom:16px; border-left:4px solid #b8862a;">
 <div style="font-size:.64em; font-weight:600; color:#e8f0ea; line-height:1.5;">
-No modelo de Cox, <b style="color:#d9b054;">ECGRUP, CIRURGIA, QUIMIO, ESCOLARI</b> e a interação <b style="color:#d9b054;">ECGRUP × QUIMIO</b> permaneceram associados ao risco de óbito.<br>A <b style="color:#d9b054;">cirurgia</b> reduz o risco em ≈ 66% (HR 0,34); o <b style="color:#d9b054;">estágio IV</b> multiplica o risco por ≈ 10,0 em relação ao estágio I.<br>Os riscos <b style="color:#d9b054;">não são proporcionais</b> (4 termos); o modelo por período é preferido pelo BIC.
+No modelo de Cox, <b style="color:#d9b054;">Estadiamento, Cirurgia, Quimioterapia, Escolaridade</b> e a interação <b style="color:#d9b054;">Estadiamento × Quimioterapia</b> permaneceram associados ao risco de óbito.<br>A <b style="color:#d9b054;">cirurgia</b> se associa a um risco ≈ 66% menor (HR 0,34); o <b style="color:#d9b054;">estágio IV</b>, a um risco ≈ 10,0 vezes maior que o do estágio I.<br>Os riscos <b style="color:#d9b054;">não são proporcionais</b> (4 termos); o modelo por período é preferido pelo BIC.
 </div>
 </div>
 <div class="columns fill-s" style="min-height:360px;">
@@ -1246,7 +1246,7 @@ No modelo de Cox, <b style="color:#d9b054;">ECGRUP, CIRURGIA, QUIMIO, ESCOLARI</
 Seleção
 </h3>
 <div class="txt" style="font-size:.66em; flex:1; display:flex; align-items:center;">
-6 candidatas, 4 permanecem e 1 interação.<br><br>O BIC vetou: SEXO, IDADE (+10 anos), ECGRUP × CIRURGIA.
+6 candidatas, 4 permanecem e 1 interação.<br><br>O BIC vetou: Sexo, Idade, Estadiamento × Cirurgia.
 </div>
 </div>
 </div><div class="column" style="width:2%;">
