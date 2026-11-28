@@ -174,7 +174,7 @@ expande_termos <- function(vars) {
 # Rótulos legíveis para as tabelas e gráficos
 rotulos_var <- c(ECGRUP = "Estadiamento", CIRURGIA = "Cirurgia",
                  QUIMIO = "Quimioterapia", ESCOLARI = "Escolaridade",
-                 SEXO = "Sexo", IDADE10 = "Idade")
+                 SEXO = "Sexo", IDADE10 = "Idade (+10 anos)")
 rotulo_simples <- function(t) {
   if (t %in% names(rotulos_var)) return(unname(rotulos_var[t]))
   for (v in setdiff(names(rotulos_var), "IDADE10")) {
@@ -321,16 +321,24 @@ tab_zph <- data.frame(
 tab_zph
 
 # 5.3 Gráfico dos resíduos de Schoenfeld ----
-# Uma curva suavizada afastando-se da linha vermelha (efeito constante estimado)
-# indica efeito que muda ao longo do tempo.
+# cox.zph(terms = TRUE) devolve UMA coluna por TERMO (5), e não por coeficiente (17),
+# por isso a linha do efeito constante não podia ser desenhada. Para o gráfico usamos
+# terms = FALSE (uma coluna por coeficiente) e mostramos os coeficientes principais de
+# Estadiamento, Quimioterapia e Cirurgia (as interações e Escolaridade ficam fora para
+# o painel ser legível; o teste da seção 5.2 já cobre todos os termos).
+zph_coef <- cox.zph(modelo_cox, transform = "km", terms = FALSE)
+b_mod    <- coef(modelo_cox)
+cols_all <- colnames(zph_coef$y)
+sel      <- cols_all[!grepl(":", cols_all, fixed = TRUE) &
+                     grepl("^(ECGRUP|QUIMIO|CIRURGIA)", cols_all) &
+                     cols_all %in% names(b_mod)]
 p_schoenfeld <- tryCatch({
-  colunas <- colnames(zph$y)
-  b_mod  <- unname(coef(modelo_cox))
-  df_sch <- do.call(rbind, lapply(seq_along(colunas), function(j) {
-    data.frame(Termo  = rep(unname(rotulo_termo(colunas[j])), length(zph$time)),
-               tempo  = zph$time,
-               beta_t = as.numeric(zph$y[, j]),
-               beta   = if (length(b_mod) == length(colunas)) b_mod[j] else NA_real_)
+  stopifnot(length(sel) > 0)
+  df_sch <- do.call(rbind, lapply(sel, function(v) {
+    data.frame(Termo  = rep(unname(rotulo_termo(v)), length(zph_coef$time)),
+               tempo  = zph_coef$time,
+               beta_t = as.numeric(zph_coef$y[, v]),
+               beta   = unname(b_mod[v]))
   }))
   df_sch$Termo <- factor(df_sch$Termo, levels = unique(df_sch$Termo))
   ggplot(df_sch, aes(x = tempo, y = beta_t)) +
@@ -338,7 +346,7 @@ p_schoenfeld <- tryCatch({
     geom_smooth(method = "loess", formula = y ~ x, se = TRUE,
                 color = cor_verde, fill = cor_verde, alpha = 0.2, linewidth = 1) +
     geom_hline(aes(yintercept = beta), color = cor_media, linetype = "dashed") +
-    facet_wrap(~ Termo, scales = "free_y") +
+    facet_wrap(~ Termo, scales = "free_y", ncol = 4) +
     scale_x_log10() +
     labs(title = "Resíduos de Schoenfeld escalonados",
          subtitle = paste0("Linha vermelha = efeito constante estimado (riscos proporcionais)  ·  ",
@@ -352,7 +360,7 @@ p_schoenfeld <- tryCatch({
   NULL
 })
 if (!is.null(p_schoenfeld)) {
-  salva_plot(p_schoenfeld, "schoenfeld", w = 12, h = 9)
+  salva_plot(p_schoenfeld, "schoenfeld", w = 12, h = 6.5)
 } else {
   k <- ncol(zph$y)
   png(file.path(dir_plots, "schoenfeld.png"), width = 2000, height = 1600, res = 200)

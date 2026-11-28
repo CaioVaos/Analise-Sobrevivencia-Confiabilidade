@@ -125,6 +125,38 @@
       margin-right: 0; 
     }
   </style>
+  <style>
+  .zoom-wrap{position:relative;width:100%;line-height:0}
+  .zoom-wrap img{width:100%}
+  .zoom-btn{position:absolute;right:14px;bottom:14px;z-index:5;display:inline-flex;align-items:center;gap:7px;font-family:inherit;font-weight:600;font-size:13px;line-height:1;letter-spacing:.02em;padding:8px 14px 8px 11px;border-radius:999px;border:1px solid rgba(63,107,82,.45);background:rgba(255,255,255,.92);color:#3f6b52;box-shadow:0 2px 8px rgba(16,36,29,.18);cursor:pointer;opacity:.85;transition:opacity .15s,background .15s,color .15s,border-color .15s,transform .15s}
+  .zoom-btn svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .zoom-btn:hover,.zoom-btn:focus-visible{opacity:1;background:#3f6b52;color:#fff;border-color:#3f6b52;transform:translateY(-1px);outline:none}
+  #plot-dialog{border:none;padding:0;margin:0;width:100vw;height:100vh;max-width:100vw;max-height:100vh;background:#0d1b15;overflow:hidden}
+  #plot-dialog::backdrop{background:#0d1b15}
+  #plot-dialog[open]{animation:plotfade .18s ease-out}
+  @keyframes plotfade{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+  #plot-dialog img{display:block;width:100vw;height:100vh;object-fit:contain;cursor:zoom-out}
+  #plot-dialog .plot-close{position:fixed;top:18px;right:22px;bottom:auto;font-size:15px;padding:10px 18px 10px 14px;background:rgba(16,36,29,.88);color:#d9b054;border:1px solid rgba(217,176,84,.55);box-shadow:none;opacity:1}
+  #plot-dialog .plot-close:hover,#plot-dialog .plot-close:focus-visible{background:#d9b054;color:#10241d;border-color:#d9b054}
+  #plot-dialog .plot-hint{position:fixed;left:22px;bottom:16px;font-family:inherit;font-size:13px;color:#8fa699}
+  @media print{.zoom-btn{display:none}}
+  </style>
+  <script>
+  function ampliarPlot(btn){
+    var src = btn.parentNode.querySelector('img').src;
+    var dlg = document.getElementById('plot-dialog');
+    if(!dlg){
+      dlg = document.createElement('dialog');
+      dlg.id = 'plot-dialog';
+      dlg.innerHTML = '<button type="button" class="zoom-btn plot-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>Voltar</button><img alt="Gráfico ampliado"><span class="plot-hint">Clique ou pressione Esc para voltar</span>';
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', function(){ dlg.close(); });
+      dlg.addEventListener('keydown', function(e){ e.stopPropagation(); });
+    }
+    dlg.querySelector('img').src = src;
+    dlg.showModal();
+  }
+  </script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -145,7 +177,7 @@
     </div>
 </div>
 
-  <p class="date">27/11/2026</p>
+  <p class="date">28/11/2026</p>
 </section>
 <section>
 <section id="introdução" class="title-slide slide level1 center">
@@ -941,13 +973,15 @@ Ordenado por BIC. O BIC usa o nº de óbitos como tamanho amostral; AIC e BIC n�
 <span class="msg-k">Resultado</span><span><b>4 de 5 termos</b> rejeitam a proporcionalidade dos riscos a 5%; teste global: <b>p &lt; 0,001</b>.<br>Mantêm efeito constante: <b>Cirurgia</b> (p = 0,278).</span>
 </div>
 <div class="columns">
-<div class="column" style="width:55%;">
+<div class="column" style="width:56%;">
 <div class="plot">
-<p><img data-src="plots/schoenfeld.png" style="width:100.0%"></p>
+<div class="zoom-wrap">
+<p><img src="plots/schoenfeld.png" alt="Resíduos de Schoenfeld escalonados"> <button type="button" class="zoom-btn" onclick="ampliarPlot(this)" title="Ampliar o gráfico"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>Ampliar</button></p>
+</div>
 </div>
 </div><div class="column" style="width:2%;">
 
-</div><div class="column" style="width:43%;">
+</div><div class="column" style="width:42%;">
 <div class="c-d" style="height:auto;">
 <h3 class="ttl">
 Teste de Schoenfeld
@@ -974,7 +1008,7 @@ Teste de Schoenfeld
 <span>Global</span><span>410,30</span><span>17</span><b>&lt; 0,001</b><span class="tg tg-no">violada</span>
 </div>
 <div class="sub">
-Limítrofe em <b>Escolaridade</b> (p = 0,048). Linha vermelha = efeito constante; curva se afastando dela = efeito que muda no tempo. Com n grande o teste é muito sensível: leia junto com o gráfico.
+Limítrofe em <b>Escolaridade</b> (p = 0,048). Painéis: coeficientes de Estadiamento, Quimioterapia e Cirurgia. Linha vermelha = efeito constante; curva se afastando dela = efeito que muda no tempo. Com n grande o teste é muito sensível: leia junto com o gráfico.
 </div>
 </div>
 </div></div>
@@ -982,40 +1016,40 @@ Limítrofe em <b>Escolaridade</b> (p = 0,048). Linha vermelha = efeito constante
 <section id="estratégia-para-riscos-não-proporcionais" class="slide level2 etapa2">
 <h2>Estratégia para Riscos Não Proporcionais</h2>
 <div class="msg">
-<span class="msg-k">Estratégia</span><span>Os termos que violam (<b>Estadiamento, Quimioterapia, Escolaridade</b>) ganham um <b>HR por período</b> (0–6 m, 6–12 m, &gt; 12 m); o modelo por período é comparado ao de efeito constante por TRV e BIC.</span>
+<span class="msg-k">Estratégia</span><span>Os termos que violam (<b>Estadiamento, Quimioterapia e Escolaridade</b>) ganham um <b>HR por período</b> (0–6 m, 6–12 m e &gt; 12 m); o modelo por período é comparado ao de efeito constante por TRV e BIC.</span>
 </div>
 <div class="columns">
-<div class="column" style="width:56%;">
+<div class="column" style="width:52%;">
 <div class="plot">
 <p><img data-src="plots/hr_por_periodo.png" style="width:100.0%"></p>
 </div>
 </div><div class="column" style="width:2%;">
 
-</div><div class="column" style="width:42%;">
+</div><div class="column" style="width:46%;">
 <div class="c-d" style="height:auto;">
 <h3 class="ttl">
-Maiores variações no tempo
+HR por período (IC95%)
 </h3>
-<div class="lin lin-h" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
 <span>Efeito</span><span style="text-transform:none;">0–6 m</span><span style="text-transform:none;">6–12 m</span><span style="text-transform:none;">&gt; 12 m</span>
 </div>
-<div class="lin" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
-<span>Estadiamento: Não se aplica</span><b>11,83</b><b>4,03</b><b>1,58</b>
+<div class="lin" style="grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
+<span>Quimioterapia: Sim</span><span><b>0,22</b><br><span style="font-size:.82em; color:#4f6257;">(0,20–0,25)</span></span><span><b>0,73</b><br><span style="font-size:.82em; color:#4f6257;">(0,61–0,88)</span></span><span><b>1,33</b><br><span style="font-size:.82em; color:#4f6257;">(1,15–1,54)</span></span>
 </div>
-<div class="lin" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
-<span>Quimioterapia: Sim</span><b>0,22</b><b>0,73</b><b>1,33</b>
+<div class="lin" style="grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
+<span>Estadiamento: Estágio IV</span><span><b>13,18</b><br><span style="font-size:.82em; color:#4f6257;">(9,42–18,45)</span></span><span><b>8,16</b><br><span style="font-size:.82em; color:#4f6257;">(5,52–12,07)</span></span><span><b>3,41</b><br><span style="font-size:.82em; color:#4f6257;">(2,66–4,37)</span></span>
 </div>
-<div class="lin" style="grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
-<span>Estadiamento: Sem informação</span><b>7,72</b><b>3,29</b><b>1,59</b>
+<div class="lin" style="grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
+<span>Estadiamento: Estágio III</span><span><b>6,71</b><br><span style="font-size:.82em; color:#4f6257;">(4,74–9,50)</span></span><span><b>4,18</b><br><span style="font-size:.82em; color:#4f6257;">(2,79–6,27)</span></span><span><b>2,76</b><br><span style="font-size:.82em; color:#4f6257;">(2,18–3,49)</span></span>
 </div>
-<div class="sub">
-HR por período (IC95% no gráfico). Os 3 efeitos que mais variam, de 11.
+<div class="lin" style="grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
+<span>Escolaridade: Ensino médio</span><span><b>0,87</b><br><span style="font-size:.82em; color:#4f6257;">(0,67–1,15)</span></span><span><b>0,73</b><br><span style="font-size:.82em; color:#4f6257;">(0,45–1,19)</span></span><span><b>0,58</b><br><span style="font-size:.82em; color:#4f6257;">(0,40–0,84)</span></span>
 </div>
 <div style="font-size:15px; line-height:1.35; padding:6px 12px;">
 <div class="callout callout-none no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<b>TRV (por período × constante):</b> 501,62 (gl 22; p &lt; 0,001) · ΔBIC = +327,3 → o BIC <b>prefere</b> o efeito por período.<br><b>Limitação:</b> a interação Estadiamento × Quimioterapia sai deste modelo: HR médios entre estágios.
+<b>TRV (por período × constante):</b> 501,62 (gl 22; p &lt; 0,001) · ΔBIC = +327,3 → o BIC <b>prefere</b> o efeito por período.<br>Maior variação: <b>Quimioterapia: Sim</b> vai de 0,22 a 1,33 ao longo do seguimento.<br><b>Limitação:</b> a interação Estadiamento × Quimioterapia sai deste modelo: HR médios entre estágios.
 </div>
 </div>
 </div>
@@ -1039,11 +1073,11 @@ Maiores efeitos
 </h3>
 <div class="txt" style="display:flex; flex-direction:column; gap:7px; font-size:.52em;">
 <div>
-<b>Estadiamento: Estágio IV</b>:<br>HR 9,99 (8,15–12,24)
+<b>Estadiamento: Estágio IV <span style="font-weight:400;">(sem quimioterapia)</span></b>:<br>HR 9,99 (8,15–12,24)
 </div>
 <br>
 <div>
-<b>Estadiamento: Estágio III</b>:<br>HR 4,73 (3,83–5,86)
+<b>Estadiamento: Estágio III <span style="font-weight:400;">(sem quimioterapia)</span></b>:<br>HR 4,73 (3,83–5,86)
 </div>
 <br>
 <div>
@@ -1055,7 +1089,7 @@ Maiores efeitos
 </div>
 <br>
 <div>
-<b>Estadiamento: Estágio II</b>:<br>HR 1,70 (1,37–2,11)
+<b>Estadiamento: Estágio II <span style="font-weight:400;">(sem quimioterapia)</span></b>:<br>HR 1,70 (1,37–2,11)
 </div>
 </div>
 <div class="sub">
@@ -1067,7 +1101,7 @@ HR &gt; 1: maior risco de óbito por câncer; HR &lt; 1: menor risco. Com a inte
 <section id="quimioterapia-depende-do-estágio" class="slide level2 etapa2">
 <h2>Quimioterapia Depende do Estágio</h2>
 <div class="msg">
-<span class="msg-k">Resultado</span><span>A quimioterapia se associa a <b>menor risco nos estágios III, IV, Sem informação, Não se aplica</b> (HR de 0,38 a 0,59) e <b>sem efeito detectável nos estágios I, II</b>.</span>
+<span class="msg-k">Resultado</span><span>A quimioterapia se associa a <b>menor risco nos estágios III e IV</b> (HR 0,39 a 0,59) e nas categorias <b>Sem informação e Não se aplica</b> (HR 0,38 a 0,41); <b>sem efeito detectável nos estágios I e II</b>.</span>
 </div>
 <div class="columns">
 <div class="column" style="width:58%;">
@@ -1097,7 +1131,7 @@ Efeito da quimioterapia em cada estágio
 <span><b>Não se aplica</b></span><span><b>0,38</b> <span style="font-size:.92em; color:#4f6257;">(0,31–0,48)</span></span><span class="tg tg-ok">protetora</span>
 </div>
 <div class="sub">
-HR = exp(β<sub>QUIMIO</sub> + β<sub>ECGRUP×QUIMIO</sub>), com IC95% pela matriz de covariância do modelo.
+HR = exp(β<sub>QUIMIO</sub> + β<sub>ECGRUP×QUIMIO</sub>), com IC95% pela covariância do modelo. O HR global de QUIMIO ( 1,10 ; IC inclui 1) vale só para o estágio I.
 </div>
 </div>
 </div><div class="column" style="width:2%;">
@@ -1108,10 +1142,11 @@ HR = exp(β<sub>QUIMIO</sub> + β<sub>ECGRUP×QUIMIO</sub>), com IC95% pela matr
 Como ler
 </h3>
 <div class="in-d">
-<div class="txt">
-O efeito da quimioterapia <b>cresce com a gravidade</b> do estadiamento: sem benefício na doença inicial e <b>protetor nos estágios avançados</b>.
+<div class="txt" style="font-size:.6em;">
+O efeito cresce com a <b>gravidade</b> do estadiamento: sem benefício na doença inicial e <b>protetor nos estágios avançados</b>.
 </div>
 </div>
+<div style="font-size:15px; line-height:1.35; padding:6px 12px;">
 <div class="callout callout-none no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
@@ -1119,8 +1154,6 @@ O efeito da quimioterapia <b>cresce com a gravidade</b> do estadiamento: sem ben
 </div>
 </div>
 </div>
-<div class="sub">
-O HR global de QUIMIO (1,10; IC inclui 1) vale só para o estágio de referência (I).
 </div>
 </div>
 </div></div>
@@ -1163,10 +1196,12 @@ Desfavorável, com quimioterapia
 Estadiamento: Estágio IV · Cirurgia: Não · Quimioterapia: Sim · Escolaridade: Analfabeto<br>mediana <b>≈ 5,8 meses</b> (IC95% 4,8–7,6).
 </div>
 </div>
+<div style="font-size:15px; line-height:1.35; padding:6px 12px;">
 <div class="callout callout-none no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-Perfis ilustrativos, definidos clinicamente. No Estágio IV, a quimioterapia tem HR 0,39 (0,34–0,45). Medianas fora do acompanhamento são extrapolação.
+Perfis ilustrativos, definidos clinicamente. No estágio IV, a quimioterapia tem HR 0,39 (0,34–0,45). As curvas assumem riscos proporcionais, rejeitados para <b>Estadiamento, Quimioterapia e Escolaridade</b>: leia como aproximação. Medianas fora do acompanhamento são extrapolação.
+</div>
 </div>
 </div>
 </div>
@@ -1176,7 +1211,7 @@ Perfis ilustrativos, definidos clinicamente. No Estágio IV, a quimioterapia tem
 <section id="cox-modelo-paramétrico" class="slide level2 etapa2">
 <h2>Cox × Modelo Paramétrico</h2>
 <div class="msg">
-<span class="msg-k">Resultado</span><span>Dos <b>17</b> termos em comum, <b>16</b> têm a mesma conclusão de significância (5%) e <b>16</b> têm direção coerente com a Gama Generalizada da Parte II.</span>
+<span class="msg-k">Resultado</span><span>Dos <b>17</b> termos em comum, <b>16</b> têm a mesma conclusão de significância (5%). Entre os <b>13</b> significativos em algum modelo, <b>13</b> têm direção coerente com a Gama Generalizada da Parte II.</span>
 </div>
 <div class="columns fill-m">
 <div class="column" style="width:49%;">
@@ -1184,6 +1219,18 @@ Perfis ilustrativos, definidos clinicamente. No Estágio IV, a quimioterapia tem
 <h3 class="ttl">
 Concordância
 </h3>
+<div class="g2">
+<div class="in-g">
+<div class="lbl">
+Termos em comum
+</div>
+<div class="big" style="color:#3f6b52;">
+17
+</div>
+<div class="sub">
+mesma fórmula nos dois modelos
+</div>
+</div>
 <div class="in-g">
 <div class="lbl">
 Mesma significância
@@ -1191,17 +1238,32 @@ Mesma significância
 <div class="big" style="color:#3f6b52;">
 16/17
 </div>
+<div class="sub">
+Wald, nível de 5%
+</div>
 </div>
 <div class="in-g">
 <div class="lbl">
 Direção coerente
 </div>
 <div class="big" style="color:#3f6b52;">
-16/17
-</div>
+13/13
 </div>
 <div class="sub">
-Nos modelos AFT o sinal esperado do coeficiente é o oposto ao do Cox (tempo maior = risco menor).
+termos significativos
+</div>
+</div>
+<div class="in-g">
+<div class="lbl">
+Correlação dos z
+</div>
+<div class="big" style="color:#3f6b52;">
+-1,00
+</div>
+<div class="sub">
+negativa, como esperado (risco × tempo)
+</div>
+</div>
 </div>
 </div>
 </div><div class="column" style="width:2%;">
@@ -1213,13 +1275,11 @@ Divergências
 </h3>
 <div class="in-d">
 <div class="txt">
-<b>Quimioterapia: Sim:</b> p Cox 0,546 · p Par. 0,568<br><span class="sub">efeito ≈ nulo nos dois modelos</span>
-</div>
-</div>
-<div class="in-d">
-<div class="txt">
 <b>Escolaridade: Sem informação:</b> p Cox 0,018 · p Par. 0,105<br><span class="sub">limítrofe: o p cruza 0,05</span>
 </div>
+</div>
+<div class="sub">
+Sinal diferente do esperado só em termo sem efeito detectável nos dois modelos: <b>Quimioterapia: Sim</b> (p ≥ 0,05 em ambos).
 </div>
 <div class="sub">
 Sensibilidade (casos completos): mesma direção do HR em <b>11 de 12</b> termos; exceção: <b>Quimioterapia: Sim</b> (HR próximo de 1).
@@ -1236,7 +1296,7 @@ Sensibilidade (casos completos): mesma direção do HR em <b>11 de 12</b> termos
 <h2>Conclusão</h2>
 <div class="c-k" style="margin-bottom:16px; border-left:4px solid #b8862a;">
 <div style="font-size:.64em; font-weight:600; color:#e8f0ea; line-height:1.5;">
-No modelo de Cox, <b style="color:#d9b054;">Estadiamento, Cirurgia, Quimioterapia, Escolaridade</b> e a interação <b style="color:#d9b054;">Estadiamento × Quimioterapia</b> permaneceram associados ao risco de óbito.<br>A <b style="color:#d9b054;">cirurgia</b> se associa a um risco ≈ 66% menor (HR 0,34); o <b style="color:#d9b054;">estágio IV</b>, a um risco ≈ 10,0 vezes maior que o do estágio I.<br>Os riscos <b style="color:#d9b054;">não são proporcionais</b> (4 termos); o modelo por período é preferido pelo BIC.
+No modelo de Cox, <b style="color:#d9b054;">Estadiamento, Cirurgia, Quimioterapia, Escolaridade</b> e a interação <b style="color:#d9b054;">Estadiamento × Quimioterapia</b> permaneceram associados ao risco de óbito.<br>A <b style="color:#d9b054;">cirurgia</b> se associa a um risco ≈ 66% menor (HR 0,34); o <b style="color:#d9b054;">estágio IV</b>, a um risco ≈ 10,0 vezes maior que o do estágio I (entre quem não recebeu quimioterapia); a <b style="color:#d9b054;">quimioterapia</b> só se associa a menor risco nos estágios avançados (HR 0,39 no estágio IV).<br>Os riscos <b style="color:#d9b054;">não são proporcionais</b> (4 termos); o modelo por período é preferido pelo BIC.
 </div>
 </div>
 <div class="columns fill-s" style="min-height:360px;">
@@ -1258,10 +1318,10 @@ Maiores efeitos
 </h3>
 <div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:7px; font-size:.58em;">
 <div>
-<b>Estadiamento: Estágio IV:</b><br>HR 9,99 (8,15–12,24)
+<b>Estadiamento: Estágio IV <span style="font-weight:400;">(sem quimioterapia)</span>:</b><br>HR 9,99 (8,15–12,24)
 </div>
 <div>
-<b>Estadiamento: Estágio III:</b><br>HR 4,73 (3,83–5,86)
+<b>Estadiamento: Estágio III <span style="font-weight:400;">(sem quimioterapia)</span>:</b><br>HR 4,73 (3,83–5,86)
 </div>
 <div>
 <b>Cirurgia: Sim:</b><br>HR 0,34 (0,31–0,39)
