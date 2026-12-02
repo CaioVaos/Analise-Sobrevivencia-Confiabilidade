@@ -67,10 +67,10 @@ format:
 <div class="c-g zoom">
 <h3 class="ttl">A base analítica</h3>
 <div class="g2">
-<div class="in-g"><div class="lbl">👥 Pacientes</div><div class="big" style="color:#3f6b52;">4.210</div><div class="sub">C22 · FOSP · 2014–2019</div></div>
-<div class="in-g"><div class="lbl">💀 Óbitos por câncer</div><div class="big" style="color:#3f6b52;">2.760</div><div class="sub">65,6% · evento de interesse</div></div>
-<div class="in-g"><div class="lbl">⏱️ Mediana global</div><div class="big" style="color:#3f6b52;">14,0</div><div class="sub">meses de sobrevida</div></div>
-<div class="in-g"><div class="lbl">🚫 Censuras</div><div class="big" style="color:#3f6b52;">1.450</div><div class="sub">sem óbito por câncer</div></div>
+<div class="in-g"><div class="lbl">👥 Pacientes</div><div class="big" style="color:#3f6b52;">4.231</div><div class="sub">C22 · FOSP · 2014–2019</div></div>
+<div class="in-g"><div class="lbl">💀 Óbitos por câncer</div><div class="big" style="color:#3f6b52;">2.774</div><div class="sub">65,6% · evento de interesse</div></div>
+<div class="in-g"><div class="lbl">⏱️ Mediana global</div><div class="big" style="color:#3f6b52;">13,9</div><div class="sub">meses de sobrevida</div></div>
+<div class="in-g"><div class="lbl">🚫 Censuras</div><div class="big" style="color:#3f6b52;">1.457</div><div class="sub">sem óbito por câncer</div></div>
 </div>
 </div>
 :::
@@ -191,13 +191,40 @@ format:
 
 ## Covariáveis Candidatas {.etapa1}
 
-<div class="msg"><span class="msg-k">Critério</span><span>As <b>7 das 7 covariáveis qualitativas passam</b> no filtro de 0,25; a escolha das <b>6 candidatas é clínica</b> (as mesmas da Parte II).</span></div><div class="c-g"><div class="lin lin-h" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span>Variável</span><span>Justificativa clínica</span><span>Log-Rank</span><span>Peto-Peto</span><span>Status</span></div><div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span><b>Sexo</b> <span class="sub">SEXO</span></span><span>Diferença modesta na Parte I</span><span>0,046</span><span>0,049</span><span class="tg tg-ok">candidata</span></div><div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span><b>Escolaridade</b> <span class="sub">ESCOLARI</span></span><span>Marcador de acesso a diagnóstico e cuidado</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ok">candidata</span></div><div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span><b>Estadiamento</b> <span class="sub">ECGRUP</span></span><span>Extensão da doença no diagnóstico (principal fator prognóstico)</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ok">candidata</span></div><div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span><b>Cirurgia</b> <span class="sub">CIRURGIA</span></span><span>Único tratamento potencialmente curativo</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ok">candidata</span></div><div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span><b>Quimioterapia</b> <span class="sub">QUIMIO</span></span><span>Tratamento sistêmico (curvas se cruzam na Parte I)</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ok">candidata</span></div><div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span><b>Idade</b> <span class="sub">IDADE</span></span><span>Quantitativa; entra por justificativa clínica</span><span>—</span><span>—</span><span class="tg tg-ok">candidata</span></div><div class="lin lin-dim" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span><b>Atendimento</b> <span class="sub">CATEATEND</span></span><span>Categoria Particular muito pequena (fora)</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ref">fora</span></div><div class="lin lin-dim" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span><b>Radioterapia</b> <span class="sub">RADIO</span></span><span>Poucos tratados (fora por justificativa clínica)</span><span>0,004</span><span>&lt; 0,001</span><span class="tg tg-ref">fora</span></div><div class="sub">"Sem informação" e "Não se aplica" mantidos como categorias próprias (ver Base Analítica).</div></div>
+<div class="msg"><span class="msg-k">Critério</span><span>As <b>7 das 7 covariáveis qualitativas passam</b> no filtro de 0,25; a escolha das <b>6 candidatas é clínica</b> (as mesmas da Parte II).</span></div>
+
+<div class="c-g">
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span>Variável</span><span>Justificativa clínica</span><span>Log-Rank</span><span>Peto-Peto</span><span>Status</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span><b>Sexo</b> <span class="sub">SEXO</span></span><span>Diferença modesta na Parte I</span><span>0,046</span><span>0,049</span><span class="tg tg-ok">candidata</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span><b>Escolaridade</b> <span class="sub">ESCOLARI</span></span><span>Marcador de acesso a diagnóstico e cuidado</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ok">candidata</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span><b>Estadiamento</b> <span class="sub">ECGRUP</span></span><span>Extensão da doença no diagnóstico (principal fator prognóstico)</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ok">candidata</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span><b>Cirurgia</b> <span class="sub">CIRURGIA</span></span><span>Único tratamento potencialmente curativo</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ok">candidata</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span><b>Quimioterapia</b> <span class="sub">QUIMIO</span></span><span>Tratamento sistêmico (curvas se cruzam na Parte I)</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ok">candidata</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span><b>Idade</b> <span class="sub">IDADE</span></span><span>Quantitativa; entra por justificativa clínica</span><span>—</span><span>—</span><span class="tg tg-ok">candidata</span></div>
+<div class="lin lin-dim" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span><b>Atendimento</b> <span class="sub">CATEATEND</span></span><span>Categoria Particular muito pequena (fora)</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ref">fora</span></div>
+<div class="lin lin-dim" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);"><span><b>Radioterapia</b> <span class="sub">RADIO</span></span><span>Poucos tratados (fora por justificativa clínica)</span><span>0,004</span><span>&lt; 0,001</span><span class="tg tg-ref">fora</span></div>
+<div class="sub">"Sem informação" e "Não se aplica" mantidos como categorias próprias (ver Base Analítica).</div>
+</div>
 
 ## Seleção em Resumo {.etapa1}
 
 <div class="msg"><span class="msg-k">Resultado</span><span>Das <b>6 candidatas, 4 permanecem</b> (saem: <b>Sexo, Idade</b>); entra a interação <b>Estadiamento × Quimioterapia</b>.</span></div>
 
-<div class="funil"><div class="etp"><div class="lbl">Candidatas<br></div><div class="n">6</div><div class="s"><br>Estadiamento,<br>Cirurgia,<br>Quimioterapia,<br>Escolaridade,<br>Sexo,<br>Idade</div></div><div class="seta">▶</div><div class="etp etp-d"><div class="lbl">Passo 1<br></div><div class="n">5</div><div class="s"><br>Sexo<br><br>fica de fora</div></div><div class="seta">▶</div><div class="etp etp-d"><div class="lbl">Passo 2<br></div><div class="n">4</div><div class="s"><br>Idade<br><br>sai</div></div><div class="seta">▶</div><div class="etp"><div class="lbl">Passos 3 e 4<br></div><div class="n">4</div><div class="s"><br>nenhuma<br>reentrada</div></div><div class="seta">▶</div><div class="etp etp-d"><div class="lbl">Passo 5<br></div><div class="n">4</div><div class="s"><br>todas ficam</div></div><div class="seta">▶</div><div class="etp etp-d"><div class="lbl">Passo 6<br></div><div class="n">+1</div><div class="s"><br>Estadiamento × Quimioterapia<br>entra</div></div><div class="seta">▶</div><div class="etp" style="background:#10241d; border-color:#d9b054;"><div class="lbl" style="color:#d9b054;">Modelo final<br></div><div class="n" style="color:#d9b054;">4+1</div><div class="s" style="color:#cfe0d5;"><br>variáveis+interação<br><br>17 parâmetros</div></div></div>
+<div class="funil">
+<div class="etp"><div class="lbl">Candidatas<br></div><div class="n">6</div><div class="s"><br>Estadiamento,<br>Cirurgia,<br>Quimioterapia,<br>Escolaridade,<br>Sexo,<br>Idade</div></div>
+<div class="seta">▶</div>
+<div class="etp etp-d"><div class="lbl">Passo 1<br></div><div class="n">5</div><div class="s"><br>Sexo<br><br>fica de fora</div></div>
+<div class="seta">▶</div>
+<div class="etp etp-d"><div class="lbl">Passo 2<br></div><div class="n">4</div><div class="s"><br>Idade<br><br>sai</div></div>
+<div class="seta">▶</div>
+<div class="etp"><div class="lbl">Passos 3 e 4<br></div><div class="n">4</div><div class="s"><br>nenhuma<br>reentrada</div></div>
+<div class="seta">▶</div>
+<div class="etp etp-d"><div class="lbl">Passo 5<br></div><div class="n">4</div><div class="s"><br>todas ficam</div></div>
+<div class="seta">▶</div>
+<div class="etp etp-d"><div class="lbl">Passo 6<br></div><div class="n">+1</div><div class="s"><br>Estadiamento × Quimioterapia<br>entra</div></div>
+<div class="seta">▶</div>
+<div class="etp" style="background:#10241d; border-color:#d9b054;"><div class="lbl" style="color:#d9b054;">Modelo final<br></div><div class="n" style="color:#d9b054;">4+1</div><div class="s" style="color:#cfe0d5;"><br>variáveis+interação<br><br>17 parâmetros</div></div>
+</div>
 
 <div class="formula">Surv(tempo, cens) ~ <span>ECGRUP + CIRURGIA + QUIMIO + ESCOLARI + ECGRUP × QUIMIO</span><br>modelo: <span>Cox (riscos proporcionais)</span></div>
 
@@ -209,7 +236,14 @@ format:
 ::: {.column width="49%"}
 <div class="c-g">
 <h3 class="ttl">Passo 1 · uma variável por vez</h3>
-<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Variável</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Estadiamento</span><b>&lt; 0,001</b><span>41.628,7</span><span class="pos">+1.082,5</span><span class="tg tg-ok">entra</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Cirurgia</span><b>&lt; 0,001</b><span>41.945,3</span><span class="pos">+765,9</span><span class="tg tg-ok">entra</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Quimioterapia</span><b>&lt; 0,001</b><span>42.705,1</span><span class="pos">+6,1</span><span class="tg tg-ok">entra</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Escolaridade</span><b>&lt; 0,001</b><span>42.656,6</span><span class="pos">+54,6</span><span class="tg tg-ok">entra</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Sexo</span><b>0,047</b><span>42.715,2</span><span class="neg">−4,0</span><span class="tg tg-gold">não entra (BIC)</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Idade</span><b>&lt; 0,001</b><span>42.681,9</span><span class="pos">+29,3</span><span class="tg tg-ok">entra</span></div><div class="sub">BIC do modelo nulo: 42.711,2. ΔBIC = BIC(nulo) − BIC(com o termo).</div>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Variável</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Estadiamento</span><b>&lt; 0,001</b><span>41.628,7</span><span class="pos">+1.082,5</span><span class="tg tg-ok">entra</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Cirurgia</span><b>&lt; 0,001</b><span>41.945,3</span><span class="pos">+765,9</span><span class="tg tg-ok">entra</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Quimioterapia</span><b>&lt; 0,001</b><span>42.705,1</span><span class="pos">+6,1</span><span class="tg tg-ok">entra</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Escolaridade</span><b>&lt; 0,001</b><span>42.656,6</span><span class="pos">+54,6</span><span class="tg tg-ok">entra</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Sexo</span><b>0,047</b><span>42.715,2</span><span class="neg">−4,0</span><span class="tg tg-gold">não entra (BIC)</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Idade</span><b>&lt; 0,001</b><span>42.681,9</span><span class="pos">+29,3</span><span class="tg tg-ok">entra</span></div>
+<div class="sub">BIC do modelo nulo: 42.711,2. ΔBIC = BIC(nulo) − BIC(com o termo).</div>
 </div>
 :::
 ::: {.column width="2%"}
@@ -217,7 +251,13 @@ format:
 ::: {.column width="49%"}
 <div class="c-d">
 <h3 class="ttl">Passo 2 · modelo múltiplo</h3>
-<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Retirada</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Estadiamento</span><b>&lt; 0,001</b><span>41.845,4</span><span class="pos">+888,6</span><span class="tg tg-ok">fica</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Cirurgia</span><b>&lt; 0,001</b><span>41.352,9</span><span class="pos">+396,1</span><span class="tg tg-ok">fica</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Quimioterapia</span><b>&lt; 0,001</b><span>41.241,3</span><span class="pos">+284,5</span><span class="tg tg-ok">fica</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Escolaridade</span><b>&lt; 0,001</b><span>40.976,0</span><span class="pos">+19,2</span><span class="tg tg-ok">fica</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Idade</span><b>0,060</b><span>40.952,4</span><span class="neg">−4,4</span><span class="tg tg-gold">sai (BIC)</span></div><div class="sub">BIC do modelo completo: 40.956,8. Dourado: significativo no TRV, mas vetado pelo BIC.</div>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Retirada</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Estadiamento</span><b>&lt; 0,001</b><span>41.845,4</span><span class="pos">+888,6</span><span class="tg tg-ok">fica</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Cirurgia</span><b>&lt; 0,001</b><span>41.352,9</span><span class="pos">+396,1</span><span class="tg tg-ok">fica</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Quimioterapia</span><b>&lt; 0,001</b><span>41.241,3</span><span class="pos">+284,5</span><span class="tg tg-ok">fica</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Escolaridade</span><b>&lt; 0,001</b><span>40.976,0</span><span class="pos">+19,2</span><span class="tg tg-ok">fica</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Idade</span><b>0,060</b><span>40.952,4</span><span class="neg">−4,4</span><span class="tg tg-gold">sai (BIC)</span></div>
+<div class="sub">BIC do modelo completo: 40.956,8. Dourado: significativo no TRV, mas vetado pelo BIC.</div>
 </div>
 :::
 ::::
@@ -231,7 +271,9 @@ format:
 <div class="c-g zoom">
 <h3 class="ttl">Passo 3 · reentrada das descartadas</h3>
 <div class="lbl">Descartadas no passo 2</div>
-<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Reentrada</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Idade</span><b>0,060</b><span>40.956,8</span><span class="neg">−4,4</span><span class="tg tg-gold">não entra (BIC)</span></div><div class="sub">BIC do modelo-base: 40.952,4. ΔBIC = BIC(base) − BIC(com o termo).</div>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Reentrada</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Idade</span><b>0,060</b><span>40.956,8</span><span class="neg">−4,4</span><span class="tg tg-gold">não entra (BIC)</span></div>
+<div class="sub">BIC do modelo-base: 40.952,4. ΔBIC = BIC(base) − BIC(com o termo).</div>
 </div>
 :::
 ::: {.column width="2%"}
@@ -240,7 +282,9 @@ format:
 <div class="c-d zoom">
 <h3 class="ttl">Passo 4 · reavaliação das excluídas</h3>
 <div class="lbl">Excluídas no passo 1</div>
-<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Reentrada</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Sexo</span><b>0,928</b><span>40.960,3</span><span class="neg">−7,9</span><span class="tg tg-no">não entra</span></div><div class="sub">BIC do modelo-base: 40.952,4. ΔBIC = BIC(base) − BIC(com o termo).</div>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Reentrada</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Sexo</span><b>0,928</b><span>40.960,3</span><span class="neg">−7,9</span><span class="tg tg-no">não entra</span></div>
+<div class="sub">BIC do modelo-base: 40.952,4. ΔBIC = BIC(base) − BIC(com o termo).</div>
 </div>
 :::
 ::::
@@ -253,7 +297,12 @@ format:
 ::: {.column width="49%"}
 <div class="c-g">
 <h3 class="ttl">Passo 5 · retirada final</h3>
-<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Retirada</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Estadiamento</span><b>&lt; 0,001</b><span>41.837,6</span><span class="pos">+885,2</span><span class="tg tg-ok">fica</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Cirurgia</span><b>&lt; 0,001</b><span>41.369,9</span><span class="pos">+417,5</span><span class="tg tg-ok">fica</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Quimioterapia</span><b>&lt; 0,001</b><span>41.238,5</span><span class="pos">+286,1</span><span class="tg tg-ok">fica</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Escolaridade</span><b>&lt; 0,001</b><span>40.977,2</span><span class="pos">+24,8</span><span class="tg tg-ok">fica</span></div><div class="sub">BIC do modelo completo: 40.952,4. Todas ficam: nenhuma sai na retirada final.</div>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Retirada</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Estadiamento</span><b>&lt; 0,001</b><span>41.837,6</span><span class="pos">+885,2</span><span class="tg tg-ok">fica</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Cirurgia</span><b>&lt; 0,001</b><span>41.369,9</span><span class="pos">+417,5</span><span class="tg tg-ok">fica</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Quimioterapia</span><b>&lt; 0,001</b><span>41.238,5</span><span class="pos">+286,1</span><span class="tg tg-ok">fica</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Escolaridade</span><b>&lt; 0,001</b><span>40.977,2</span><span class="pos">+24,8</span><span class="tg tg-ok">fica</span></div>
+<div class="sub">BIC do modelo completo: 40.952,4. Todas ficam: nenhuma sai na retirada final.</div>
 </div>
 :::
 ::: {.column width="2%"}
@@ -261,7 +310,10 @@ format:
 ::: {.column width="49%"}
 <div class="c-d">
 <h3 class="ttl">Passo 6 · interações</h3>
-<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Interação</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Estadiamento × Cirurgia</span><b>&lt; 0,001</b><span>40.969,4</span><span class="neg">−17,0</span><span class="tg tg-gold">não entra (BIC)</span></div><div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Estadiamento × Quimioterapia</span><b>&lt; 0,001</b><span>40.909,3</span><span class="pos">+43,1</span><span class="tg tg-ok">entra</span></div><div class="sub">BIC do modelo sem interações: 40.952,4. Dourado: significativa no TRV, mas vetada pelo BIC.</div>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Interação</span><span>p (TRV)</span><span>BIC</span><span>ΔBIC</span><span>Decisão</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Estadiamento × Cirurgia</span><b>&lt; 0,001</b><span>40.969,4</span><span class="neg">−17,0</span><span class="tg tg-gold">não entra (BIC)</span></div>
+<div class="lin lin-best" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);"><span>Estadiamento × Quimioterapia</span><b>&lt; 0,001</b><span>40.909,3</span><span class="pos">+43,1</span><span class="tg tg-ok">entra</span></div>
+<div class="sub">BIC do modelo sem interações: 40.952,4. Dourado: significativa no TRV, mas vetada pelo BIC.</div>
 </div>
 :::
 ::::
@@ -273,7 +325,10 @@ format:
 <div class="c-g">
 <h3 class="ttl">Permaneceram</h3>
 <div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:8px; font-size:.7em;">
-<div><b>Estadiamento</b><br><br><b>Cirurgia</b><br><br><b>Quimioterapia</b><br><br><b>Escolaridade</b></div>
+<div><b>Estadiamento</b></div>
+<div><b>Cirurgia</b></div>
+<div><b>Quimioterapia</b></div>
+<div><b>Escolaridade</b></div>
 </div>
 <div class="sub">Todos com p &lt; 0,10 e ΔBIC &gt; 0.</div>
 </div>
@@ -284,7 +339,8 @@ format:
 <div class="c-d">
 <h3 class="ttl">Saíram</h3>
 <div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:8px; font-size:.7em;">
-<div><b>Sexo</b><br><br><b>Idade</b></div>
+<div><b>Sexo</b></div>
+<div><b>Idade</b></div>
 <div><b>Excluídas por critério clínico:</b><br>Radioterapia e Atendimento</div>
 </div>
 </div>
@@ -330,7 +386,13 @@ format:
 ::: {.column width="42%"}
 <div class="c-d" style="height:auto;">
 <h3 class="ttl">Teste de Schoenfeld</h3>
-<div class="lin lin-h" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);"><span>Termo</span><span>χ²</span><span>gl</span><span>p</span><span>Status</span></div><div class="lin" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);"><span>Estadiamento</span><span>123,09</span><span>5</span><b>&lt; 0,001</b><span class="tg tg-no">violada</span></div><div class="lin" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);"><span>Cirurgia</span><span>1,17</span><span>1</span><b>0,278</b><span class="tg tg-ok">não rejeitada</span></div><div class="lin" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);"><span>Quimioterapia</span><span>282,49</span><span>1</span><b>&lt; 0,001</b><span class="tg tg-no">violada</span></div><div class="lin" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);"><span>Escolaridade</span><span>11,17</span><span>5</span><b>0,048</b><span class="tg tg-gold">limítrofe</span></div><div class="lin" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);"><span>Estadiamento × Quimioterapia</span><span>259,22</span><span>5</span><b>&lt; 0,001</b><span class="tg tg-no">violada</span></div><div class="lin lin-best" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);"><span>Global</span><span>410,30</span><span>17</span><b>&lt; 0,001</b><span class="tg tg-no">violada</span></div>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);"><span>Termo</span><span>χ²</span><span>gl</span><span>p</span><span>Status</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);"><span>Estadiamento</span><span>123,09</span><span>5</span><b>&lt; 0,001</b><span class="tg tg-no">violada</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);"><span>Cirurgia</span><span>1,17</span><span>1</span><b>0,278</b><span class="tg tg-ok">não rejeitada</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);"><span>Quimioterapia</span><span>282,49</span><span>1</span><b>&lt; 0,001</b><span class="tg tg-no">violada</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);"><span>Escolaridade</span><span>11,17</span><span>5</span><b>0,048</b><span class="tg tg-gold">limítrofe</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);"><span>Estadiamento × Quimioterapia</span><span>259,22</span><span>5</span><b>&lt; 0,001</b><span class="tg tg-no">violada</span></div>
+<div class="lin lin-best" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);"><span>Global</span><span>410,30</span><span>17</span><b>&lt; 0,001</b><span class="tg tg-no">violada</span></div>
 </div>
 :::
 ::::
@@ -362,7 +424,17 @@ format:
 
 :::: {.columns}
 ::: {.column width="58%"}
-<div class="c-g"><h3 class="ttl">Efeito da quimioterapia em cada estágio</h3> <div class="lin lin-h" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);"><span>Estágio</span><span>HR da quimioterapia (IC95%)</span><span>Leitura</span></div> <div class="lin" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);"><span><b>Estágio I</b></span><span><b>1,10</b> <span style="font-size:.92em; color:#4f6257;">(0,81–1,48)</span></span><span class="tg tg-ref">sem efeito detectável</span></div><div class="lin" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);"><span><b>Estágio II</b></span><span><b>0,98</b> <span style="font-size:.92em; color:#4f6257;">(0,79–1,23)</span></span><span class="tg tg-ref">sem efeito detectável</span></div><div class="lin lin-best" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);"><span><b>Estágio III</b></span><span><b>0,59</b> <span style="font-size:.92em; color:#4f6257;">(0,49–0,70)</span></span><span class="tg tg-ok">protetora</span></div><div class="lin lin-best" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);"><span><b>Estágio IV</b></span><span><b>0,39</b> <span style="font-size:.92em; color:#4f6257;">(0,34–0,45)</span></span><span class="tg tg-ok">protetora</span></div><div class="lin lin-best" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);"><span><b>Sem informação</b></span><span><b>0,41</b> <span style="font-size:.92em; color:#4f6257;">(0,34–0,50)</span></span><span class="tg tg-ok">protetora</span></div><div class="lin lin-best" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);"><span><b>Não se aplica</b></span><span><b>0,38</b> <span style="font-size:.92em; color:#4f6257;">(0,31–0,48)</span></span><span class="tg tg-ok">protetora</span></div> <div class="sub">HR = exp(β<sub>QUIMIO</sub> + β<sub>ECGRUP×QUIMIO</sub>), com IC95% pela covariância do modelo. O HR global de QUIMIO ( 1,10 ; IC inclui 1) vale só para o estágio I.</div></div>
+<div class="c-g">
+<h3 class="ttl">Efeito da quimioterapia em cada estágio</h3>
+<div class="lin lin-h" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);"><span>Estágio</span><span>HR da quimioterapia (IC95%)</span><span>Leitura</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);"><span><b>Estágio I</b></span><span><b>1,10</b> <span style="font-size:.92em; color:#4f6257;">(0,81–1,48)</span></span><span class="tg tg-ref">sem efeito detectável</span></div>
+<div class="lin" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);"><span><b>Estágio II</b></span><span><b>0,98</b> <span style="font-size:.92em; color:#4f6257;">(0,79–1,23)</span></span><span class="tg tg-ref">sem efeito detectável</span></div>
+<div class="lin lin-best" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);"><span><b>Estágio III</b></span><span><b>0,59</b> <span style="font-size:.92em; color:#4f6257;">(0,49–0,70)</span></span><span class="tg tg-ok">protetora</span></div>
+<div class="lin lin-best" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);"><span><b>Estágio IV</b></span><span><b>0,39</b> <span style="font-size:.92em; color:#4f6257;">(0,34–0,45)</span></span><span class="tg tg-ok">protetora</span></div>
+<div class="lin lin-best" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);"><span><b>Sem informação</b></span><span><b>0,41</b> <span style="font-size:.92em; color:#4f6257;">(0,34–0,50)</span></span><span class="tg tg-ok">protetora</span></div>
+<div class="lin lin-best" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,1.3fr);"><span><b>Não se aplica</b></span><span><b>0,38</b> <span style="font-size:.92em; color:#4f6257;">(0,31–0,48)</span></span><span class="tg tg-ok">protetora</span></div>
+<div class="sub">HR = exp(β<sub>QUIMIO</sub> + β<sub>ECGRUP×QUIMIO</sub>), com IC95% pela covariância do modelo. O HR global de QUIMIO ( 1,10 ; IC inclui 1) vale só para o estágio I.</div>
+</div>
 :::
 ::: {.column width="2%"}
 :::
@@ -371,7 +443,6 @@ format:
 <h3 class="ttl">Como ler</h3>
 <div class="in-d"><div class="txt" style="font-size:.6em;">Cada linha é o efeito da quimioterapia <b>dentro daquele estágio</b>: HR &lt; 1 indica <b>risco de óbito menor</b> que o de quem não tratou, no mesmo estágio.</div></div>
 <div class="in-d"><div class="txt" style="font-size:.6em;">A associação <b>cresce com a gravidade</b>: nula nos estágios I–II (IC inclui 1) e protetora no III (−41%) e no IV (−61%). O HR global da quimio (1,10) vale <b>só para o estágio I</b> — por isso a interação entra no modelo.</div></div>
-<div class="in-d"><div class="txt" style="font-size:.6em;">Estudo observacional: é <b>associação, não causa</b> — parte do padrão pode refletir a seleção de pacientes com condição clínica de receber quimioterapia.</div></div>
 </div>
 :::
 ::::
@@ -387,7 +458,12 @@ format:
 ::: {.column width="2%"}
 :::
 ::: {.column width="42%"}
-<div class="c-d"><h3 class="ttl">Medianas previstas</h3><div class="in-d"><div class="lbl">Favorável</div><div class="txt" style="font-size:.5em;">Estadiamento: Estágio I · Cirurgia: Sim · Quimioterapia: Não · Escolaridade: Ensino superior<br>mediana <b>não atingida</b> no seguimento.</div></div><div class="in-d"><div class="lbl">Desfavorável, sem quimioterapia</div><div class="txt" style="font-size:.5em;">Estadiamento: Estágio IV · Cirurgia: Não · Quimioterapia: Não · Escolaridade: Analfabeto<br>mediana <b>≈ 2,2 meses</b> (IC95% 1,9–2,7).</div></div><div class="in-d"><div class="lbl">Desfavorável, com quimioterapia</div><div class="txt" style="font-size:.5em;">Estadiamento: Estágio IV · Cirurgia: Não · Quimioterapia: Sim · Escolaridade: Analfabeto<br>mediana <b>≈ 5,8 meses</b> (IC95% 4,8–7,6).</div></div></div>
+<div class="c-d">
+<h3 class="ttl">Medianas previstas</h3>
+<div class="in-d"><div class="lbl">Favorável</div><div class="txt" style="font-size:.5em;">Estadiamento: Estágio I · Cirurgia: Sim · Quimioterapia: Não · Escolaridade: Ensino superior<br>mediana <b>não atingida</b> no seguimento.</div></div>
+<div class="in-d"><div class="lbl">Desfavorável, sem quimioterapia</div><div class="txt" style="font-size:.5em;">Estadiamento: Estágio IV · Cirurgia: Não · Quimioterapia: Não · Escolaridade: Analfabeto<br>mediana <b>≈ 2,2 meses</b> (IC95% 1,9–2,7).</div></div>
+<div class="in-d"><div class="lbl">Desfavorável, com quimioterapia</div><div class="txt" style="font-size:.5em;">Estadiamento: Estágio IV · Cirurgia: Não · Quimioterapia: Sim · Escolaridade: Analfabeto<br>mediana <b>≈ 5,8 meses</b> (IC95% 4,8–7,6).</div></div>
+</div>
 :::
 ::::
 
@@ -398,12 +474,23 @@ format:
 
 :::: {.columns .fill-m}
 ::: {.column width="49%"}
-<div class="c-g zoom"><h3 class="ttl">Concordância</h3><div class="g2"><div class="in-g"><div class="lbl">Termos em comum</div><div class="big" style="color:#3f6b52;">17</div><div class="sub">mesma fórmula nos dois modelos</div></div><div class="in-g"><div class="lbl">Mesma significância</div><div class="big" style="color:#3f6b52;">16/17</div><div class="sub">Wald, nível de 5%</div></div><div class="in-g"><div class="lbl">Direção coerente</div><div class="big" style="color:#3f6b52;">13/13</div><div class="sub">termos significativos</div></div><div class="in-g"><div class="lbl">Correlação dos z</div><div class="big" style="color:#3f6b52;">-1,00</div><div class="sub">negativa, como esperado (risco × tempo)</div></div></div></div>
+<div class="c-g zoom">
+<h3 class="ttl">Concordância</h3>
+<div class="g2">
+<div class="in-g"><div class="lbl">Termos em comum</div><div class="big" style="color:#3f6b52;">17</div><div class="sub">mesma fórmula nos dois modelos</div></div>
+<div class="in-g"><div class="lbl">Mesma significância</div><div class="big" style="color:#3f6b52;">16/17</div><div class="sub">Wald, nível de 5%</div></div>
+<div class="in-g"><div class="lbl">Direção coerente</div><div class="big" style="color:#3f6b52;">13/13</div><div class="sub">termos significativos</div></div>
+<div class="in-g"><div class="lbl">Correlação dos z</div><div class="big" style="color:#3f6b52;">-1,00</div><div class="sub">negativa, como esperado (risco × tempo)</div></div>
+</div>
+</div>
 :::
 ::: {.column width="2%"}
 :::
 ::: {.column width="49%"}
-<div class="c-d zoom"><h3 class="ttl">Divergências</h3><div class="in-d"><div class="txt"><b>Escolaridade: Sem informação:</b> p Cox 0,018 · p Par. 0,105<br><span class="sub">limítrofe: o p cruza 0,05</span></div></div></div>
+<div class="c-d zoom">
+<h3 class="ttl">Divergências</h3>
+<div class="in-d"><div class="txt"><b>Escolaridade: Sem informação:</b> p Cox 0,018 · p Par. 0,105<br><span class="sub"><span class="tg tg-gold">limítrofe</span>: o p cruza 0,05</span></div></div>
+</div>
 :::
 ::::
 
@@ -426,7 +513,9 @@ format:
 <div class="c-g">
 <h3 class="ttl">Maiores efeitos</h3>
 <div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:7px; font-size:.58em;">
-<div><b>Estadiamento: Estágio IV <span style="font-weight:400;">(sem quimioterapia)</span>:</b><br>HR 9,99 (8,15–12,24)</div><div><b>Estadiamento: Estágio III <span style="font-weight:400;">(sem quimioterapia)</span>:</b><br>HR 4,73 (3,83–5,86)</div><div><b>Cirurgia: Sim:</b><br>HR 0,34 (0,31–0,39)</div>
+<div><b>Estadiamento: Estágio IV <span style="font-weight:400;">(sem quimioterapia)</span>:</b><br>HR 9,99 (8,15–12,24)</div>
+<div><b>Estadiamento: Estágio III <span style="font-weight:400;">(sem quimioterapia)</span>:</b><br>HR 4,73 (3,83–5,86)</div>
+<div><b>Cirurgia: Sim:</b><br>HR 0,34 (0,31–0,39)</div>
 <div><b>Quimioterapia no estágio IV:</b><br>HR 0,39 (0,34–0,45)</div>
 </div>
 </div>

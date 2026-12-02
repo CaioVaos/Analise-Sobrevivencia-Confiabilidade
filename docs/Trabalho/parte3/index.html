@@ -811,7 +811,7 @@ Passo 6 · interações
 <div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
 <span>Estadiamento × Cirurgia</span><b>&lt; 0,001</b><span>40.969,4</span><span class="neg">−17,0</span><span class="tg tg-gold">não entra (BIC)</span>
 </div>
-<div class="lin" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
+<div class="lin lin-best" style="grid-template-columns:minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);">
 <span>Estadiamento × Quimioterapia</span><b>&lt; 0,001</b><span>40.909,3</span><span class="pos">+43,1</span><span class="tg tg-ok">entra</span>
 </div>
 <div class="sub">
@@ -830,7 +830,16 @@ Permaneceram
 </h3>
 <div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:8px; font-size:.7em;">
 <div>
-<b>Estadiamento</b><br><br><b>Cirurgia</b><br><br><b>Quimioterapia</b><br><br><b>Escolaridade</b>
+<b>Estadiamento</b>
+</div>
+<div>
+<b>Cirurgia</b>
+</div>
+<div>
+<b>Quimioterapia</b>
+</div>
+<div>
+<b>Escolaridade</b>
 </div>
 </div>
 <div class="sub">
@@ -846,7 +855,10 @@ Saíram
 </h3>
 <div class="txt" style="display:flex; flex-direction:column; justify-content:space-evenly; flex:1; gap:8px; font-size:.7em;">
 <div>
-<b>Sexo</b><br><br><b>Idade</b>
+<b>Sexo</b>
+</div>
+<div>
+<b>Idade</b>
 </div>
 <div>
 <b>Excluídas por critério clínico:</b><br>Radioterapia e Atendimento
@@ -1021,9 +1033,13 @@ Cada linha é o efeito da quimioterapia <b>dentro daquele estágio</b>: HR &lt; 
 A associação <b>cresce com a gravidade</b>: nula nos estágios I–II (IC inclui 1) e protetora no III (−41%) e no IV (−61%). O HR global da quimio (1,10) vale <b>só para o estágio I</b> — por isso a interação entra no modelo.
 </div>
 </div>
-<div class="in-d">
-<div class="txt" style="font-size:.6em;">
+<div style="font-size:.6em;">
+<div class="callout callout-none no-icon callout-style-simple">
+<div class="callout-body">
+<div class="callout-content">
 Estudo observacional: é <b>associação, não causa</b> — parte do padrão pode refletir a seleção de pacientes com condição clínica de receber quimioterapia.
+</div>
+</div>
 </div>
 </div>
 </div>
@@ -1137,7 +1153,7 @@ Divergências
 </h3>
 <div class="in-d">
 <div class="txt">
-<b>Escolaridade: Sem informação:</b> p Cox 0,018 · p Par. 0,105<br><span class="sub">limítrofe: o p cruza 0,05</span>
+<b>Escolaridade: Sem informação:</b> p Cox 0,018 · p Par. 0,105<br><span class="sub"><span class="tg tg-gold">limítrofe</span>: o p cruza 0,05</span>
 </div>
 </div>
 </div>
