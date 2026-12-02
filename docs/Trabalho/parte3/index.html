@@ -10,6 +10,7 @@
   <meta name="generator" content="quarto-1.9.32">
 
   <meta name="author" content="Caio Salviano · caiosalviano@id.uff.br">
+  <meta name="dcterms.date" content="2026-02-12">
   <title>Análise de Sobrevivência Câncer de Fígado</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -177,7 +178,7 @@
     </div>
 </div>
 
-  <p class="date">28/11/2026</p>
+  <p class="date">02/12/2026</p>
 </section>
 <section>
 <section id="introdução" class="title-slide slide level1 center">
@@ -324,58 +325,6 @@ Comparação final com o modelo paramétrico da Parte II
 <section id="metodologia" class="title-slide slide level1 center">
 <h1>Metodologia</h1>
 
-</section>
-<section id="o-modelo-de-cox" class="slide level2 etapa1">
-<h2>O Modelo de Cox</h2>
-<div class="columns fill">
-<div class="column" style="width:49%;">
-<div class="c-g">
-<h3 class="ttl">
-Como o modelo funciona
-</h3>
-<div class="in-g">
-<div class="txt">
-<b>Semiparamétrico:</b> o risco basal λ₀(t) fica <b>livre</b>; só os efeitos das covariáveis são modelados
-</div>
-</div>
-<div class="in-g">
-<div class="txt">
-<b>Risco proporcional:</b> λ(t | x) = λ₀(t) · exp(β′x); a razão entre dois pacientes <b>não depende do tempo</b>
-</div>
-</div>
-<div class="in-g">
-<div class="txt">
-<b>Estimação</b> por verossimilhança parcial: usa apenas a ordem dos óbitos
-</div>
-</div>
-<div class="sub">
-Ajustado com <span class="fn">coxph()</span> do pacote survival
-</div>
-</div>
-</div><div class="column" style="width:2%;">
-
-</div><div class="column" style="width:49%;">
-<div class="c-d">
-<h3 class="ttl">
-Como interpretar
-</h3>
-<div class="in-d">
-<div class="txt">
-<b>HR = exp(β)</b>, razão de riscos, com IC95%
-</div>
-</div>
-<div class="in-d">
-<div class="txt">
-<b>HR &gt; 1:</b> maior risco de óbito · <b>HR &lt; 1:</b> menor risco
-</div>
-</div>
-<div class="in-d">
-<div class="txt">
-<b>Parte II × Parte III:</b> a RTM (tempo mediano) e o HR (risco) contam a mesma história com <b>sinais invertidos</b> nos modelos AFT
-</div>
-</div>
-</div>
-</div></div>
 </section>
 <section id="seleção-de-variáveis" class="slide level2 etapa1">
 <h2>Seleção de Variáveis</h2>
@@ -587,7 +536,7 @@ Comparação com o modelo paramétrico da Parte II
 <span><b>Quimioterapia</b> <span class="sub">QUIMIO</span></span><span>Tratamento sistêmico (curvas se cruzam na Parte I)</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ok">candidata</span>
 </div>
 <div class="lin" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);">
-<span><b>Idade</b> <span class="sub">IDADE10</span></span><span>Quantitativa; entra por justificativa clínica (por 10 anos)</span><span>—</span><span>—</span><span class="tg tg-ok">candidata</span>
+<span><b>Idade</b> <span class="sub">IDADE</span></span><span>Quantitativa; entra por justificativa clínica</span><span>—</span><span>—</span><span class="tg tg-ok">candidata</span>
 </div>
 <div class="lin lin-dim" style="grid-template-columns:minmax(0,1.5fr) minmax(0,2.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.9fr);">
 <span><b>Atendimento</b> <span class="sub">CATEATEND</span></span><span>Categoria Particular muito pequena (fora)</span><span>&lt; 0,001</span><span>&lt; 0,001</span><span class="tg tg-ref">fora</span>
@@ -614,7 +563,7 @@ Candidatas<br>
 6
 </div>
 <div class="s">
-<br>Estadiamento, Cirurgia, Quimioterapia, Escolaridade, Sexo, Idade
+<br>Estadiamento,<br>Cirurgia,<br>Quimioterapia,<br>Escolaridade,<br>Sexo,<br>Idade
 </div>
 </div>
 <div class="seta">
@@ -628,7 +577,7 @@ Passo 1<br>
 5
 </div>
 <div class="s">
-<br>Sexo<br>fica de fora
+<br>Sexo<br><br>fica de fora
 </div>
 </div>
 <div class="seta">
@@ -642,7 +591,7 @@ Passo 2<br>
 4
 </div>
 <div class="s">
-<br>Idade<br>sai
+<br>Idade<br><br>sai
 </div>
 </div>
 <div class="seta">
@@ -925,35 +874,6 @@ Interação mantida
 Surv(tempo, cens) ~ <span>ECGRUP + CIRURGIA + QUIMIO + ESCOLARI + ECGRUP × QUIMIO</span>
 </div>
 </section>
-<section id="aic-e-bic-dos-modelos" class="slide level2 etapa1">
-<h2>AIC e BIC dos Modelos</h2>
-<div class="msg">
-<span class="msg-k">Resultado</span><span>O modelo final tem o <b>menor BIC</b> (40.909): <b>−43</b> em relação ao modelo sem interação e <b>−55</b> em relação a usar todas as candidatas.</span>
-</div>
-<div class="c-d zoom" style="min-height:400px;">
-<h3 class="ttl">
-Comparação de modelos de Cox
-</h3>
-<div class="lin lin-h" style="grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
-<span>Modelo</span><span>Parâm.</span><span>logLik</span><span>AIC</span><span>BIC</span><span>ΔBIC</span>
-</div>
-<div class="lin lin-best" style="grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
-<span>Passo 6 (final)</span><span>17</span><span>-20.387,3</span><span>40.808,6</span><span>40.909,3</span><span>0</span>
-</div>
-<div class="lin" style="grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
-<span>Passo 4 = Passo 5</span><span>12</span><span>-20.428,7</span><span>40.881,3</span><span>40.952,4</span><span>+43,1</span>
-</div>
-<div class="lin" style="grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
-<span>Todas as candidatas</span><span>14</span><span>-20.426,9</span><span>40.881,8</span><span>40.964,7</span><span>+55,4</span>
-</div>
-<div class="lin" style="grid-template-columns:minmax(0,2fr) minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
-<span>Nulo</span><span>0</span><span>-21.355,6</span><span>42.711,2</span><span>42.711,2</span><span>+1.801,9</span>
-</div>
-<div class="sub">
-Ordenado por BIC. O BIC usa o nº de óbitos como tamanho amostral; AIC e BIC não são comparáveis aos da Parte II (verossimilhança parcial).
-</div>
-</div>
-</section>
 <section id="diagnóstico-cox-snell" class="slide level2 etapa2">
 <h2>Diagnóstico · Cox-Snell</h2>
 <div class="msg">
@@ -1007,53 +927,6 @@ Teste de Schoenfeld
 <div class="lin lin-best" style="grid-template-columns:minmax(0,2.1fr) minmax(0,.8fr) minmax(0,.45fr) minmax(0,.8fr) minmax(0,1.25fr);">
 <span>Global</span><span>410,30</span><span>17</span><b>&lt; 0,001</b><span class="tg tg-no">violada</span>
 </div>
-<div class="sub">
-Limítrofe em <b>Escolaridade</b> (p = 0,048). Painéis: coeficientes de Estadiamento, Quimioterapia e Cirurgia. Linha vermelha = efeito constante; curva se afastando dela = efeito que muda no tempo. Com n grande o teste é muito sensível: leia junto com o gráfico.
-</div>
-</div>
-</div></div>
-</section>
-<section id="estratégia-para-riscos-não-proporcionais" class="slide level2 etapa2">
-<h2>Estratégia para Riscos Não Proporcionais</h2>
-<div class="msg">
-<span class="msg-k">Estratégia</span><span>Os termos que violam (<b>Estadiamento, Quimioterapia e Escolaridade</b>) ganham um <b>HR por período</b> (0–6 m, 6–12 m e &gt; 12 m); o modelo por período é comparado ao de efeito constante por TRV e BIC.</span>
-</div>
-<div class="columns">
-<div class="column" style="width:52%;">
-<div class="plot">
-<p><img data-src="plots/hr_por_periodo.png" style="width:100.0%"></p>
-</div>
-</div><div class="column" style="width:2%;">
-
-</div><div class="column" style="width:46%;">
-<div class="c-d" style="height:auto;">
-<h3 class="ttl">
-HR por período (IC95%)
-</h3>
-<div class="lin lin-h" style="grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
-<span>Efeito</span><span style="text-transform:none;">0–6 m</span><span style="text-transform:none;">6–12 m</span><span style="text-transform:none;">&gt; 12 m</span>
-</div>
-<div class="lin" style="grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
-<span>Quimioterapia: Sim</span><span><b>0,22</b><br><span style="font-size:.82em; color:#4f6257;">(0,20–0,25)</span></span><span><b>0,73</b><br><span style="font-size:.82em; color:#4f6257;">(0,61–0,88)</span></span><span><b>1,33</b><br><span style="font-size:.82em; color:#4f6257;">(1,15–1,54)</span></span>
-</div>
-<div class="lin" style="grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
-<span>Estadiamento: Estágio IV</span><span><b>13,18</b><br><span style="font-size:.82em; color:#4f6257;">(9,42–18,45)</span></span><span><b>8,16</b><br><span style="font-size:.82em; color:#4f6257;">(5,52–12,07)</span></span><span><b>3,41</b><br><span style="font-size:.82em; color:#4f6257;">(2,66–4,37)</span></span>
-</div>
-<div class="lin" style="grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
-<span>Estadiamento: Estágio III</span><span><b>6,71</b><br><span style="font-size:.82em; color:#4f6257;">(4,74–9,50)</span></span><span><b>4,18</b><br><span style="font-size:.82em; color:#4f6257;">(2,79–6,27)</span></span><span><b>2,76</b><br><span style="font-size:.82em; color:#4f6257;">(2,18–3,49)</span></span>
-</div>
-<div class="lin" style="grid-template-columns:minmax(0,1.9fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);">
-<span>Escolaridade: Ensino médio</span><span><b>0,87</b><br><span style="font-size:.82em; color:#4f6257;">(0,67–1,15)</span></span><span><b>0,73</b><br><span style="font-size:.82em; color:#4f6257;">(0,45–1,19)</span></span><span><b>0,58</b><br><span style="font-size:.82em; color:#4f6257;">(0,40–0,84)</span></span>
-</div>
-<div style="font-size:15px; line-height:1.35; padding:6px 12px;">
-<div class="callout callout-none no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<b>TRV (por período × constante):</b> 501,62 (gl 22; p &lt; 0,001) · ΔBIC = +327,3 → o BIC <b>prefere</b> o efeito por período.<br>Maior variação: <b>Quimioterapia: Sim</b> vai de 0,22 a 1,33 ao longo do seguimento.<br><b>Limitação:</b> a interação Estadiamento × Quimioterapia sai deste modelo: HR médios entre estágios.
-</div>
-</div>
-</div>
-</div>
 </div>
 </div></div>
 </section>
@@ -1092,16 +965,13 @@ Maiores efeitos
 <b>Estadiamento: Estágio II <span style="font-weight:400;">(sem quimioterapia)</span></b>:<br>HR 1,70 (1,37–2,11)
 </div>
 </div>
-<div class="sub">
-HR &gt; 1: maior risco de óbito por câncer; HR &lt; 1: menor risco. Com a interação <b>Estadiamento × Quimioterapia</b> no modelo, o HR de cada efeito principal vale na categoria de referência do outro (ver próximo slide).
-</div>
 </div>
 </div></div>
 </section>
 <section id="quimioterapia-depende-do-estágio" class="slide level2 etapa2">
 <h2>Quimioterapia Depende do Estágio</h2>
 <div class="msg">
-<span class="msg-k">Resultado</span><span>A quimioterapia se associa a <b>menor risco nos estágios III e IV</b> (HR 0,39 a 0,59) e nas categorias <b>Sem informação e Não se aplica</b> (HR 0,38 a 0,41); <b>sem efeito detectável nos estágios I e II</b>.</span>
+<span class="msg-k">Resultado</span><span>A quimioterapia se associa a <b>menor risco nos estágios III e IV</b> (HR 0,39 a 0,59); sem efeito detectável nos estágios I e II.</span>
 </div>
 <div class="columns">
 <div class="column" style="width:58%;">
@@ -1143,16 +1013,17 @@ Como ler
 </h3>
 <div class="in-d">
 <div class="txt" style="font-size:.6em;">
-O efeito cresce com a <b>gravidade</b> do estadiamento: sem benefício na doença inicial e <b>protetor nos estágios avançados</b>.
+Cada linha é o efeito da quimioterapia <b>dentro daquele estágio</b>: HR &lt; 1 indica <b>risco de óbito menor</b> que o de quem não tratou, no mesmo estágio.
 </div>
 </div>
-<div style="font-size:15px; line-height:1.35; padding:6px 12px;">
-<div class="callout callout-none no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-<b>Cautela.</b> Associação observacional: quem recebe quimioterapia pode ser mais saudável ou ter sobrevivido o bastante para recebê-la (viés de tempo imortal).
+<div class="in-d">
+<div class="txt" style="font-size:.6em;">
+A associação <b>cresce com a gravidade</b>: nula nos estágios I–II (IC inclui 1) e protetora no III (−41%) e no IV (−61%). O HR global da quimio (1,10) vale <b>só para o estágio I</b> — por isso a interação entra no modelo.
 </div>
 </div>
+<div class="in-d">
+<div class="txt" style="font-size:.6em;">
+Estudo observacional: é <b>associação, não causa</b> — parte do padrão pode refletir a seleção de pacientes com condição clínica de receber quimioterapia.
 </div>
 </div>
 </div>
@@ -1194,15 +1065,6 @@ Desfavorável, com quimioterapia
 </div>
 <div class="txt" style="font-size:.5em;">
 Estadiamento: Estágio IV · Cirurgia: Não · Quimioterapia: Sim · Escolaridade: Analfabeto<br>mediana <b>≈ 5,8 meses</b> (IC95% 4,8–7,6).
-</div>
-</div>
-<div style="font-size:15px; line-height:1.35; padding:6px 12px;">
-<div class="callout callout-none no-icon callout-style-simple">
-<div class="callout-body">
-<div class="callout-content">
-Perfis ilustrativos, definidos clinicamente. No estágio IV, a quimioterapia tem HR 0,39 (0,34–0,45). As curvas assumem riscos proporcionais, rejeitados para <b>Estadiamento, Quimioterapia e Escolaridade</b>: leia como aproximação. Medianas fora do acompanhamento são extrapolação.
-</div>
-</div>
 </div>
 </div>
 </div>
@@ -1278,12 +1140,6 @@ Divergências
 <b>Escolaridade: Sem informação:</b> p Cox 0,018 · p Par. 0,105<br><span class="sub">limítrofe: o p cruza 0,05</span>
 </div>
 </div>
-<div class="sub">
-Sinal diferente do esperado só em termo sem efeito detectável nos dois modelos: <b>Quimioterapia: Sim</b> (p ≥ 0,05 em ambos).
-</div>
-<div class="sub">
-Sensibilidade (casos completos): mesma direção do HR em <b>11 de 12</b> termos; exceção: <b>Quimioterapia: Sim</b> (HR próximo de 1).
-</div>
 </div>
 </div></div>
 </section></section>
@@ -1343,13 +1199,13 @@ Limitações
 — Estudo observacional: associação não é causa
 </div>
 <div>
-— Viés de tempo imortal: quem morre cedo tem menos chance de operar ou fazer quimioterapia
+— Dados ausentes em ESCOLARI e ECGRUP
 </div>
 <div>
-— Riscos não proporcionais em estadiamento e quimioterapia: o HR único é um efeito médio
+— Riscos não proporcionais
 </div>
 <div>
-— RHC não é base populacional; dados ausentes em ESCOLARI e ECGRUP
+— RHC não é base populacional
 </div>
 </div>
 </div>
@@ -1575,82 +1431,6 @@ Limitações
         ]
       });
     </script>
-    
-
-    <script>
-
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-
-      // slide changes (different for each slide format).
-
-      (function () {
-
-        // dispatch for htmlwidgets
-
-        function fireSlideEnter() {
-
-          const event = window.document.createEvent("Event");
-
-          event.initEvent("slideenter", true, true);
-
-          window.document.dispatchEvent(event);
-
-        }
-
-    
-
-        function fireSlideChanged(previousSlide, currentSlide) {
-
-          fireSlideEnter();
-
-    
-
-          // dispatch for shiny
-
-          if (window.jQuery) {
-
-            if (previousSlide) {
-
-              window.jQuery(previousSlide).trigger("hidden");
-
-            }
-
-            if (currentSlide) {
-
-              window.jQuery(currentSlide).trigger("shown");
-
-            }
-
-          }
-
-        }
-
-    
-
-        // hookup for slidy
-
-        if (window.w3c_slidy) {
-
-          window.w3c_slidy.add_observer(function (slide_num) {
-
-            // slide_num starts at position 1
-
-            fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
-
-          });
-
-        }
-
-    
-
-      })();
-
-    </script>
-
-    
-
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
         const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
