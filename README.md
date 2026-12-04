@@ -10,8 +10,6 @@
 
   <img src="https://img.shields.io/badge/R-276DC3?style=flat-square&logo=r&logoColor=white"/>
   <img src="https://img.shields.io/badge/Quarto-75AADB?style=flat-square&logo=quarto&logoColor=white"/>
-  <img src="https://img.shields.io/badge/survival-3f6b52?style=flat-square"/>
-  <img src="https://img.shields.io/badge/ggsurvfit-3f6b52?style=flat-square"/>
 
 </div>
 
